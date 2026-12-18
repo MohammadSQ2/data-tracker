@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Data Tracker",
+  "version": "0.1.0",
+  "identifier": "com.datatracker.app",
+  "build": {
+    "frontendDist": "ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "Data Tracker",
+        "width": 1280,
+        "height": 850,
+        "minWidth": 900,
+        "minHeight": 600,
+        "resizable": true,
+        "decorations": true
+      },
+      {
+        "label": "mini",
+        "title": "Mini Graph",
+        "width": 300,
+        "height": 160,
+        "resizable": false,
+        "alwaysOnTop": true,
+        "decorations": false,
+        "transparent": false,
+        "visible": false,
+        "url": "mini.html"
+      }
+    ],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": false,
+    "icon": ["icons/icon.ico"]
+  }
+}

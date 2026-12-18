@@ -1,0 +1,38 @@
+[package]
+name = "glasswire-rs"
+version = "0.1.0"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+etherparse = "0.8"
+netstat2 = "0.11"
+sysinfo = "0.30"
+rusqlite = { version = "0.31", features = ["bundled"] }
+crossbeam-channel = "0.5"
+anyhow = "1.0"
+lettre = { version = "0.11", default-features = false, features = ["smtp-transport", "builder", "hostname", "native-tls"] }
+# NOTE: the `pcap` crate is intentionally NOT used. It declares
+# #[link(name = "wpcap")] on Windows, which makes wpcap.dll a hard import and
+# kills the process at load time on machines without Npcap. We bind to
+# wpcap.dll dynamically at runtime instead — see src/pcap_dyn.rs.
+windows-sys = { version = "0.52", features = [
+    "Win32_System_LibraryLoader",
+    "Win32_Foundation",
+    "Win32_Networking_WinSock",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_WiFi",
+    "Win32_System_IO",
+    "Win32_Security",
+    "Win32_System_Threading",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Shell",
+] }
+
+[profile.release]
+opt-level = 2

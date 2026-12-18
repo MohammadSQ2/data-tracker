@@ -1,0 +1,15 @@
+# Rust build output
+/target/
+
+# Runtime state written next to the exe (target/release, dist, …)
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.pdb
+
+# Local tooling
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

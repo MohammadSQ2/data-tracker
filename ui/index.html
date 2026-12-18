@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <title>Data Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#22c55e"/>
+              <stop offset="1" stop-color="#0ea5e9"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#brandGrad)"/>
+          <path d="M8.5 20.5l4.6-10 3 6 2.1-3.2 3.8 7.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="brand-text">Data <em>Tracker</em></div>
+      </div>
+
+      <nav class="view-tabs">
+        <button class="view-tab active" data-view="live"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-7 5 14 2.5-7H21"/></svg>Traffic Monitor</button>
+        <button class="view-tab" data-view="rules"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9.3 12l2 2 3.5-3.8"/></svg>Protect</button>
+        <button class="view-tab" data-view="history"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>History</button>
+        <button class="view-tab" data-view="firewall"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 3-1.5 4.7-2.7 6.3C8 11 8 13.2 9.6 14.8 8 14 7 12.5 7 11c-1.4 1.5-2 3.4-2 5.2A7 7 0 0 0 19 16c0-4.6-3.5-8-7-13z"/></svg>Firewall</button>
+        <button class="view-tab" data-view="connections"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Connections</button>
+        <button class="view-tab" data-view="network"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Network</button>
+      </nav>
+
+      <div class="global-controls">
+        <span id="ssid-pill" class="ssid-pill" title="Current Network Profile"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a15 15 0 0 1 19 0"/><path d="M5.6 12.7a10 10 0 0 1 12.8 0"/><path d="M8.8 16.3a5 5 0 0 1 6.4 0"/><circle cx="12" cy="19.4" r="1" fill="currentColor" stroke="none"/></svg><span class="ssid-text">…</span></span>
+        <button id="btn-theme" class="btn-secondary btn-icon" title="Toggle theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5z"/></svg></button>
+        <button id="btn-settings" class="btn-secondary btn-icon" title="Settings"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        <select id="mini-mode" class="time-select" title="Mini window display">
+          <option value="speed">Mini: Speed</option>
+          <option value="totals">Mini: Today Total</option>
+          <option value="both">Mini: Speed + Total</option>
+          <option value="graph">Mini: Graph Only</option>
+        </select>
+        <button id="btn-mini" class="btn-secondary">Mini Graph</button>
+        <button id="btn-block-all" class="btn-danger">Block All</button>
+      </div>
+    </header>
+
+    <div id="settings-menu" class="settings-menu hidden">
+      <div class="settings-row">
+        <label>Theme</label>
+        <select id="set-theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="system">System</option>
+        </select>
+      </div>
+      <div class="settings-row">
+        <label>Speed units</label>
+        <select id="set-speed-units">
+          <option value="auto">Auto (B/KB/MB)</option>
+          <option value="bits">Bits (Kbit/Mbit)</option>
+        </select>
+      </div>
+      <div class="settings-row">
+        <label>Time format</label>
+        <select id="set-time-format">
+          <option value="24h">24-hour</option>
+          <option value="12h">12-hour (AM/PM)</option>
+        </select>
+      </div>
+      <div class="settings-row">
+        <label>Graph scale</label>
+        <select id="set-graph-scale">
+          <option value="auto">Auto</option>
+          <option value="100K">100 KB/s</option>
+          <option value="1M">1 MB/s</option>
+          <option value="10M">10 MB/s</option>
+          <option value="100M">100 MB/s</option>
+        </select>
+      </div>
+      <div class="settings-divider">Cleanup</div>
+      <div class="settings-row">
+        <label>Remove uninstalled apps</label>
+        <input type="checkbox" id="set-cleanup-uninstalled" />
+      </div>
+      <div class="settings-row">
+        <label>Remove inactive after (days)</label>
+        <input type="number" id="set-cleanup-days" min="1" max="365" style="width:80px" />
+      </div>
+      <div class="settings-row">
+        <label>Enable inactive cleanup</label>
+        <input type="checkbox" id="set-cleanup-inactive" />
+      </div>
+      <div class="settings-row">
+        <button id="btn-view-cleanup-log" class="btn-secondary btn-tiny">View Cleanup Log</button>
+        <button id="btn-run-cleanup" class="btn-secondary btn-tiny">Run Cleanup Now</button>
+      </div>
+      <div class="settings-divider">Usage &amp; Alerts</div>
+      <div class="settings-row">
+        <label>Daily / monthly quotas &amp; email alerts</label>
+        <button id="btn-open-quota" class="btn-secondary btn-tiny">Configure…</button>
+      </div>
+      <div class="settings-divider">System &amp; Database</div>
+      <div class="settings-row">
+        <label>Start with Windows (Admin)</label>
+        <input type="checkbox" id="set-autostart" />
+      </div>
+      <div class="settings-row">
+        <button id="btn-purge-old" class="btn-secondary btn-tiny">Keep Last 30 Days</button>
+        <button id="btn-clear-all-db" class="btn-danger btn-tiny">Clear All History</button>
+      </div>
+      <div class="settings-divider">About</div>
+      <div class="settings-row">
+        <label>Data Tracker <span id="about-ver-inline" class="dim"></span></label>
+        <button id="btn-open-about" class="btn-secondary btn-tiny" type="button">About…</button>
+      </div>
+    </div>
+
+    <div id="block-all-banner-global" class="banner-danger hidden">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9.5 16h-19L12 4z"/><path d="M12 10v4"/><circle cx="12" cy="17" r="0.7" fill="currentColor"/></svg>
+      <span><b>Block All mode is active.</b> All network traffic is blocked (Windows Defender exempt). Per-app rules are paused until you disable this mode.</span>
+      <button id="btn-disable-block-all" class="btn-secondary btn-tiny">Disable Block All</button>
+    </div>
+
+    <div id="quota-banner-global" class="banner-warn hidden">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9.5 16h-19L12 4z"/><path d="M12 10v4"/><circle cx="12" cy="17" r="0.7" fill="currentColor"/></svg>
+      <span id="quota-banner-text"></span>
+      <button id="btn-quota-banner-open" class="btn-secondary btn-tiny">Quota settings</button>
+    </div>
+
+    <!-- LIVE VIEW -->
+    <div id="view-live" class="view">
+      <div class="live-toolbar">
+        <div class="search-wrap">
+          <input type="text" id="search-input" placeholder="Search apps..." />
+        </div>
+        <div class="toolbar-right">
+          <select id="time-filter" class="time-select">
+            <option value="0.083">5 Minutes</option>
+            <option value="3">3 Hours</option>
+            <option value="24" selected>24 Hours</option>
+            <option value="168">1 Week</option>
+            <option value="720">1 Month</option>
+            <option value="0">Unlimited</option>
+          </select>
+          <button id="btn-export-csv" class="btn-secondary"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 20h16"/></svg>Export CSV</button>
+          <span class="diag-text" id="diag">Connecting...</span>
+        </div>
+      </div>
+
+      <section class="chart-card">
+        <div class="chart-header">
+          <span class="chart-title">Live Traffic</span>
+          <span class="chart-legend">
+            <span class="leg-item leg-down"><span class="leg-dot"></span>Download <b id="leg-down-rate">0 B/s</b></span>
+            <span class="leg-item leg-up"><span class="leg-dot"></span>Upload <b id="leg-up-rate">0 B/s</b></span>
+            <span id="graph-selection-info" class="dim small"></span>
+          </span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="main-chart"></canvas>
+          <div id="chart-tooltip" class="chart-tooltip hidden"></div>
+        </div>
+        <div class="dim small" style="margin-top:6px; text-align:center">
+          Hover to see exact values · Drag to zoom · Click to reset
+        </div>
+      </section>
+
+      <section class="processes-card">
+        <div class="processes-header">
+          <span class="col-num">#</span>
+          <span>App Name</span>
+          <span>PID</span>
+          <span>Session DL</span>
+          <span>Session UL</span>
+          <span>Period Total</span>
+          <span class="actions-col">Actions</span>
+        </div>
+        <div id="process-list" class="process-list"></div>
+      </section>
+
+      <footer class="bottom-bar">
+        <div class="stat-box">
+          <div class="stat-label">Total Download</div>
+          <div class="stat-val down-col" id="total-down">0 B</div>
+          <div class="stat-rate" id="rate-down">0 B/s</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Total Upload</div>
+          <div class="stat-val up-col" id="total-up">0 B</div>
+          <div class="stat-rate" id="rate-up">0 B/s</div>
+        </div>
+        <div class="stat-box quota-box" id="quota-box" title="Click to configure usage quotas">
+          <div class="stat-label" id="quota-mini-label">Quota</div>
+          <div class="quota-mini-val" id="quota-mini-val">Off</div>
+          <div class="quota-mini-bar"><div class="quota-bar-fill" id="quota-mini-fill" style="width:0%"></div></div>
+        </div>
+        <div class="wan-lan">
+          <div class="wl-row">
+            <svg class="wl-icon wan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+              <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+              <line x1="12" y1="20" x2="12.01" y2="20"/>
+            </svg>
+            <span class="wl-label">WAN</span>
+            <div class="wl-bar-bg"><div class="wl-bar-fill wan" id="wan-bar"></div></div>
+            <span id="wan-val" class="wl-val">0 B</span>
+          </div>
+          <div class="wl-row">
+            <svg class="wl-icon lan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="8" rx="2"/>
+              <path d="M7 12v3M17 12v3"/>
+              <path d="M9 12v2M12 12v2M15 12v2"/>
+              <rect x="5" y="15" width="14" height="5" rx="1"/>
+            </svg>
+            <span class="wl-label">LAN</span>
+            <div class="wl-bar-bg"><div class="wl-bar-fill lan" id="lan-bar"></div></div>
+            <span id="lan-val" class="wl-val">0 B</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- HISTORY VIEW -->
+    <div id="view-history" class="view" style="display:none">
+      <div class="history-toolbar">
+        <select id="history-view-select" class="time-select">
+          <option value="daily">Daily (Calendar)</option>
+          <option value="monthly">Monthly Summary</option>
+          <option value="yearly">Yearly Summary</option>
+          <option value="network">Network Profiles (Wi-Fi)</option>
+        </select>
+      </div>
+
+      <!-- Daily calendar layout -->
+      <div id="history-daily-layout" class="history-layout">
+        <aside class="calendar-card">
+          <div class="calendar-header">
+            <button id="cal-prev" class="btn-secondary btn-tiny btn-icon-tiny" title="Previous month"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <span id="cal-month-year" style="font-weight: 700;">Month Year</span>
+            <button id="cal-next" class="btn-secondary btn-tiny btn-icon-tiny" title="Next month"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+          <div class="calendar-grid-header">
+            <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+          </div>
+          <div id="calendar-days" class="calendar-grid"></div>
+        </aside>
+        <section class="history-card">
+          <div class="rules-section-title" id="selected-date-label" style="border-radius: var(--radius) var(--radius) 0 0;">Select a day</div>
+          <div id="history-day-scroll" class="day-report-scroll">
+            <div id="history-day-list" class="day-net-section"></div>
+            <div id="history-day-detail" class="day-detail hidden"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Monthly / Yearly summary -->
+      <div id="history-summary-layout" class="history-summary-layout hidden">
+        <section class="history-card">
+          <div class="rules-section-title" id="summary-period-label">Summary</div>
+          <div id="history-summary-list" class="history-list"></div>
+        </section>
+      </div>
+
+      <!-- Network Profiles (Wi-Fi) layout -->
+      <div id="history-network-layout" class="history-layout hidden">
+        <aside class="calendar-card net-sidebar">
+          <div class="net-sidebar-head">
+            <span class="panel-title">Network Profiles</span>
+            <span id="ssid-count" class="dim small"></span>
+          </div>
+          <div id="ssid-list" class="ssid-list">
+            <div class="net-empty">Loading…</div>
+          </div>
+        </aside>
+        <section class="history-card net-report">
+          <div class="net-report-scroll" id="ssid-report-scroll">
+            <div class="net-report-head">
+              <div class="net-report-title-wrap">
+                <div class="net-report-icon">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a15 15 0 0 1 19 0"/><path d="M5.6 12.7a10 10 0 0 1 12.8 0"/><path d="M8.8 16.3a5 5 0 0 1 6.4 0"/><circle cx="12" cy="19.4" r="1" fill="currentColor" stroke="none"/></svg>
+                </div>
+                <div class="net-report-title-text">
+                  <div class="net-report-name" id="ssid-summary-title">Select a network</div>
+                  <div class="net-report-meta" id="ssid-meta">Pick a network profile on the left to see its usage report.</div>
+                </div>
+              </div>
+              <div id="ssid-current-badge" class="net-live-badge hidden"><span class="net-live-dot"></span>Connected now</div>
+            </div>
+            <div id="ssid-summary-stats" class="ssid-summary-stats"></div>
+            <div class="rules-section-title net-section-title">Daily Usage Report</div>
+            <div class="net-daily-wrap">
+              <div class="net-daily-chart-wrap">
+                <div class="net-chart-title">Traffic per day
+                  <span class="net-chart-legend">
+                    <span class="leg-item leg-down"><span class="leg-dot"></span>Download</span>
+                    <span class="leg-item leg-up"><span class="leg-dot"></span>Upload</span>
+                  </span>
+                </div>
+                <div class="net-daily-canvas-wrap"><canvas id="ssid-daily-chart"></canvas></div>
+              </div>
+              <div class="net-daily-table-wrap">
+                <div class="net-table-head">
+                  <span>Date</span><span>Download</span><span>Upload</span><span>Total</span><span>Time</span>
+                </div>
+                <div id="ssid-daily-table" class="net-daily-table"></div>
+              </div>
+            </div>
+            <div class="rules-section-title net-section-title">
+              <span>Per-App Usage on this Network</span>
+              <select id="ssid-period-select" class="time-select net-period-select" title="Time range for per-app usage">
+                <option value="all">All Time</option>
+                <option value="today">Today</option>
+                <option value="week">Last 7 Days</option>
+                <option value="month">This Month</option>
+              </select>
+            </div>
+            <div id="ssid-process-list" class="history-list net-app-list"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- RULES VIEW -->
+    <div id="view-rules" class="view view-scroll" style="display:none">
+      <section class="protect-toolbar">
+        <div class="toolbar-group">
+          <button id="btn-add-rule" class="btn-secondary"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add Rule</button>
+          <button id="btn-refresh-protect" class="btn-secondary" title="Reload app list"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>Refresh</button>
+        </div>
+        <div class="toolbar-group">
+          <label class="dim small">Profile</label>
+          <select id="profile-select" class="time-select"></select>
+          <button id="btn-save-profile" class="btn-secondary btn-tiny">Save as…</button>
+          <button id="btn-delete-profile" class="btn-secondary btn-tiny">Delete</button>
+        </div>
+        <div class="toolbar-group">
+          <label class="dim small">Filter</label>
+          <select id="filter-select" class="time-select">
+            <option value="all">All Active</option>
+            <option value="blocked">Any Blocked</option>
+            <option value="blocked-in">Blocked In</option>
+            <option value="blocked-out">Blocked Out</option>
+            <option value="no-rule">No Rule</option>
+          </select>
+        </div>
+        <div class="toolbar-group" style="margin-left:auto">
+          <input type="text" id="protect-search" class="picker-search" style="margin:0; width:200px; padding:5px 12px" placeholder="Search apps..." />
+        </div>
+      </section>
+
+      <div id="bulk-bar" class="bulk-bar">
+        <span id="bulk-count" class="bulk-count">0 apps selected — check boxes on the left</span>
+        <select id="bulk-action" class="time-select">
+          <option value="block-in">Block Inbound</option>
+          <option value="block-out">Block Outbound</option>
+          <option value="block-both" selected>Block Both</option>
+          <option value="allow-in">Allow Inbound</option>
+          <option value="allow-out">Allow Outbound</option>
+          <option value="allow-both">Allow Both</option>
+          <option value="remove">Remove All Rules</option>
+        </select>
+        <button id="btn-apply-bulk" class="btn-secondary btn-tiny" disabled>Apply</button>
+        <button id="bulk-clear" class="btn-secondary btn-tiny">Clear</button>
+      </div>
+
+      <div id="rule-form" class="rule-form hidden">
+        <div class="form-row"><label>Name</label><input id="rf-name" placeholder="e.g. Block Chrome" /></div>
+        <div class="form-row">
+          <label>Program</label>
+          <input id="rf-program" placeholder="C:\Path\App.exe" />
+          <button id="btn-pick-process" class="btn-secondary btn-tiny" type="button">Pick Process</button>
+        </div>
+        <div class="form-row"><label>Direction</label>
+          <select id="rf-direction"><option value="out">Outbound</option><option value="in">Inbound</option><option value="both">Both</option></select>
+        </div>
+        <div class="form-row"><label>Action</label>
+          <select id="rf-action"><option value="block">Block</option><option value="allow">Allow</option></select>
+        </div>
+        <div class="form-row form-actions">
+          <button id="btn-save-rule" class="btn-secondary active">Save Rule</button>
+          <button id="btn-cancel-rule" class="btn-secondary">Cancel</button>
+        </div>
+      </div>
+
+      <section class="rules-card">
+        <div class="rules-section-title">Active Apps (Network Activity)</div>
+        <div class="rules-header protect-header">
+          <span class="col-num">#</span>
+          <span><input type="checkbox" id="select-all-apps" /></span>
+          <span>App</span>
+          <span>PID / Services</span>
+          <span>Version</span>
+          <span>Ports</span>
+          <span>Traffic</span>
+          <span>Inbound</span>
+          <span>Outbound</span>
+          <span>Actions</span>
+        </div>
+        <div id="apps-list" class="rules-list"></div>
+      </section>
+
+      <section class="rules-card">
+        <div class="rules-section-title collapsible" id="inactive-toggle">
+          Inactive Apps <span id="inactive-count">(0)</span> — click to expand
+        </div>
+        <div id="inactive-wrap" class="hidden">
+          <div class="rules-header protect-header">
+            <span class="col-num">#</span>
+            <span><input type="checkbox" id="select-all-inactive" /></span>
+            <span>App</span>
+            <span>Last Seen</span>
+            <span>Version</span>
+            <span></span>
+            <span></span>
+            <span>Inbound</span>
+            <span>Outbound</span>
+            <span>Actions</span>
+          </div>
+          <div id="inactive-list" class="rules-list"></div>
+        </div>
+      </section>
+
+      <section class="rules-card">
+        <div class="rules-section-title">Manual Rules</div>
+        <div id="rules-list" class="rules-list"></div>
+      </section>
+
+      <section class="rules-card">
+        <div class="rules-section-title">IP Blocklist</div>
+        <div class="blocklist-wrap">
+          <div class="dim small" style="margin-bottom:8px">One IP or CIDR per line. Rules apply both inbound and outbound.</div>
+          <textarea id="blocklist-input" class="blocklist-textarea" placeholder="1.2.3.4&#10;5.6.7.0/24"></textarea>
+          <div style="display:flex; gap:8px; margin-top:8px">
+            <button id="btn-save-blocklist" class="btn-secondary">Save Blocklist</button>
+            <button id="btn-reload-blocklist" class="btn-secondary">Reload</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- FIREWALL VIEW -->
+    <div id="view-firewall" class="view view-scroll" style="display:none">
+      <section class="protect-toolbar">
+        <div class="toolbar-group">
+          <button id="btn-refresh-firewall" class="btn-secondary"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>Refresh</button>
+        </div>
+        <div class="toolbar-group">
+          <label class="dim small">Category</label>
+          <select id="fw-filter" class="time-select">
+            <option value="all">All</option>
+            <option value="quick-block">Quick Blocks</option>
+            <option value="manual-rule">Manual Rules</option>
+            <option value="block-all">Block All</option>
+            <option value="block-all-exempt">Defender Exempt</option>
+            <option value="blocklist">IP Blocklist</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="toolbar-group">
+          <label class="dim small">Direction</label>
+          <select id="fw-dir-filter" class="time-select">
+            <option value="all">All</option>
+            <option value="Inbound">Inbound</option>
+            <option value="Outbound">Outbound</option>
+          </select>
+        </div>
+        <div class="toolbar-group" style="margin-left:auto">
+          <input type="text" id="fw-search" class="picker-search" style="margin:0; width:200px; padding:5px 12px" placeholder="Search rules..." />
+        </div>
+        <span id="fw-status" class="dim small" style="align-self:center"></span>
+      </section>
+
+      <section class="rules-card">
+        <div class="rules-section-title">Windows Firewall Rules (managed by Data Tracker)</div>
+        <div class="rules-header fw-header">
+          <span>App</span>
+          <span>Display Name</span>
+          <span>Direction</span>
+          <span>Action</span>
+          <span>Category</span>
+          <span>Enabled</span>
+          <span>Actions</span>
+        </div>
+        <div id="firewall-list" class="rules-list" style="max-height:none"></div>
+      </section>
+    </div>
+
+    <!-- LIVE SOCKETS VIEW -->
+    <div id="view-connections" class="view view-scroll" style="display:none">
+      <section class="protect-toolbar">
+        <div class="toolbar-group">
+          <div class="search-wrap">
+            <input type="text" id="conn-search" placeholder="Search app, IP or port..." />
+          </div>
+          <select id="conn-proto" class="time-select">
+            <option value="all">All protocols</option>
+            <option value="TCP">TCP</option>
+            <option value="UDP">UDP</option>
+          </select>
+          <select id="conn-state" class="time-select">
+            <option value="active">Active (connected)</option>
+            <option value="listen">Listening / Open</option>
+            <option value="all" selected>All sockets</option>
+          </select>
+        </div>
+        <span id="conn-status" class="dim small">Loading live sockets…</span>
+      </section>
+
+      <section class="rules-card">
+        <div class="rules-header conns-header">
+          <span>App</span>
+          <span>PID</span>
+          <span>Proto</span>
+          <span>Local (IP:Port)</span>
+          <span>Remote (IP:Port)</span>
+          <span>State</span>
+        </div>
+        <div id="conns-list" class="rules-list conns-list">
+          <div style="padding:20px; color:var(--text-dim)">Loading live sockets…</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- NETWORK SCANNER VIEW -->
+    <div id="view-network" class="view view-scroll" style="display:none">
+      <section class="protect-toolbar">
+        <div class="toolbar-group">
+          <button id="btn-scan-network" class="btn-secondary"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="M12 12l3.5-3.5"/></svg>Scan LAN Devices</button>
+        </div>
+        <span id="net-scan-status" class="dim small">Click Scan to discover devices on your local network</span>
+      </section>
+
+      <section class="rules-card">
+        <div class="rules-section-title">Local Network Devices (ARP Table)</div>
+        <div class="rules-header net-header">
+          <span>Device / IP Address</span>
+          <span>MAC Address</span>
+          <span>Vendor</span>
+        </div>
+        <div id="network-devices-list" class="rules-list" style="max-height:none"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="modal hidden">
+    <div class="modal-backdrop" onclick="closeDetail()"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <img id="detail-icon" class="detail-icon hidden" />
+          <div id="detail-avatar" class="proc-avatar large"></div>
+          <div>
+            <h2 id="detail-name">—</h2>
+            <div id="detail-path" class="dim small"></div>
+          </div>
+        </div>
+        <button class="modal-close" onclick="closeDetail()" title="Close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-stats-row">
+          <div class="circular-gauge">
+            <svg viewBox="0 0 100 100">
+              <circle class="bg" cx="50" cy="50" r="45"></circle>
+              <circle class="progress" id="gauge-progress" cx="50" cy="50" r="45"></circle>
+            </svg>
+            <div class="gauge-text"><span id="detail-total">0 MB</span></div>
+          </div>
+          <div class="detail-numbers">
+            <div class="dn-row"><span class="down-col dn-label"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>DL</span> <span id="detail-today-dl">0 B</span></div>
+            <div class="dn-row"><span class="up-col dn-label"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>UL</span> <span id="detail-today-ul">0 B</span></div>
+            <div class="dn-row"><span class="dim">Month</span> <span id="detail-month-total">0 B</span></div>
+            <div class="dn-row"><span class="dim">All Time</span> <span id="detail-all-total">0 B</span></div>
+          </div>
+        </div>
+        <div class="detail-chart-wrap">
+          <canvas id="detail-chart"></canvas>
+        </div>
+        <div id="detail-extra" class="dim small" style="margin-bottom:12px"></div>
+        <div id="detail-conns-wrap" class="detail-conns-wrap hidden">
+          <div class="detail-conns-title">Active Connections</div>
+          <div id="detail-conns-list" class="detail-conns-list"></div>
+        </div>
+        <div id="detail-qos-wrap" class="qos-wrap">
+          <div class="detail-conns-title">Speed Limit &amp; Priority
+            <span id="qos-active-tag" class="qos-active-tag hidden">ACTIVE</span>
+          </div>
+          <div class="qos-form">
+            <div class="qos-field">
+              <label for="qos-upload">Upload limit (KB/s)</label>
+              <input type="number" id="qos-upload" min="0" max="10000000" step="1" placeholder="Unlimited" />
+            </div>
+            <div class="qos-field">
+              <label for="qos-priority">Priority</label>
+              <select id="qos-priority">
+                <option value="normal">Normal</option>
+                <option value="high">High (DSCP EF)</option>
+                <option value="low">Low (DSCP CS1)</option>
+              </select>
+            </div>
+            <button id="qos-apply" class="btn-secondary btn-tiny" type="button">Apply</button>
+          </div>
+          <div class="qos-hint" id="qos-hint">
+            0 or empty = unlimited. Upload is throttled by the Windows QoS Packet Scheduler (egress).
+            Download limiting needs a kernel driver and is not available. Priority sets the DSCP tag
+            (EF / CS1) and the process CPU priority (Above / Below normal).
+          </div>
+        </div>
+        <div class="fw-toggle-container">
+          <div class="fw-row">
+            <div>
+              <div class="fw-title">Download (Inbound)</div>
+              <div class="fw-sub" id="fw-in-text">Allowed</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="fw-toggle-in"><span class="slider round"></span></label>
+          </div>
+          <div class="fw-row">
+            <div>
+              <div class="fw-title">Upload (Outbound)</div>
+              <div class="fw-sub" id="fw-out-text">Allowed</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="fw-toggle-out"><span class="slider round"></span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- History Graph Modal -->
+  <div id="history-graph-modal" class="modal hidden">
+    <div class="modal-backdrop" onclick="closeHistoryGraph()"></div>
+    <div class="modal-content" style="width: 600px;">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <img id="hg-icon" class="detail-icon hidden" />
+          <div id="hg-avatar" class="proc-avatar large">?</div>
+          <div>
+            <h2 id="hg-title" style="color: var(--accent);">Process Name</h2>
+            <div id="hg-date" class="dim small">Date</div>
+          </div>
+        </div>
+        <button class="modal-close" onclick="closeHistoryGraph()" title="Close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-chart-wrap" style="height: 200px;">
+          <canvas id="history-graph-canvas"></canvas>
+        </div>
+        <div style="display:flex; gap: 20px; justify-content:center; margin-top: 16px; font-family: monospace;">
+          <span class="down-col dn-label"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>Total Download: <span id="hg-dl">0 B</span></span>
+          <span class="up-col dn-label"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>Total Upload: <span id="hg-ul">0 B</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="process-picker-modal" class="modal hidden">
+    <div class="modal-backdrop" onclick="closeProcessPicker()"></div>
+    <div class="modal-content picker-modal">
+      <div class="modal-header">
+        <div>
+          <h2 style="color: var(--accent);">Pick a Process</h2>
+          <div class="dim small">Apps with network activity are highlighted.</div>
+        </div>
+        <button class="modal-close" onclick="closeProcessPicker()" title="Close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <input type="text" id="pp-search" class="picker-search" placeholder="Search by name or path..." />
+      <div id="pp-list" class="pp-list"></div>
+    </div>
+  </div>
+
+  <div id="save-profile-modal" class="modal hidden">
+    <div class="modal-backdrop" onclick="closeSaveProfile()"></div>
+    <div class="modal-content" style="width: 400px;">
+      <div class="modal-header">
+        <h2 style="color: var(--accent);">Save Profile As</h2>
+        <button class="modal-close" onclick="closeSaveProfile()" title="Close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="profile-name-input" class="picker-search" placeholder="Profile name" />
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:16px">
+          <button class="btn-secondary" onclick="closeSaveProfile()">Cancel</button>
+          <button class="btn-secondary active" onclick="confirmSaveProfile()">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cleanup-log-modal" class="modal hidden">
+    <div class="modal-backdrop" onclick="closeCleanupLog()"></div>
+    <div class="modal-content" style="width: 700px; max-height: 80vh; display:flex; flex-direction:column;">
+      <div class="modal-header">
+        <h2 style="color: var(--accent);">Cleanup Log</h2>
+        <button class="modal-close" onclick="closeCleanupLog()" title="Close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div id="cleanup-log-list" class="pp-list" style="min-height:200px"></div>
+    </div>
+  </div>
+
+  <div id="quota-modal" class="modal hidden">
+    <div class="modal-backdrop" onclick="closeQuotaModal()"></div>
+    <div class="modal-content" style="width: 560px;">
+      <div class="modal-header">
+        <div>
+          <h2 style="color: var(--accent);">Usage Quotas &amp; Alerts</h2>
+          <div class="dim small">Alerts show in-app (banner + toast) and can optionally be emailed via SMTP.</div>
+        </div>
+        <button class="modal-close" onclick="closeQuotaModal()" title="Close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="quota-usage-grid">
+          <div class="quota-card" id="qm-today-card">
+            <div class="quota-card-head"><span>Today</span><span id="qm-today-pct" class="quota-pct">—</span></div>
+            <div class="quota-used" id="qm-today-used">0 B</div>
+            <div class="quota-sub" id="qm-today-sub">No daily quota set</div>
+            <div class="quota-bar"><div id="qm-today-bar" class="quota-bar-fill" style="width:0%"></div></div>
+          </div>
+          <div class="quota-card" id="qm-month-card">
+            <div class="quota-card-head"><span>This month</span><span id="qm-month-pct" class="quota-pct">—</span></div>
+            <div class="quota-used" id="qm-month-used">0 B</div>
+            <div class="quota-sub" id="qm-month-sub">No monthly quota set</div>
+            <div class="quota-bar"><div id="qm-month-bar" class="quota-bar-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div class="quota-form-grid">
+          <label for="qm-daily">Daily quota (GB)</label>
+          <input type="number" id="qm-daily" min="0" step="0.1" placeholder="0 = off" />
+          <label for="qm-monthly">Monthly quota (GB)</label>
+          <input type="number" id="qm-monthly" min="0" step="0.1" placeholder="0 = off" />
+          <label for="qm-warn">Warn at (% of quota)</label>
+          <input type="number" id="qm-warn" min="1" max="99" placeholder="80" />
+        </div>
+
+        <div class="quota-section-title">Email alerts (optional)</div>
+        <label class="quota-check"><input type="checkbox" id="qm-email-enabled" /> Send an email when a quota warning / limit is reached</label>
+        <div class="quota-smtp-grid">
+          <label for="qm-smtp-host">SMTP host</label>
+          <input type="text" id="qm-smtp-host" placeholder="smtp.gmail.com" />
+          <label for="qm-smtp-port">Port</label>
+          <input type="number" id="qm-smtp-port" min="1" max="65535" placeholder="587" />
+          <label for="qm-smtp-user">Username</label>
+          <input type="text" id="qm-smtp-user" placeholder="you@gmail.com" autocomplete="off" />
+          <label for="qm-smtp-pass">Password</label>
+          <input type="password" id="qm-smtp-pass" placeholder="App password" autocomplete="new-password" />
+          <label for="qm-smtp-from">From</label>
+          <input type="text" id="qm-smtp-from" placeholder="you@gmail.com" />
+          <label for="qm-smtp-to">To</label>
+          <input type="text" id="qm-smtp-to" placeholder="you@gmail.com (comma-separate for more)" />
+        </div>
+        <div class="dim small" style="margin-top:6px">
+          Port 465 uses implicit TLS; other ports use STARTTLS. SMTP credentials are stored locally in settings.json.
+        </div>
+
+        <div class="quota-actions">
+          <button id="qm-test-email" class="btn-secondary btn-tiny" type="button">Send Test Email</button>
+          <span id="qm-test-status" class="dim small"></span>
+          <span style="flex:1"></span>
+          <button class="btn-secondary btn-tiny" type="button" onclick="closeQuotaModal()">Cancel</button>
+          <button id="qm-save" class="btn-secondary btn-tiny active" type="button">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="about-modal" class="modal hidden">
+    <div class="modal-backdrop" onclick="closeAboutModal()"></div>
+    <div class="modal-content about-modal">
+      <div class="modal-header">
+        <div class="about-hero">
+          <svg class="about-logo" viewBox="0 0 32 32" aria-hidden="true">
+            <defs>
+              <linearGradient id="aboutGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#22c55e"/>
+                <stop offset="1" stop-color="#0ea5e9"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#aboutGrad)"/>
+            <path d="M8.5 20.5l4.6-10 3 6 2.1-3.2 3.8 7.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <h2 class="about-name">Data <span>Tracker</span></h2>
+            <div class="about-tagline">Network traffic monitor for Windows</div>
+          </div>
+        </div>
+        <button class="modal-close" onclick="closeAboutModal()" title="Close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <p class="about-desc">
+          Data Tracker is a free, offline and real-time network traffic monitor for Windows.
+          It shows exactly which applications use your internet, how much they download and upload,
+          and gives you full control over their network access.
+        </p>
+        <div class="about-features">
+          <span class="about-chip">Live per-app download &amp; upload speed</span>
+          <span class="about-chip">Daily, monthly &amp; yearly history</span>
+          <span class="about-chip">Per Wi-Fi network usage profiles</span>
+          <span class="about-chip">Block apps with Windows Firewall</span>
+          <span class="about-chip">Block All mode</span>
+          <span class="about-chip">Upload speed limit &amp; priority (QoS)</span>
+          <span class="about-chip">Live socket connections</span>
+          <span class="about-chip">LAN device discovery</span>
+          <span class="about-chip">Usage quotas &amp; email alerts</span>
+          <span class="about-chip">Floating mini graph</span>
+        </div>
+        <div class="about-info-grid">
+          <div class="about-info-row">
+            <span class="about-info-label">Version</span>
+            <span class="about-info-val mono" id="about-version">v0.1.0</span>
+          </div>
+          <div class="about-info-row">
+            <span class="about-info-label">Written in</span>
+            <span class="about-info-val">Rust (backend) &middot; HTML, CSS &amp; JavaScript (interface)</span>
+          </div>
+          <div class="about-info-row">
+            <span class="about-info-label">Framework</span>
+            <span class="about-info-val">Tauri 2</span>
+          </div>
+          <div class="about-info-row">
+            <span class="about-info-label">Platform</span>
+            <span class="about-info-val">Windows 10 / 11 (x64)</span>
+          </div>
+          <div class="about-info-row">
+            <span class="about-info-label">Author</span>
+            <span class="about-info-val about-author">Mohammad sajadi</span>
+          </div>
+        </div>
+        <div class="about-footer">Data Tracker &mdash; designed &amp; developed by Mohammad sajadi &middot; 2026</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

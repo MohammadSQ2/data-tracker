@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --chip-bg: rgba(15, 23, 42, 0.055);
+      --chip-border: rgba(15, 23, 42, 0.06);
+      --down: #22c55e;
+      --up: #0ea5e9;
+      --total: #5b6779;
+    }
+    body[data-theme="dark"] {
+      --bg: #0d1320;
+      --chip-bg: rgba(255, 255, 255, 0.07);
+      --chip-border: rgba(255, 255, 255, 0.07);
+      --down: #4ade80;
+      --up: #38bdf8;
+      --total: #93a1b8;
+    }
+    html, body {
+      margin: 0; padding: 0;
+      width: 100%; height: 100%;
+      background: var(--bg);
+      color: #0f172a;
+      font-family: -apple-system, "Segoe UI", sans-serif;
+      overflow: hidden;
+      user-select: none; -webkit-user-select: none;
+    }
+    body[data-theme="dark"] { color: #e8eef8; }
+    canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .overlay {
+      position: absolute; top: 7px; left: 8px;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+      pointer-events: none; z-index: 1;
+      font-family: 'JetBrains Mono', 'Consolas', monospace;
+    }
+    .chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 7px; border-radius: 8px;
+      background: var(--chip-bg); border: 1px solid var(--chip-border);
+      font-weight: 700; font-size: 12px; line-height: 1.45;
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+      backdrop-filter: blur(6px);
+    }
+    .chip svg { display: block; flex-shrink: 0; }
+    .chip-down { color: var(--down); }
+    .chip-up { color: var(--up); }
+    .chip .sub { color: var(--total); font-weight: 600; font-size: 10.5px; margin-left: 3px; }
+    .win-close {
+      position: absolute; top: 6px; right: 6px;
+      width: 20px; height: 20px; padding: 0;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      border: 1px solid var(--chip-border);
+      background: var(--chip-bg);
+      color: var(--total);
+      cursor: pointer;
+      z-index: 3;
+      opacity: 0.8;
+      transition: background .15s, border-color .15s, color .15s, opacity .15s;
+    }
+    .win-close:hover {
+      opacity: 1;
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #ef4444;
+    }
+    .win-close svg { display: block; }
+  </style>
+</head>
+<body data-tauri-drag-region>
+  <div class="overlay" id="overlay" data-tauri-drag-region>
+    <div id="chip1" class="chip chip-down"></div>
+    <div id="chip2" class="chip chip-up"></div>
+  </div>
+  <button id="btn-close" class="win-close" title="Close" aria-label="Close">
+    <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <canvas id="c"></canvas>
+  <script>
+    const { invoke } = window.__TAURI__.core;
+    const { getCurrentWindow } = window.__TAURI__.window;
+    document.getElementById("btn-close").addEventListener("mousedown", (e) => {
+      e.stopPropagation();
+    });
+    document.getElementById("btn-close").addEventListener("click", async (e) => {
+      e.stopPropagation();
+      try {
+        // Hide rather than close: the window stays alive so the tray menu and
+        // the main window's Mini Graph button can bring it back.
+        await getCurrentWindow().hide();
+      } catch (err) { console.error("mini close", err); }
+    });
+    const canvas = document.getElementById("c");
+    const ctx = canvas.getContext("2d");
+
+    const IC_DOWN = '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>';
+    const IC_UP = '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>';
+
+    const WINDOW_SECS = 90;
+    let targetD = [], targetU = [];
+    let dispD = [], dispU = [];
+    let smoothMax = 0;
+    let targetMax = 1024;
+    let overlayVisible = true;
+    let isDark = false;
+    let dpr = window.devicePixelRatio || 1;
+    let cssW = 0, cssH = 0;
+
+    // The canvas is laid out by CSS (100% of the window) and its backing store
+    // is kept in lockstep with that box and the live devicePixelRatio. WebView2
+    // can change the viewport/DPI without a resize event reaching the page
+    // (window created hidden, later shown, display scaling changed), so this
+    // is re-checked on every frame and never stores a fixed pixel size.
+    function resize() {
+      const w = canvas.clientWidth || window.innerWidth;
+      const h = canvas.clientHeight || window.innerHeight;
+      const ndpr = window.devicePixelRatio || 1;
+      const bw = Math.round(w * ndpr), bh = Math.round(h * ndpr);
+      if (w === cssW && h === cssH && ndpr === dpr && canvas.width === bw && canvas.height === bh) return;
+      cssW = w; cssH = h; dpr = ndpr;
+      canvas.width = bw;
+      canvas.height = bh;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function fmt(n) {
+      n = Number(n) || 0;
+      if (n < 1024) return n.toFixed(0) + "B";
+      if (n < 1048576) return (n / 1024).toFixed(1) + "KB";
+      if (n < 1073741824) return (n / 1048576).toFixed(1) + "MB";
+      return (n / 1073741824).toFixed(2) + "GB";
+    }
+    function fmtRate(n) { return fmt(n) + "/s"; }
+    function niceMax(v) {
+      if (!isFinite(v) || v <= 0) return 1024;
+      const exp = Math.floor(Math.log10(v));
+      const base = Math.pow(10, exp);
+      const f = v / base;
+      const nf = f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10;
+      return nf * base;
+    }
+
+    function applyTheme(theme) {
+      let resolved = theme || "light";
+      if (resolved === "system") {
+        resolved = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      if (resolved !== "dark") resolved = "light";
+      if (document.body.getAttribute("data-theme") !== resolved) {
+        document.body.setAttribute("data-theme", resolved);
+        isDark = resolved === "dark";
+      }
+    }
+
+    const overlay = document.getElementById("overlay");
+    const chip1 = document.getElementById("chip1");
+    const chip2 = document.getElementById("chip2");
+
+    function renderOverlay(mode, downRate, upRate, todayIn, todayOut) {
+      if (mode === "graph") {
+        overlayVisible = false;
+        overlay.style.display = "none";
+        return;
+      }
+      overlayVisible = true;
+      overlay.style.display = "flex";
+      if (mode === "totals") {
+        chip1.innerHTML = `${IC_DOWN}<span>${fmt(todayIn)}</span>`;
+        chip2.innerHTML = `${IC_UP}<span>${fmt(todayOut)}</span>`;
+      } else if (mode === "both") {
+        chip1.innerHTML = `${IC_DOWN}<span>${fmtRate(downRate)}</span><span class="sub">${fmt(todayIn)}</span>`;
+        chip2.innerHTML = `${IC_UP}<span>${fmtRate(upRate)}</span><span class="sub">${fmt(todayOut)}</span>`;
+      } else {
+        chip1.innerHTML = `${IC_DOWN}<span>${fmtRate(downRate)}</span>`;
+        chip2.innerHTML = `${IC_UP}<span>${fmtRate(upRate)}</span>`;
+      }
+    }
+
+    /* Data arrives every ~400 ms; displayed values glide toward it every frame. */
+    function reconcile(res) {
+      let hd = res.history || [];
+      let hu = res.history_up || [];
+      const n = Math.min(hd.length, hu.length);
+      if (n < 2) {
+        targetD = []; targetU = [];
+        dispD = []; dispU = [];
+        return;
+      }
+      const from = Math.max(0, n - WINDOW_SECS);
+      const oD = hd.length - n;
+      const oU = hu.length - n;
+      const nd = [], nu = [];
+      for (let i = from; i < n; i++) {
+        nd.push(Number(hd[oD + i][1]) || 0);
+        nu.push(Number(hu[oU + i][1]) || 0);
+      }
+      const oldLen = dispD.length;
+      const newLen = nd.length;
+      if (oldLen === 0) {
+        dispD = nd.slice();
+        dispU = nu.slice();
+      } else if (newLen > oldLen) {
+        const add = newLen - oldLen;
+        const keep = Math.min(oldLen, newLen);
+        const baseD = dispD.slice(oldLen - keep);
+        const baseU = dispU.slice(oldLen - keep);
+        const lastD = baseD.length ? baseD[baseD.length - 1] : nd[0];
+        const lastU = baseU.length ? baseU[baseU.length - 1] : nu[0];
+        dispD = baseD.concat(new Array(add).fill(lastD));
+        dispU = baseU.concat(new Array(add).fill(lastU));
+      } else if (newLen < oldLen) {
+        dispD = dispD.slice(oldLen - newLen);
+        dispU = dispU.slice(oldLen - newLen);
+      }
+      targetD = nd;
+      targetU = nu;
+      let peak = 0;
+      for (let i = 0; i < newLen; i++) {
+        if (nd[i] > peak) peak = nd[i];
+        if (nu[i] > peak) peak = nu[i];
+      }
+      targetMax = Math.max(1024, niceMax(peak * 1.15));
+    }
+
+    function palette() {
+      return isDark
+        ? { down: "#4ade80", downFill: "rgba(74,222,128,0.60)", up: "#38bdf8", upFill: "rgba(56,189,248,0.50)", grid: "rgba(148,163,184,0.11)", base: "rgba(148,163,184,0.25)", panel: "#0d1320" }
+        : { down: "#22c55e", downFill: "rgba(34,197,94,0.55)", up: "#0ea5e9", upFill: "rgba(14,165,233,0.45)", grid: "rgba(15,23,42,0.07)", base: "rgba(15,23,42,0.14)", panel: "#ffffff" };
+    }
+
+    function draw(now) {
+      resize();
+      const w = cssW, h = cssH;
+      if (w < 10 || h < 10) return;
+      ctx.clearRect(0, 0, w, h);
+      const c = palette();
+      const left = 10, right = w - 10;
+      // In graph mode leave a strip at the top so the close button never
+      // sits on top of the plotted line.
+      const top = overlayVisible ? 54 : 26;
+      const bottom = h - 9;
+      const chartW = Math.max(1, right - left);
+      const chartH = Math.max(1, bottom - top);
+      const baseY = bottom;
+
+      // subtle grid lines
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 4]);
+      ctx.strokeStyle = c.grid;
+      for (let g = 0; g <= 2; g++) {
+        const y = Math.round(top + (g / 2) * chartH) + 0.5;
+        ctx.beginPath();
+        ctx.moveTo(left, y);
+        ctx.lineTo(right, y);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      ctx.strokeStyle = c.base;
+      ctx.beginPath();
+      ctx.moveTo(left, baseY + 0.5);
+      ctx.lineTo(right, baseY + 0.5);
+      ctx.stroke();
+
+      const n = dispD.length;
+      if (n < 2) {
+        ctx.fillStyle = c.base;
+        ctx.font = "11px 'Segoe UI', sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("Collecting traffic…", w / 2, (top + bottom) / 2);
+        return;
+      }
+
+      const px = (i) => left + (i / (n - 1)) * chartW;
+      const py = (v) => baseY - Math.min(1, Math.max(0, v / (smoothMax || 1))) * chartH;
+
+      const tracePath = (vals) => {
+        ctx.moveTo(px(0), py(vals[0]));
+        for (let i = 1; i < n - 1; i++) {
+          const xc = (px(i) + px(i + 1)) / 2;
+          const yc = (py(vals[i]) + py(vals[i + 1])) / 2;
+          ctx.quadraticCurveTo(px(i), py(vals[i]), xc, yc);
+        }
+        ctx.lineTo(px(n - 1), py(vals[n - 1]));
+      };
+
+      const drawSeries = (vals, stroke, fill, lineW, glow) => {
+        // area fill: solid colour all the way down to the baseline
+        ctx.beginPath();
+        tracePath(vals);
+        ctx.lineTo(px(n - 1), baseY);
+        ctx.lineTo(px(0), baseY);
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+
+        // stroke
+        ctx.save();
+        ctx.beginPath();
+        tracePath(vals);
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = lineW;
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        if (glow) { ctx.shadowColor = stroke; ctx.shadowBlur = 7; }
+        ctx.stroke();
+        ctx.restore();
+
+        // end dot
+        const ex = px(n - 1), ey = py(vals[n - 1]);
+        ctx.save();
+        ctx.shadowColor = stroke;
+        ctx.shadowBlur = 9;
+        ctx.fillStyle = stroke;
+        ctx.beginPath();
+        ctx.arc(ex, ey, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        ctx.strokeStyle = c.panel;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(ex, ey, 3.2, 0, Math.PI * 2);
+        ctx.stroke();
+      };
+
+      drawSeries(dispU, c.up, c.upFill, 1.7, false);
+      drawSeries(dispD, c.down, c.downFill, 2.2, true);
+
+      // soft pulse ring on the newest download sample
+      const prop = (now % 1400) / 1400;
+      const ex = px(n - 1), ey = py(dispD[n - 1]);
+      ctx.save();
+      ctx.globalAlpha = (1 - prop) * 0.5;
+      ctx.strokeStyle = c.down;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(ex, ey, 3.2 + prop * 8, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    let lastFrame = 0;
+    function frame(now) {
+      const dt = Math.min(0.1, lastFrame ? (now - lastFrame) / 1000 : 0.016);
+      lastFrame = now;
+      const k = 1 - Math.exp(-dt / 0.12);
+      for (let i = 0; i < dispD.length; i++) {
+        dispD[i] += (targetD[i] - dispD[i]) * k;
+        dispU[i] += (targetU[i] - dispU[i]) * k;
+        if (Math.abs(dispD[i]) < 0.01) dispD[i] = 0;
+        if (Math.abs(dispU[i]) < 0.01) dispU[i] = 0;
+      }
+      if (!smoothMax) smoothMax = targetMax;
+      smoothMax += (targetMax - smoothMax) * (1 - Math.exp(-dt / 0.3));
+      draw(now);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    let inFlight = false;
+    async function poll() {
+      if (inFlight) return;
+      inFlight = true;
+      try {
+        const res = await invoke("get_mini_data");
+        applyTheme(res.theme);
+        renderOverlay(res.mode, res.down_rate, res.up_rate, res.today_in, res.today_out);
+        reconcile(res);
+      } catch (e) { console.error(e); }
+      finally { inFlight = false; }
+    }
+    setInterval(poll, 400);
+    poll();
+  </script>
+</body>
+</html>
