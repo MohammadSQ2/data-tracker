@@ -11,5 +11,5 @@ cargo build --release
 if errorlevel 1 exit /b 1
 
 echo.
-echo Built: %~dp0target\release\glasswire-rs.exe
+echo Built: %~dp0target\release\DataTracker.exe
 endlocal

@@ -64,15 +64,15 @@ Built in **Rust** with **Tauri 2** (WebView2 front-end, no Node.js toolchain req
 Grab the ready-to-run portable binary from the repository:
 
 ```
-dist/glasswire-rs.exe
+dist/DataTracker.exe
 ```
 
 **Or download the packaged release** (executable + full source in one archive):
 
 [![Download](https://img.shields.io/badge/Download-Data--Tracker--v0.1.0-22c55e?style=for-the-badge&logo=github)](https://github.com/MohammadSQ2/data-tracker/releases/latest)
 
-- `Data-Tracker-v0.1.0-windows-x64.zip` — source tree + `dist/glasswire-rs.exe`
-- `glasswire-rs.exe` — the standalone portable executable
+- `Data-Tracker-v0.1.0-windows-x64.zip` — source tree + `dist/DataTracker.exe`
+- `DataTracker.exe` — the standalone portable executable
 
 - Windows 10 / 11 **x64**, run **as Administrator** (the app will offer to elevate itself).
 - **WebView2 Runtime** is required (pre-installed on Windows 11 and current Windows 10).
@@ -80,7 +80,7 @@ dist/glasswire-rs.exe
 
 ### 🚀 Quick start
 
-1. Download `glasswire-rs.exe` (or build it below).
+1. Download `DataTracker.exe` (or build it below).
 2. Double-click it, accept the UAC prompt.
 3. Watch **Traffic Monitor** fill up, then switch to **Protect** to block an app's inbound or outbound traffic with one switch.
 4. Close the window to send it to the tray; use the tray menu → **Quit** to really exit.
@@ -110,7 +110,7 @@ or simply:
 cmd /c build.cmd
 ```
 
-The output is `target\release\glasswire-rs.exe` — a single self-contained executable. The first build downloads crates and takes a few minutes; incremental builds take seconds.
+The output is `target\release\DataTracker.exe` — a single self-contained executable. The first build downloads crates and takes a few minutes; incremental builds take seconds.
 
 **Remove the 24 h warm-up wait (optional behaviour note)**
 
@@ -170,7 +170,7 @@ In both cases packets are parsed (`etherparse`), matched to the owning process (
 ├─ build.cmd           one-shot release build script
 ├─ Cargo.toml / Cargo.lock
 ├─ tauri.conf.json     window layout, tray, product metadata
-└─ dist/glasswire-rs.exe   prebuilt portable binary
+└─ dist/DataTracker.exe   prebuilt portable binary
 ```
 
 ### 📦 Tech stack
@@ -195,9 +195,9 @@ In both cases packets are parsed (`etherparse`), matched to the owning process (
 
 <div dir="ltr" style="text-align:left">
 
-Data Tracker · Windows network monitor · network traffic monitor · per-app bandwidth usage · data usage tracker · real-time download/upload speed graph · Windows Firewall manager · block app internet access · Wi-Fi SSID traffic tracker · LAN device scanner · ARP scan · connections monitor · process network monitor · quota and alerts · QoS upload limit · portable exe · Rust · Tauri 2 · GlassWire alternative · NetLimiter alternative · open source
+Data Tracker · Windows network monitor · network traffic monitor · per-app bandwidth usage · data usage tracker · real-time download/upload speed graph · Windows Firewall manager · block app internet access · Wi-Fi SSID traffic tracker · LAN device scanner · ARP scan · connections monitor · process network monitor · quota and alerts · QoS upload limit · portable exe · Rust · Tauri 2 · NetLimiter alternative · open source
 
-#network_monitor #traffic_monitor #bandwidth_monitor #data_usage #windows_firewall #network_traffic #wifi_monitor #process_monitor #system_monitor #rust #tauri #windows #desktop_app #portable_app #open_source #glasswire_alternative
+#network_monitor #traffic_monitor #bandwidth_monitor #data_usage #windows_firewall #network_traffic #wifi_monitor #process_monitor #system_monitor #rust #tauri #windows #desktop_app #portable_app #open_source
 
 </div>
 
@@ -251,11 +251,11 @@ Data Tracker · Windows network monitor · network traffic monitor · per-app ba
 
 | فایل | توضیح |
 | --- | --- |
-| `glasswire-rs.exe` | فقط خود برنامه (حدود ۱۳ مگابایت)؛ پرتابل و بدون نصب |
-| `Data-Tracker-v0.1.0-windows-x64.zip` | سورس کامل + `dist/glasswire-rs.exe` داخل یک زیپ |
+| `DataTracker.exe` | فقط خود برنامه (حدود ۱۳ مگابایت)؛ پرتابل و بدون نصب |
+| `Data-Tracker-v0.1.0-windows-x64.zip` | سورس کامل + `dist/DataTracker.exe` داخل یک زیپ |
 
 
-البته فایل اجرایی داخل خود مخزن هم هست: `dist/glasswire-rs.exe`.
+البته فایل اجرایی داخل خود مخزن هم هست: `dist/DataTracker.exe`.
 
 **پیش‌نیازها**
 
@@ -266,7 +266,7 @@ Data Tracker · Windows network monitor · network traffic monitor · per-app ba
 
 ### 🚀 شروع سریع
 
-۱. فایل `glasswire-rs.exe` را دانلود کن (یا اگر سورس را گرفتی، خودت بیلدش کن؛ پایین توضیح داده شده).  
+۱. فایل `DataTracker.exe` را دانلود کن (یا اگر سورس را گرفتی، خودت بیلدش کن؛ پایین توضیح داده شده).  
 ۲. دوبار کلیک کن و تأیید UAC را بزن.  
 ۳. در تب **Traffic Monitor** نمودار و لیست برنامه‌ها را ببین.  
 ۴. برای قطع اینترنت یک برنامه، برو به **Protect** و جلوی ورودی یا خروجی آن برنامه را ببند.  
@@ -305,7 +305,7 @@ cmd /c build.cmd
 
 </div>
 
-خروجی `target\release\glasswire-rs.exe` است؛ یک فایل مستقل. بیلد اول چند دقیقه طول می‌کشد چون crateها دانلود می‌شوند، ولی بیلدهای بعدی چند ثانیه‌ای هستند.
+خروجی `target\release\DataTracker.exe` است؛ یک فایل مستقل. بیلد اول چند دقیقه طول می‌کشد چون crateها دانلود می‌شوند، ولی بیلدهای بعدی چند ثانیه‌ای هستند.
 
 **درباره‌ی نمودار ۲۴ ساعته**
 
@@ -322,7 +322,7 @@ cmd /c build.cmd
 
 ### 🗂 فایل‌هایی که برنامه می‌سازد
 
-همه‌ی این فایل‌ها کنار فایل اجرایی (`glasswire-rs.exe`) ساخته می‌شوند:
+همه‌ی این فایل‌ها کنار فایل اجرایی (`DataTracker.exe`) ساخته می‌شوند:
 
 | فایل | کاربرد |
 | --- | --- |
@@ -358,9 +358,9 @@ cmd /c build.cmd
 
 <div dir="ltr" style="text-align:left">
 
-Data Tracker · Windows network monitor · network traffic monitor · per-app bandwidth usage · data usage tracker · real-time download/upload speed graph · Windows Firewall manager · block app internet access · Wi-Fi SSID traffic tracker · LAN device scanner · ARP scan · connections monitor · process network monitor · quota and alerts · QoS upload limit · portable exe · Rust · Tauri 2 · GlassWire alternative · NetLimiter alternative · open source
+Data Tracker · Windows network monitor · network traffic monitor · per-app bandwidth usage · data usage tracker · real-time download/upload speed graph · Windows Firewall manager · block app internet access · Wi-Fi SSID traffic tracker · LAN device scanner · ARP scan · connections monitor · process network monitor · quota and alerts · QoS upload limit · portable exe · Rust · Tauri 2 · NetLimiter alternative · open source
 
-#network_monitor #traffic_monitor #bandwidth_monitor #data_usage #windows_firewall #network_traffic #wifi_monitor #process_monitor #system_monitor #rust #tauri #windows #desktop_app #portable_app #open_source #glasswire_alternative
+#network_monitor #traffic_monitor #bandwidth_monitor #data_usage #windows_firewall #network_traffic #wifi_monitor #process_monitor #system_monitor #rust #tauri #windows #desktop_app #portable_app #open_source
 
 </div>
 
