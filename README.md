@@ -335,46 +335,6 @@ cmd /c build.cmd
 | `quota_alerts.json` | وضعیت هشدارهای سهمیه (برای جلوگیری از ارسال تکراری) |
 | `glasswire-rs.log` | لاگ برنامه برای عیب‌یابی |
 
-### 🧱 ساختار پروژه
-
-<div dir="ltr" style="text-align:left">
-
-```text
-├─ src/
-│  ├─ main.rs          startup, tray, elevation, background threads, window fitting
-│  ├─ capture.rs       Npcap capture loop + fallback selection
-│  ├─ pcap_dyn.rs      runtime binding to wpcap.dll (no hard import)
-│  ├─ rawcap.rs        Npcap-free capture (SOCK_RAW + SIO_RCVALL)
-│  ├─ process.rs       packet → process attribution, WAN/LAN split, pipeline processor
-│  ├─ procinfo.rs      port → PID lookup, process metadata
-│  ├─ procpaths.rs     name → path cache
-│  ├─ storage.rs       SQLite schema, batching writer, history queries
-│  ├─ firewall.rs      Windows Firewall rule management (DT-* rules, Block All)
-│  ├─ rules.rs         manual rules + profiles + cleanup log
-│  ├─ qos.rs           Windows QoS policies (upload limit / priority)
-│  ├─ quota.rs         daily/monthly quota evaluation + alerts
-│  ├─ network.rs       Wi-Fi SSID monitor, ARP device scan
-│  ├─ blocked.rs       persistent blocked paths store
-│  ├─ icons.rs         process icon extraction/cache
-│  ├─ commands.rs      the Tauri command surface (~70 commands)
-│  ├─ state.rs         shared in-memory snapshot state
-│  ├─ pipeline.rs      bounded channels between capture/processor/storage
-│  └─ settings.rs      settings store
-├─ ui/
-│  ├─ index.html       main window markup
-│  ├─ app.js           all views, polling, charts, canvas rendering
-│  ├─ mini.html        mini graph window
-│  └─ style.css        themes (light/dark)
-├─ capabilities/       Tauri v2 capability file
-├─ icons/              app icon
-├─ build.rs            tauri-build
-├─ build.cmd           one-shot release build script
-├─ Cargo.toml / Cargo.lock
-├─ tauri.conf.json     window layout, tray, product metadata
-└─ dist/glasswire-rs.exe   prebuilt portable binary
-```
-
-</div>
 
 ### 📦 فناوری‌های استفاده‌شده
 
