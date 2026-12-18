@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data Tracker — نمایشگر مصرف اینترنت و مدیریت فایروال ویندوز</title>
+  <meta name="description" content="Data Tracker یک برنامه‌ی رایگان و پرتابل برای ویندوز است که سرعت لحظه‌ای اینترنت، مصرف داده‌ی هر برنامه، تاریخچه‌ی روزانه و ماهانه، مصرف هر Wi-Fi و قطع اینترنت برنامه‌ها با فایروال ویندوز را نشان می‌دهد. ساخته‌شده با Rust و Tauri 2." />
+  <meta name="keywords" content="network monitor, traffic monitor, bandwidth monitor, data usage tracker, windows firewall, block app internet, wifi monitor, process monitor, system monitor, glasswire alternative, netlimiter alternative, rust, tauri, portable app, network traffic, packet capture, open source, Data Tracker, مانیتور شبکه, مصرف اینترنت, مانیتور ترافیک, مدیریت فایروال ویندوز, کنترل مصرف داده" />
+  <meta name="author" content="MohammadSQ2" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mohammadsq2.github.io/data-tracker/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Data Tracker" />
+  <meta property="og:title" content="Data Tracker — نمایشگر مصرف اینترنت و مدیریت فایروال ویندوز" />
+  <meta property="og:description" content="ببین کدام برنامه چقدر اینترنت می‌خورد، تاریخچه‌ی مصرف را ببین و اینترنت هر برنامه را با یک کلیک قطع کن. رایگان، پرتابل و متن‌باز." />
+  <meta property="og:url" content="https://mohammadsq2.github.io/data-tracker/" />
+  <meta property="og:image" content="https://mohammadsq2.github.io/data-tracker/screenshots/01-traffic-monitor.png" />
+  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Data Tracker — Windows network monitor & firewall manager" />
+  <meta name="twitter:description" content="Real-time traffic graph, per-app data usage, history and one-click blocking of any app's internet access. Free, portable, open source." />
+  <meta name="twitter:image" content="https://mohammadsq2.github.io/data-tracker/screenshots/01-traffic-monitor.png" />
+  <link rel="icon" href="https://raw.githubusercontent.com/MohammadSQ2/data-tracker/main/icons/icon.ico" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Data Tracker",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "UtilitiesApplication",
+    "softwareVersion": "0.1.0",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://mohammadsq2.github.io/data-tracker/",
+    "downloadUrl": "https://github.com/MohammadSQ2/data-tracker/releases/latest",
+    "codeRepository": "https://github.com/MohammadSQ2/data-tracker",
+    "description": "Portable Windows network traffic monitor, per-app bandwidth usage tracker, history and Windows Firewall manager. Built with Rust and Tauri 2.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "screenshot": "https://mohammadsq2.github.io/data-tracker/screenshots/01-traffic-monitor.png",
+    "author": { "@type": "Person", "name": "MohammadSQ2", "url": "https://github.com/MohammadSQ2" },
+    "keywords": "network monitor, traffic monitor, bandwidth monitor, data usage, windows firewall, wifi monitor, rust, tauri, glasswire alternative"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f6f8fa;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #57606a;
+      --accent: #0969da;
+      --accent-soft: #ddf4ff;
+      --green: #1a7f37;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", Tahoma, "Vazirmatn", "Noto Sans Arabic", sans-serif;
+      line-height: 1.9;
+      font-size: 17px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header { padding: 56px 0 40px; text-align: center; background: linear-gradient(180deg, var(--bg-soft), var(--bg)); border-bottom: 1px solid var(--border); }
+    header img { width: 88px; height: 88px; }
+    header h1 { margin: 12px 0 6px; font-size: 2.3rem; }
+    header .tag { color: var(--muted); font-size: 1.12rem; max-width: 720px; margin: 0 auto 22px; }
+    .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 10px; font-weight: 700; border: 1px solid var(--border); background: #fff; color: var(--text); }
+    .btn.primary { background: var(--green); border-color: var(--green); color: #fff; }
+    .btn:hover { text-decoration: none; opacity: .92; }
+    .badges { margin-top: 16px; color: var(--muted); font-size: .9rem; }
+    section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: 0; }
+    h2 { font-size: 1.55rem; margin: 0 0 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .card { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+    .card h3 { margin: 0 0 6px; font-size: 1.06rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .96rem; line-height: 1.8; }
+    .examples { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .examples li { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; }
+    .examples strong { color: var(--text); }
+    .shot { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: #fff; }
+    .shot img { display: block; width: 100%; height: auto; }
+    .shot figcaption { padding: 10px 14px; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--border); }
+    .shots { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+    code { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 6px; padding: 2px 7px; font-size: .9em; direction: ltr; display: inline-block; font-family: Consolas, "Courier New", monospace; }
+    pre { direction: ltr; text-align: left; background: #0d1117; color: #e6edf3; padding: 16px 18px; border-radius: 10px; overflow: auto; line-height: 1.6; }
+    pre code { all: unset; font-family: Consolas, "Courier New", monospace; font-size: .9rem; }
+    .note { background: var(--accent-soft); border: 1px solid #b6e3ff; border-radius: var(--radius); padding: 14px 18px; font-size: .95rem; color: #0a3069; }
+    footer { padding: 34px 0 46px; text-align: center; color: var(--muted); font-size: .92rem; }
+    .en { direction: ltr; text-align: left; color: var(--muted); }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0d1117; --bg-soft: #161b22; --border: #30363d; --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff; --accent-soft: #0c2d6b; }
+      .btn { background: #21262d; color: #e6edf3; }
+      .btn.primary { background: var(--green); border-color: var(--green); color: #fff; }
+      .note { color: #cae8ff; border-color: #1f6feb; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <img src="https://raw.githubusercontent.com/MohammadSQ2/data-tracker/main/icons/icon.ico" alt="آیکون Data Tracker" />
+    <h1>Data Tracker</h1>
+    <p class="tag">یک برنامه‌ی رایگان و پرتابل برای ویندوز که نشان می‌دهد اینترنت شما کجا خرج می‌شود؛ سرعت لحظه‌ای، مصرف هر برنامه، تاریخچه‌ی روزانه و ماهانه، و قطع اینترنت هر برنامه با یک کلیک.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/MohammadSQ2/data-tracker/releases/latest">⬇️ دانلود برای ویندوز</a>
+      <a class="btn" href="https://github.com/MohammadSQ2/data-tracker">مخزن گیت‌هاب</a>
+      <a class="btn" href="#shots">تصاویر برنامه</a>
+    </div>
+    <p class="badges">ویندوز ۱۰ و ۱۱ (نسخه‌ی ۶۴ بیتی) · بدون نصب · متن‌باز · ساخته‌شده با Rust و Tauri 2</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="what">
+    <h2>این برنامه چه کار می‌کند؟</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>📈 نشان می‌دهد</h3>
+        <p>همین الان چقدر دانلود و آپلود داری و کدام برنامه‌ها دارند از اینترنت استفاده می‌کنند.</p>
+      </div>
+      <div class="card">
+        <h3>🧮 ثبت می‌کند</h3>
+        <p>هر روز و هر ماه چقدر مصرف کرده‌ای؛ جدا برای هر برنامه و جدا برای هر شبکه‌ی Wi-Fi.</p>
+      </div>
+      <div class="card">
+        <h3>🛡 کنترل می‌کند</h3>
+        <p>با یک کلیک اینترنت ورودی یا خروجی هر برنامه را قطع می‌کنی و هر وقت خواستی برمی‌گردانی.</p>
+      </div>
+      <div class="card">
+        <h3>🔒 همه‌چیز محلی است</h3>
+        <p>داده‌ها فقط روی کامپیوتر خودت ذخیره می‌شوند؛ برنامه نه ثبت‌نام می‌خواهد نه اینترنت.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="examples">
+    <h2>چند مثال کوچک از کاربرد روزمره</h2>
+    <ul class="examples">
+      <li><strong>اینترنت کم سرعت شده و نمی‌دانی تقصیر کیست؟</strong> در صفحه‌ی اصلی نمودار زنده را ببین و از لیست پایین، برنامه‌ای که بیشترین مصرف را دارد پیدا کن. مثلاً می‌بینی <code>Steam.exe</code> دارد بازی آپدیت می‌کند یا <code>chrome.exe</code> یک ویدیو باز گذاشته.</li>
+      <li><strong>یک برنامه‌ی ناشناس خودش را آپدیت می‌کند؟</strong> در تب Protect جلوی خروج آن برنامه را ببند؛ از آن به بعد راهی اینترنت نمی‌شود تا دوباره خودت اجازه بدهی.</li>
+      <li><strong>اینترنت حجمی داری و می‌خواهی بدانی حجمت کجا رفته؟</strong> در تب History روز مورد نظر را از تقویم انتخاب کن و ببین کدام برنامه‌ها بیشترین داده را خورده‌اند.</li>
+      <li><strong>روی Wi-Fi خانه چقدر مصرف کردی و روی هاتفون چقدر؟</strong> در History → Network Profiles مصرف هر شبکه جداگانه ثبت شده است.</li>
+      <li><strong>می‌خواهی ببینی یک برنامه به کدام سرورها وصل می‌شود؟</strong> در تب Connections اتصال‌های باز هر برنامه را با IP و پورت مقصد ببین.</li>
+    </ul>
+  </section>
+
+  <section id="shots">
+    <h2>تصاویر برنامه</h2>
+    <div class="shots">
+      <figure class="shot"><img src="screenshots/01-traffic-monitor.png" alt="نمودار لحظه‌ای ترافیک و لیست مصرف برنامه‌ها در Data Tracker" loading="lazy" /><figcaption>نمودار لحظه‌ای و مصرف هر برنامه</figcaption></figure>
+      <figure class="shot"><img src="screenshots/02-protect.png" alt="بخش Protect برای قطع اینترنت برنامه‌ها" loading="lazy" /><figcaption>بخش Protect — قطع اینترنت هر برنامه</figcaption></figure>
+      <figure class="shot"><img src="screenshots/03-history.png" alt="تقویم و تاریخچه‌ی مصرف روزانه" loading="lazy" /><figcaption>تاریخچه — تقویم روزانه و شبکه‌های Wi-Fi</figcaption></figure>
+      <figure class="shot"><img src="screenshots/04-firewall.png" alt="قانون‌های Windows Firewall ساخته‌شده توسط برنامه" loading="lazy" /><figcaption>قانون‌های Windows Firewall</figcaption></figure>
+      <figure class="shot"><img src="screenshots/05-connections.png" alt="اتصال‌های زنده‌ی برنامه‌ها" loading="lazy" /><figcaption>اتصال‌های زنده‌ی TCP و UDP</figcaption></figure>
+      <figure class="shot"><img src="screenshots/06-network.png" alt="دستگاه‌های شبکه‌ی محلی" loading="lazy" /><figcaption>دستگاه‌های شبکه‌ی محلی</figcaption></figure>
+      <figure class="shot"><img src="screenshots/07-dark-theme.png" alt="پوسته‌ی تیره" loading="lazy" /><figcaption>پوسته‌ی تیره</figcaption></figure>
+      <figure class="shot"><img src="screenshots/08-mini-graph.png" alt="پنجره‌ی مینی‌گراف" loading="lazy" /><figcaption>مینی‌گراف همیشه روی دیگر پنجره‌ها</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>امکانات</h2>
+    <div class="grid">
+      <div class="card"><h3>📈 نمودار لحظه‌ای</h3><p>سرعت دانلود و آپلود با مقادیر دقیق، زوم با کشیدن ماوس و بازنشانی با یک کلیک.</p></div>
+      <div class="card"><h3>🧮 مصرف هر برنامه</h3><p>مصرف این جلسه، این دوره و سرعت لحظه‌ای هر برنامه؛ جست‌وجو، مرتب‌سازی و بستن برنامه.</p></div>
+      <div class="card"><h3>🛡 Protect</h3><p>قطع ورودی/خروجی هر برنامه، قانون دستی، پروفایل‌ها، فهرست سیاه IP و حالت Block All.</p></div>
+      <div class="card"><h3>🕘 تاریخچه</h3><p>تقویم روزانه، سهم هر برنامه، نمودار ساعتی، خلاصه‌ی ماهانه و سالانه و مصرف هر Wi-Fi.</p></div>
+      <div class="card"><h3>🔥 Firewall</h3><p>همه‌ی قانون‌های ساخته‌شده در Windows Firewall را ببین، فیلتر کن و حذف کن.</p></div>
+      <div class="card"><h3>🔌 Connections</h3><p>اتصال‌های زنده‌ی TCP/UDP با نام برنامه و آدرس مبدأ و مقصد.</p></div>
+      <div class="card"><h3>🌐 Network</h3><p>دستگاه‌های شبکه‌ی محلی از روی جدول ARP: IP، MAC و سازنده.</p></div>
+      <div class="card"><h3>📊 سهمیه و هشدار</h3><p>سقف مصرف روزانه یا ماهانه با هشدار و ایمیل، و QoS برای محدودکردن سرعت آپلود هر برنامه.</p></div>
+      <div class="card"><h3>🪟 سینی و مینی‌گراف</h3><p>برنامه در سینی می‌ماند و مینی‌گراف همیشه روی دیگر پنجره‌هاست.</p></div>
+      <div class="card"><h3>🔐 اجرای خودکار</h3><p>اجرا با بالا آمدن ویندوز و درخواست خودکار دسترسی Administrator از طریق UAC.</p></div>
+    </div>
+  </section>
+
+  <section id="download">
+    <h2>دانلود و اجرا</h2>
+    <p>فایل اجرایی پرتابل را از <a href="https://github.com/MohammadSQ2/data-tracker/releases/latest">صفحه‌ی ریلیزها</a> بردار: یا فقط <code>glasswire-rs.exe</code> (حدود ۱۳ مگابایت)، یا زیپ کامل که سورس و برنامه با هم در آن است.</p>
+    <p>دوبار کلیک کن و تأیید UAC را بزن. به Node.js یا نصب‌کننده نیازی نیست. <strong>Npcap هم اختیاری است</strong>؛ اگر نصب نباشد برنامه با راو ساکت‌های خود ویندوز ترافیک را ثبت می‌کند. <strong>WebView2 Runtime</strong> باید روی سیستم باشد که روی ویندوز ۱۰ و ۱۱ از قبل نصب است.</p>
+    <p class="note">بستن پنجره برنامه را به سینی می‌فرستد و ثبت ترافیک ادامه دارد؛ برای خروج کامل از منوی سینی گزینه‌ی <strong>Quit</strong> را بزن.</p>
+  </section>
+
+  <section id="build">
+    <h2>بیلد از روی سورس</h2>
+    <p>به Rust (نسخه‌ی stable، <code>x86_64-pc-windows-msvc</code>) و Visual Studio Build Tools با بارکاری C++ نیاز داری. بعد از گرفتن سورس:</p>
+    <pre><code>cargo build --release
+:: یا با اسکریپت آماده که محیط MSVC را خودش ست می‌کند:
+build.cmd</code></pre>
+    <p>خروجی <code>target\release\glasswire-rs.exe</code> است.</p>
+  </section>
+
+  <section id="en">
+    <h2 class="en">English summary</h2>
+    <p class="en"><strong>Data Tracker</strong> is a free, portable Windows desktop app that shows where your internet traffic goes: a live download/upload graph, per-app bandwidth usage, daily and monthly history per app and per Wi-Fi network, live TCP/UDP connections, LAN devices, quotas and alerts, and one-click blocking of any app's inbound or outbound traffic through Windows Firewall. It is built with Rust and Tauri 2, keeps all data in local SQLite files next to the executable, needs no installer, and works with or without Npcap. Download the portable <code>glasswire-rs.exe</code> or the full source + binary zip from the <a href="https://github.com/MohammadSQ2/data-tracker/releases/latest">releases page</a>.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Data Tracker · متن‌باز و رایگان · ساخته‌شده با Rust و Tauri · <a href="https://github.com/MohammadSQ2/data-tracker">GitHub</a> · <a href="https://github.com/MohammadSQ2/data-tracker/releases">Releases</a></p>
+    <p>کلمات کلیدی: مانیتور شبکه، مانیتور ترافیک، مصرف اینترنت، مدیریت فایروال ویندوز، مانیتور Wi-Fi، جایگزین GlassWire، برنامه‌ی پرتابل ویندوز، network monitor, traffic monitor, bandwidth monitor, data usage tracker</p>
+  </div>
+</footer>
+
+</body>
+</html>

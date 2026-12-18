@@ -14,7 +14,7 @@
 [![Size](https://img.shields.io/badge/exe-13.1%20MB-8b5cf6)](#download)
 [![Release](https://img.shields.io/github/v/release/MohammadSQ2/data-tracker?label=release&color=22c55e)](https://github.com/MohammadSQ2/data-tracker/releases/latest)
 
-[**English**](#english) · [**فارسی**](#فارسی)
+[**English**](#english) · [**فارسی**](#فارسی) · [**Website**](https://mohammadsq2.github.io/data-tracker/)
 
 </div>
 
@@ -191,6 +191,16 @@ In both cases packets are parsed (`etherparse`), matched to the owning process (
 - SSID tracking relies on the Wi-Fi adapter being present and the WLAN service running.
 - The bundled binary was compiled with VS 2026 Enterprise (MSVC 14.50) and Rust 1.100.1; rebuilding with a newer toolchain is fine.
 
+### 🔎 Keywords
+
+<div dir="ltr" style="text-align:left">
+
+Data Tracker · Windows network monitor · network traffic monitor · per-app bandwidth usage · data usage tracker · real-time download/upload speed graph · Windows Firewall manager · block app internet access · Wi-Fi SSID traffic tracker · LAN device scanner · ARP scan · connections monitor · process network monitor · quota and alerts · QoS upload limit · portable exe · Rust · Tauri 2 · GlassWire alternative · NetLimiter alternative · open source
+
+#network_monitor #traffic_monitor #bandwidth_monitor #data_usage #windows_firewall #network_traffic #wifi_monitor #process_monitor #system_monitor #rust #tauri #windows #desktop_app #portable_app #open_source #glasswire_alternative
+
+</div>
+
 ---
 
 <a id="فارسی"></a>
@@ -199,160 +209,201 @@ In both cases packets are parsed (`etherparse`), matched to the owning process (
 
 ## فارسی
 
-**Data Tracker** یک برنامه‌ی دسکتاپ ویندوزی است که نشان می‌دهد هر بایت ترافیک از کجا آمده و به کجا رفته است. این برنامه ترافیک شبکه را به‌صورت لحظه‌ای ثبت می‌کند، هر بسته را به پردازه‌ی (Process) دقیق فرستنده/گیرنده نسبت می‌دهد، آمار دائمی به‌تفکیک برنامه، روز و نام شبکه‌ی Wi-Fi را در یک پایگاه‌داده‌ی SQLite محلی نگه می‌دارد و به شما اجازه می‌دهد ترافیک ورودی یا خروجی هر برنامه را با یک کلید مسدود کنید.
+**Data Tracker** یک برنامه‌ی رایگان برای ویندوز است که نشان می‌دهد اینترنت شما کجا خرج می‌شود: سرعت لحظه‌ای دانلود و آپلود، مصرف هر برنامه به‌صورت جدا، تاریخچه‌ی مصرف روزانه و ماهانه، و یک کلید ساده برای قطع اینترنت هر برنامه.
 
-برنامه با **Rust** و **Tauri 2** ساخته شده (رابط کاربری روی WebView2 اجرا می‌شود و به Node.js نیازی ندارد) و به‌شکل یک فایل اجرایی پرتابل `.exe` عرضه می‌شود — بدون نصب‌کننده، بدون سرویس و بدون سرویس پس‌زمینه‌ی جداگانه.
+به زبان ساده، برنامه سه کار اصلی می‌کند:
+
+- **نشان می‌دهد** همین الان چقدر اینترنت مصرف می‌شود و کدام برنامه‌ها دارند از آن استفاده می‌کنند.
+- **ثبت می‌کند** هر روز و هر ماه چقدر مصرف کرده‌ای؛ هم به تفکیک برنامه و هم به تفکیک شبکه‌ی Wi-Fi.
+- **کنترل می‌کند** کدام برنامه حق دارد به اینترنت وصل شود؛ می‌توانی اینترنت ورودی یا خروجی هر برنامه را با یک کلیک قطع کنی.
+
+همه‌چیز در یک فایل `.exe` است؛ نصب‌کننده ندارد و کاری با رجیستری و سرویس‌های ویندوز ندارد. همه‌ی داده‌ها هم فقط روی کامپیوتر خودت ذخیره می‌شود و جایی ارسال نمی‌شود.
+
+### 💡 چند مثال از کاربرد واقعی
+
+- **اینترنت کم سرعت شده و نمی‌دانی تقصیر کیست؟** در صفحه‌ی اصلی نمودار زنده را ببین و از فهرست پایین صفحه، برنامه‌ای که بیشترین مصرف را دارد پیدا کن. مثلاً می‌بینی `Steam.exe` دارد بازی آپدیت می‌کند یا `chrome.exe` یک ویدیو باز گذاشته.
+- **یک برنامه‌ی ناشناس خودش را آپدیت می‌کند؟** برو به تب **Protect** و جلوی خروج آن برنامه را ببند؛ از آن به بعد راهی اینترنت نمی‌شود تا دوباره خودت اجازه بدهی.
+- **اینترنت حجمی داری و آخر ماه می‌خواهی بدانی حجمت کجا رفته؟** در تب **History** روز مورد نظر را از تقویم انتخاب کن؛ می‌بینی در آن روز کدام برنامه‌ها بیشترین داده را خورده‌اند.
+- **می‌خواهی بدانی روی Wi-Fi خانه چقدر مصرف کردی و روی هاتفون چقدر؟** در **History → Network Profiles** مصرف هر شبکه‌ی Wi-Fi جداگانه ثبت شده است.
+- **می‌خواهی ببینی یک برنامه به کدام سرورها وصل می‌شود؟** در تب **Connections** اتصال‌های باز هر برنامه را با IP و پورت مقصد ببین.
+- **دستگاه‌های وصل‌شده به مودم چه کسانی هستند؟** تب **Network** لیست دستگاه‌های شبکه‌ی خانگی را با IP، MAC و نام سازنده نشان می‌دهد.
 
 ### ✨ امکانات
 
-- **📈 نمودار لحظه‌ای ترافیک** — نمودار متحرک دانلود/آپلود، نمایش مقدار دقیق با نگه‌داشتن نشانگر، بزرگ‌نمایی با کشیدن ماوس و بازنشانی با یک کلیک.
-- **🧮 آمار به‌تفکیک برنامه** — فهرست همه‌ی پردازه‌ها با مجموع نشست، مجموع دوره و سرعت لحظه‌ای. جست‌وجو، مرتب‌سازی، باز کردن محل فایل و پایان‌دادن به پردازه همان‌جا از فهرست.
-- **🛡 بخش Protect** — کلید مسدودسازی **ورودی / خروجی** برای هر برنامه، قواعد دستی، پروفایل‌ها (*Default / Home / Office و…*)، فهرست سیاه IP، عملیات گروهی و حالت **Block All** با یک کلیک.
-- **🕘 بخش History** — تقویم روزانه‌ی ترافیک ثبت‌شده، پروفایل شبکه‌های Wi-Fi در هر روز، نوار سهم هر برنامه و نمودار ساعتی هر برنامه در هر روز. خلاصه‌ی ماهانه و سالانه هم دارد.
-- **🔥 بخش Firewall** — فهرست همه‌ی قواعد Windows Firewall که برنامه ساخته (`DT-*`)، با فیلتر دسته‌بندی و جهت و امکان حذف درجا.
-- **🔌 بخش Connections** — سوکت‌های زنده‌ی TCP/UDP همراه با نام برنامه، آدرس محلی/مقصد و وضعیت اتصال.
-- **🌐 بخش Network** — دستگاه‌های شبکه‌ی محلی از جدول ARP (آدرس IP، مک و سازنده).
-- **📶 رهگیری Wi-Fi / SSID** — ترافیک به نام شبکه‌ی متصل ثبت می‌شود تا ببینید هر مصرف روی کدام شبکه اتفاق افتاده است.
-- **📊 سهمیه و هشدار** — سهمیه‌ی روزانه/ماهانه‌ی داده با هشدار عبور از حد و امکان ارسال ایمیل (SMTP)؛ همچنین **QoS** هر برنامه (اولویت و محدودیت سرعت آپلود) از طریق سیاست‌های QoS ویندوز.
-- **🪟 سینی سیستم و مینی‌گراف** — بستن پنجره فقط آن را پنهان می‌کند؛ ثبت ترافیک و قواعد فایروال در سینی فعال می‌مانند. پنجره‌ی کوچک **Mini Graph** همیشه روی دیگر پنجره‌ها، سرعت لحظه‌ای و مجموع امروز را نشان می‌دهد.
-- **🧹 پاک‌سازی** — حذف برنامه‌های حذف‌شده یا مدت‌ها غیرفعال از فهرست‌ها (قابل تنظیم) همراه با گزارش پاک‌سازی.
-- **🚀 اجرای خودکار** — وظیفه‌ی زمان‌بندی‌شده‌ی اختیاری (با `--autostart` پنهان در سینی بالا می‌آید) که از تنظیمات مدیریت می‌شود.
-- **🔐 ارتقای دسترسی خودکار** — اگر بدون دسترسی Administrator اجرا شود، از طریق UAC خودش را ارتقا می‌دهد.
-- **💾 کاملاً محلی** — همه‌ی داده‌ها کنار فایل اجرایی ذخیره می‌شوند؛ هیچ داده‌ای جایی ارسال نمی‌شود.
+- **📈 نمودار لحظه‌ای** — سرعت دانلود و آپلود را همین حالا نشان می‌دهد. با نگه‌داشتن ماوس روی نمودار مقدار دقیق را می‌بینی، با کشیدن می‌توانی روی یک بازه زوم کنی و با یک کلیک به حالت عادی برمی‌گردی.
+- **🧮 مصرف هر برنامه** — لیست همه‌ی برنامه‌های در حال اجرا با مصرف این جلسه، مصرف این دوره و سرعت لحظه‌ای. می‌توانی جست‌وجو کنی، مرتب کنی، پوشه‌ی برنامه را باز کنی یا همان‌جا ببندی‌اش.
+- **🛡 Protect** — قطع‌کردن اینترنت ورودی یا خروجی هر برنامه با یک کلید، ساخت قانون دستی، پروفایل‌های آماده (مثل *Default / Home / Office*)، فهرست سیاه IP و حالت **Block All** برای قطع همه‌چیز.
+- **🕘 History** — تقویم روزانه؛ برای هر روز می‌بینی چقدر مصرف شده، روی چه Wi-Fi، سهم هر برنامه چقدر بوده و نمودار ساعتی آن برنامه. خلاصه‌ی ماهانه و سالانه هم دارد.
+- **🔥 Firewall** — قانون‌هایی که برنامه در Windows Firewall ساخته (با پیشوند `DT-`) را لیست می‌کند؛ می‌توانی فیلتر کنی و هر کدام را خواستی همان‌جا حذف کنی.
+- **🔌 Connections** — اتصال‌های زنده‌ی TCP و UDP همراه با اسم برنامه، آدرس و پورت محلی و مقصد و وضعیت اتصال.
+- **🌐 Network** — دستگاه‌های شبکه‌ی محلی، از روی جدول ARP: آدرس IP، آدرس MAC و سازنده.
+- **📶 Wi-Fi** — ترافیک به اسم شبکه‌ای که به آن وصل بودی ثبت می‌شود تا فرق بین مصرف روی Wi-Fi خانه، محل کار و هاتفون را ببینی.
+- **📊 سهمیه و هشدار** — برای مصرف روزانه یا ماهانه سقف بگذار؛ وقتی نزدیک به سقف رسیدی هشدار می‌دهد و می‌تواند ایمیل هم بفرستد. برای هر برنامه هم می‌شود از طریق QoS ویندوز اولویت یا محدودیت سرعت آپلود تعیین کرد.
+- **🪟 سینی سیستم و مینی‌گراف** — بستن پنجره یعنی برنامه می‌رود به سینی و ثبت ترافیک ادامه دارد. پنجره‌ی کوچک **Mini Graph** را هم می‌توانی همیشه روی دیگر پنجره‌ها نگه داری تا سرعت و مصرف امروز دم دست باشد.
+- **🧹 پاک‌سازی** — برنامه‌های حذف‌شده یا خیلی وقته بی‌استفاده را از لیست حذف می‌کند (قابل تنظیم) و گزارشش را نگه می‌دارد.
+- **🚀 اجرای خودکار** — اگر بخواهی با بالا آمدن ویندوز خودش اجرا شود (با `--autostart` مستقیم در سینی بالا می‌آید).
+- **🔐 دسترسی Administrator** — اگر بدون دسترسی ادمین اجرا کنی، خودش از ویندوز درخواست تأیید می‌کند.
+- **💾 همه‌چیز محلی** — پایگاه‌داده و تنظیمات کنار فایل اجرایی می‌مانند؛ اینترنت لازم ندارد و چیزی به بیرون نمی‌فرستد.
 
-### ⬇️ دریافت برنامه
+### ⬇️ دانلود و نصب
 
-نسخه‌ی آماده‌ی اجرا در خود مخزن قرار دارد:
+ساده‌ترین راه: از [صفحه‌ی ریلیزها](https://github.com/MohammadSQ2/data-tracker/releases/latest) یکی از این دو فایل را بردار:
 
-```
-dist/glasswire-rs.exe
-```
-
-**یا بسته‌ی ریلیز را دانلود کنید** (فایل اجرایی + سورس کامل در یک آرشیو):
+| فایل | توضیح |
+| --- | --- |
+| `glasswire-rs.exe` | فقط خود برنامه (حدود ۱۳ مگابایت)؛ پرتابل و بدون نصب |
+| `Data-Tracker-v0.1.0-windows-x64.zip` | سورس کامل + `dist/glasswire-rs.exe` داخل یک زیپ |
 
 [![Download](https://img.shields.io/badge/%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF-Data--Tracker--v0.1.0-22c55e?style=for-the-badge&logo=github)](https://github.com/MohammadSQ2/data-tracker/releases/latest)
 
-- `Data-Tracker-v0.1.0-windows-x64.zip` — سورس کامل + `dist/glasswire-rs.exe`
-- `glasswire-rs.exe` — فایل اجرایی پرتابل مستقل
-
-- ویندوز ۱۰ یا ۱۱ **۶۴ بیتی**، اجرا **به‌عنوان Administrator** (برنامه خودش درخواست UAC می‌دهد).
-- **WebView2 Runtime** لازم است (روی ویندوز ۱۱ و ۱۰ به‌روز از قبل نصب است).
-- **Npcap اختیاری است** — بخش [نحوه‌ی ثبت ترافیک](#نحوه-ثبت-ترافیک) را ببینید.
-
-### 🚀 شروع سریع
-
-۱. فایل `glasswire-rs.exe` را دانلود کنید (یا طبق پایین خودتان بیلد بگیرید).  
-۲. دوبار کلیک کنید و درخواست UAC را تأیید کنید.  
-۳. در تب **Traffic Monitor** جریان ترافیک را ببینید و بعد در تب **Protect** ترافیک ورودی یا خروجی هر برنامه را با یک کلید مسدود کنید.  
-۴. با بستن پنجره برنامه به سینی می‌رود؛ برای خروج واقعی از منوی سینی گزینه‌ی **Quit** را بزنید.
-
-### 🛠 بیلد از روی سورس
+البته فایل اجرایی داخل خود مخزن هم هست: `dist/glasswire-rs.exe`.
 
 **پیش‌نیازها**
 
+- ویندوز ۱۰ یا ۱۱ **۶۴ بیتی**
+- دسترسی **Administrator** (برای ساخت قانون فایروال و ثبت ترافیک لازم است؛ خود برنامه از طریق UAC درخواست می‌دهد)
+- **WebView2 Runtime** (روی ویندوز ۱۱ و ویندوز ۱۰ به‌روز از قبل نصب است)
+- **Npcap لازم نیست** — اگر نصب باشد از آن استفاده می‌کند، اگر نباشد با راو ساکت‌های خود ویندوز ترافیک را می‌گیرد. ([توضیح بیشتر](#نحوه-ثبت-ترافیک))
+
+### 🚀 شروع سریع
+
+۱. فایل `glasswire-rs.exe` را دانلود کن (یا اگر سورس را گرفتی، خودت بیلدش کن؛ پایین توضیح داده شده).  
+۲. دوبار کلیک کن و تأیید UAC را بزن.  
+۳. در تب **Traffic Monitor** نمودار و لیست برنامه‌ها را ببین.  
+۴. برای قطع اینترنت یک برنامه، برو به **Protect** و جلوی ورودی یا خروجی آن برنامه را ببند.  
+۵. بستن پنجره برنامه را به سینی می‌فرستد؛ برای بستن کامل، از منوی سینی گزینه‌ی **Quit** را بزن.
+
+### 🛠 بیلد از روی سورس
+
+**چیزهایی که لازم داری**
+
 | نیاز | توضیح |
 | --- | --- |
-| Rust (پایدار، `x86_64-pc-windows-msvc`) | https://rustup.rs |
-| Visual Studio Build Tools با بارکاری **C++** (MSVC + Windows SDK) | نسخه‌های Community یا Enterprise 2022/2026 هم کار می‌کنند |
+| Rust (نسخه‌ی stable، `x86_64-pc-windows-msvc`) | از https://rustup.rs نصب کن |
+| Visual Studio Build Tools با workload **C++** (MSVC و Windows SDK) | Community یا Enterprise 2022/2026 هر دو کار می‌کنند |
 | WebView2 Runtime | روی ویندوز ۱۰/۱۱ از قبل هست |
 
-به Node.js و `tauri-cli` نیازی نیست — رابط کاربری HTML/CSS/JS ساده است و داخل فایل اجرایی جاسازی می‌شود.
+به Node.js و `tauri-cli` نیازی نیست؛ رابط کاربری HTML/CSS/JS ساده است و داخل خود exe قرار می‌گیرد.
 
-**بیلد**
+**دستور بیلد**
+
+<div dir="ltr" style="text-align:left">
 
 ```powershell
-# در یک Developer PowerShell ویژوال استودیو، یا از build.cmd که محیط را خودش ست می‌کند
+# در Developer PowerShell ویژوال استودیو
 cargo build --release
 ```
 
-یا کوتاه‌تر:
+</div>
+
+یا اگر نمی‌خواهی محیط ویژوال استودیو را دستی ست کنی، از اسکریپت آماده استفاده کن:
+
+<div dir="ltr" style="text-align:left">
 
 ```powershell
 cmd /c build.cmd
 ```
 
-خروجی `target\release\glasswire-rs.exe` است — یک فایل اجرایی مستقل. بیلد اول کرِیت‌ها را دانلود می‌کند و چند دقیقه طول می‌کشد؛ بیلدهای بعدی چند ثانیه‌ای هستند.
+</div>
 
-**نکته‌ی نمودار ۲۴ ساعته**
+خروجی `target\release\glasswire-rs.exe` است؛ یک فایل مستقل. بیلد اول چند دقیقه طول می‌کشد چون crateها دانلود می‌شوند، ولی بیلدهای بعدی چند ثانیه‌ای هستند.
 
-در بازه‌ی پیش‌فرض *24 Hours* باکت‌های تاریخچه ۱۲۰ ثانیه‌ای هستند، پس یک `traffic.db` تازه تا دو باکت اول حدود دو دقیقه صبر می‌کند. تا آن زمان نمودار از بافر زنده‌ی یک‌ثانیه‌ای تغذیه می‌شود تا از همان ثانیه‌ی اول خط رسم شود.
+**درباره‌ی نمودار ۲۴ ساعته**
+
+در حالت پیش‌فرض (*24 Hours*) هر باکت تاریخچه ۱۲۰ ثانیه است، پس در یک `traffic.db` تازه حدود دو دقیقه طول می‌کشد تا دو باکت پر شود. تا آن موقع نمودار از بافر زنده‌ی یک‌ثانیه‌ای داده می‌گیرد تا از همان اول خط رسم شود و دیگر پیام «Waiting for network traffic…» نماند.
 
 <a id="نحوه-ثبت-ترافیک"></a>
 
-### 🔍 نحوه‌ی ثبت ترافیک
+### 🔍 ترافیک چطور ثبت می‌شود؟
 
-۱. اگر **Npcap** نصب باشد اول از آن استفاده می‌شود (`wpcap.dll` در زمان اجرا و **به‌صورت داینامیک** لود می‌شود؛ برنامه هیچ وابستگی سخت‌کدشده‌ای به آن ندارد تا روی سیستم بدون Npcap هم بالا بیاید).  
-۲. در غیر این صورت از **راو ساکت‌های ویندوز** استفاده می‌کند: برای هر آدرس IPv4 محلی یک سوکت `SOCK_RAW` باز می‌کند و `SIO_RCVALL` را فعال می‌کند تا همه‌ی بسته‌های IPv4 بدون نصب هیچ درایوری دریافت شوند. این مسیر پیش‌فرض روی سیستم‌های بدون Npcap است و به دسترسی Administrator نیاز دارد.
+۱. اگر **Npcap** روی سیستم نصب باشد، اول از آن استفاده می‌شود. فایل `wpcap.dll` در زمان اجرا و به‌صورت داینامیک لود می‌شود؛ یعنی برنامه هیچ وابستگی اجباری به آن ندارد و روی سیستم‌های بدون Npcap هم اجرا می‌شود.  
+۲. اگر Npcap نباشد، برنامه با **راو ساکت‌های ویندوز** کار می‌کند: برای هر آدرس IPv4 کامپیوتر یک سوکت `SOCK_RAW` باز می‌کند و `SIO_RCVALL` را فعال می‌کند تا بسته‌های IPv4 را بدون نصب هیچ درایوری ببیند. این حالت به دسترسی Administrator نیاز دارد.
 
-در هر دو حالت بسته‌ها با `etherparse` تجزیه می‌شوند، به پردازه‌ی مالک نسبت داده می‌شوند (نگاشت پورت به PID + کش مسیر)، به WAN/LAN تفکیک می‌شوند و از یک خط لوله‌ی چندمرحله‌ای با صف محدود در SQLite نوشته می‌شوند تا ثبت ترافیک هرگز پشت پایگاه‌داده متوقف نشود.
+در هر دو حالت، بسته‌ها با `etherparse` تجزیه می‌شوند و به برنامه‌ی فرستنده یا گیرنده نسبت داده می‌شوند (از روی پورت به PID و کش مسیر برنامه‌ها). بعد به WAN و LAN تفکیک می‌شوند و از یک خط لوله‌ی چندمرحله‌ای در SQLite نوشته می‌شوند تا ثبت ترافیک هرگز پشت دیتابیس قفل نشود.
 
-### 🗂 فایل‌هایی که برنامه می‌سازد (کنار exe)
+### 🗂 فایل‌هایی که برنامه می‌سازد
+
+همه‌ی این فایل‌ها کنار فایل اجرایی (`glasswire-rs.exe`) ساخته می‌شوند:
 
 | فایل | کاربرد |
 | --- | --- |
-| `traffic.db` (+ `-wal`، `-shm`) | تاریخچه‌ی ترافیک در SQLite (زمان، PID، برنامه، بایت‌ها، SSID) |
-| `settings.json` | پوسته، یکاها، مقیاس نمودار، گزینه‌های پاک‌سازی |
-| `rules.json` | قواعد دستی، پروفایل‌ها و گزارش پاک‌سازی |
-| `blocked.json` | مسدودسازی‌های سریع دائمی (در شروع دوباره اعمال می‌شوند) |
-| `procpaths.json` | کش نام پردازه به مسیر |
-| `qos.json` | سیاست‌های QoS و محدودیت آپلود هر برنامه |
-| `quota_alerts.json` | وضعیت جلوگیری از تکرار هشدار سهمیه |
-| `glasswire-rs.log` | لاگ تشخیصی |
+| `traffic.db` (+ `-wal`، `-shm`) | تاریخچه‌ی ترافیک در SQLite: زمان، PID، نام برنامه، بایت‌ها، SSID |
+| `settings.json` | پوسته، واحد سرعت، مقیاس نمودار، گزینه‌های پاک‌سازی |
+| `rules.json` | قانون‌های دستی، پروفایل‌ها و گزارش پاک‌سازی |
+| `blocked.json` | برنامه‌های مسدودشده (در شروع دوباره اعمال می‌شوند) |
+| `procpaths.json` | کش اسم برنامه به مسیر فایل |
+| `qos.json` | سیاست‌های QoS و محدودیت سرعت آپلود هر برنامه |
+| `quota_alerts.json` | وضعیت هشدارهای سهمیه (برای جلوگیری از ارسال تکراری) |
+| `glasswire-rs.log` | لاگ برنامه برای عیب‌یابی |
 
 ### 🧱 ساختار پروژه
 
+<div dir="ltr" style="text-align:left">
+
 ```text
 ├─ src/
-│  ├─ main.rs          راه‌اندازی برنامه، سینی، ارتقای دسترسی، ریسمان‌ها، تنظیم اندازه‌ی پنجره
-│  ├─ capture.rs       حلقه‌ی ثبت با Npcap + انتخاب مسیر جایگزین
-│  ├─ pcap_dyn.rs      اتصال داینامیک به wpcap.dll (بدون import سخت)
-│  ├─ rawcap.rs        ثبت بدون Npcap (SOCK_RAW + SIO_RCVALL)
-│  ├─ process.rs       نسبت‌دادن بسته به پردازه، تفکیک WAN/LAN، پردازشگر خط لوله
-│  ├─ procinfo.rs      نگاشت پورت به PID و اطلاعات پردازه
-│  ├─ procpaths.rs     کش نام به مسیر
-│  ├─ storage.rs       اسکیمای SQLite، نویسنده‌ی دسته‌ای، کوئری‌های تاریخچه
-│  ├─ firewall.rs      مدیریت قواعد Windows Firewall (قواعد DT-* و Block All)
-│  ├─ rules.rs         قواعد دستی، پروفایل‌ها و گزارش پاک‌سازی
-│  ├─ qos.rs           سیاست‌های QoS ویندوز (محدودیت آپلود / اولویت)
-│  ├─ quota.rs         ارزیابی سهمیه‌ی روزانه/ماهانه و هشدارها
-│  ├─ network.rs       پایش SSID و اسکن دستگاه‌های ARP
-│  ├─ blocked.rs       ذخیره‌ی دائمی مسیرهای مسدود
-│  ├─ icons.rs         استخراج و کش آیکون پردازه‌ها
-│  ├─ commands.rs      سطح فرمان‌های Tauri (حدود ۷۰ فرمان)
-│  ├─ state.rs         وضعیت مشترک درون‌حافظه
-│  ├─ pipeline.rs      کانال‌های محدود بین ثبت/پردازش/ذخیره
-│  └─ settings.rs      ذخیره‌ی تنظیمات
+│  ├─ main.rs          startup, tray, elevation, background threads, window fitting
+│  ├─ capture.rs       Npcap capture loop + fallback selection
+│  ├─ pcap_dyn.rs      runtime binding to wpcap.dll (no hard import)
+│  ├─ rawcap.rs        Npcap-free capture (SOCK_RAW + SIO_RCVALL)
+│  ├─ process.rs       packet → process attribution, WAN/LAN split, pipeline processor
+│  ├─ procinfo.rs      port → PID lookup, process metadata
+│  ├─ procpaths.rs     name → path cache
+│  ├─ storage.rs       SQLite schema, batching writer, history queries
+│  ├─ firewall.rs      Windows Firewall rule management (DT-* rules, Block All)
+│  ├─ rules.rs         manual rules + profiles + cleanup log
+│  ├─ qos.rs           Windows QoS policies (upload limit / priority)
+│  ├─ quota.rs         daily/monthly quota evaluation + alerts
+│  ├─ network.rs       Wi-Fi SSID monitor, ARP device scan
+│  ├─ blocked.rs       persistent blocked paths store
+│  ├─ icons.rs         process icon extraction/cache
+│  ├─ commands.rs      the Tauri command surface (~70 commands)
+│  ├─ state.rs         shared in-memory snapshot state
+│  ├─ pipeline.rs      bounded channels between capture/processor/storage
+│  └─ settings.rs      settings store
 ├─ ui/
-│  ├─ index.html       نشانه‌گذاری پنجره‌ی اصلی
-│  ├─ app.js           همه‌ی نماها، پایش، نمودارها و رندر Canvas
-│  ├─ mini.html        پنجره‌ی مینی‌گراف
-│  └─ style.css        پوسته‌های روشن/تیره
-├─ capabilities/       فایل قابلیت Tauri v2
-├─ icons/              آیکون برنامه
+│  ├─ index.html       main window markup
+│  ├─ app.js           all views, polling, charts, canvas rendering
+│  ├─ mini.html        mini graph window
+│  └─ style.css        themes (light/dark)
+├─ capabilities/       Tauri v2 capability file
+├─ icons/              app icon
 ├─ build.rs            tauri-build
-├─ build.cmd           اسکریپت بیلد ریلیز
+├─ build.cmd           one-shot release build script
 ├─ Cargo.toml / Cargo.lock
-├─ tauri.conf.json     چیدمان پنجره، سینی و اطلاعات محصول
-└─ dist/glasswire-rs.exe   فایل اجرایی آماده‌ی پرتابل
+├─ tauri.conf.json     window layout, tray, product metadata
+└─ dist/glasswire-rs.exe   prebuilt portable binary
 ```
 
-### 📦 پشته‌ی فناوری
+</div>
+
+### 📦 فناوری‌های استفاده‌شده
 
 - **هسته:** Rust 2021، Tauri 2.12 (سینی، دو پنجره، IPC سراسری)
 - **ثبت ترافیک:** `wpcap.dll` با `LoadLibrary` در زمان اجرا + راو ساکت‌های ویندوز (`windows-sys`)
-- **تجزیه:** `etherparse`
-- **ذخیره‌سازی:** `rusqlite` (SQLite جاسازی‌شده، حالت WAL)
+- **تجزیه‌ی بسته:** `etherparse`
+- **ذخیره‌سازی:** `rusqlite` (SQLite داخلی، حالت WAL)
 - **اطلاعات سیستم:** `sysinfo`، `netstat2`
-- **هشدار ایمیلی:** `lettre` (SMTP با TLS بومی)
+- **هشدار ایمیلی:** `lettre` (SMTP با TLS)
 - **همروندی:** `crossbeam-channel` و صف‌های محدود
-- **رابط کاربری:** HTML/CSS/JS خالص، Canvas 2D، بدون فریم‌ورک و بدون مرحله‌ی بیلد
+- **رابط کاربری:** HTML/CSS/JS ساده، Canvas 2D، بدون فریم‌ورک و بدون مرحله‌ی بیلد
 
 ### ⚠️ نکته‌ها و محدودیت‌ها
 
-- مسیر راو ساکت **IPv4** است؛ مسیر Npcap فریم‌های Ethernet را می‌بیند.
-- مسدودسازی با ساخت **قواعد Windows Firewall** انجام می‌شود — برنامه برای افزودن/حذف آن‌ها باید با دسترسی Administrator اجرا شود.
-- رهگیری SSID به وجود کارت Wi-Fi و فعال‌بودن سرویس WLAN وابسته است.
-- فایل اجرایی موجود در مخزن با VS 2026 Enterprise (MSVC 14.50) و Rust 1.100.1 ساخته شده؛ بیلد دوباره با ابزار جدیدتر هم مشکلی ندارد.
+- در حالت راو ساکت فقط بسته‌های **IPv4** دیده می‌شوند؛ با Npcap فریم‌های کامل Ethernet هم قابل مشاهده‌اند.
+- قطع‌کردن اینترنت با ساختن قانون در **Windows Firewall** انجام می‌شود، پس برنامه به دسترسی Administrator نیاز دارد.
+- ثبت نام Wi-Fi به کارت Wi-Fi و روشن‌بودن سرویس WLAN ویندوز بستگی دارد.
+- فایل اجرایی موجود با VS 2026 Enterprise (MSVC 14.50) و Rust 1.100.1 ساخته شده؛ با ابزار جدیدتر هم راحت بیلد می‌شود.
+
+### 🔎 کلمات کلیدی
+
+<div dir="ltr" style="text-align:left">
+
+Data Tracker · Windows network monitor · network traffic monitor · per-app bandwidth usage · data usage tracker · real-time download/upload speed graph · Windows Firewall manager · block app internet access · Wi-Fi SSID traffic tracker · LAN device scanner · ARP scan · connections monitor · process network monitor · quota and alerts · QoS upload limit · portable exe · Rust · Tauri 2 · GlassWire alternative · NetLimiter alternative · open source
+
+#network_monitor #traffic_monitor #bandwidth_monitor #data_usage #windows_firewall #network_traffic #wifi_monitor #process_monitor #system_monitor #rust #tauri #windows #desktop_app #portable_app #open_source #glasswire_alternative
+
+</div>
 
 </div>
 
