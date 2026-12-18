@@ -254,7 +254,6 @@ Data Tracker · Windows network monitor · network traffic monitor · per-app ba
 | `glasswire-rs.exe` | فقط خود برنامه (حدود ۱۳ مگابایت)؛ پرتابل و بدون نصب |
 | `Data-Tracker-v0.1.0-windows-x64.zip` | سورس کامل + `dist/glasswire-rs.exe` داخل یک زیپ |
 
-[![Download](https://img.shields.io/badge/%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF-Data--Tracker--v0.1.0-22c55e?style=for-the-badge&logo=github)](https://github.com/MohammadSQ2/data-tracker/releases/latest)
 
 البته فایل اجرایی داخل خود مخزن هم هست: `dist/glasswire-rs.exe`.
 
