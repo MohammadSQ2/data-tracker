@@ -24,13 +24,13 @@
 
 | Traffic Monitor | Protect |
 | :---: | :---: |
-| ![Traffic Monitor](docs/screenshots/01-traffic-monitor.png) | ![Protect](docs/screenshots/02-protect.png) |
+| ![Traffic Monitor](docs/screenshots/01-traffic-monitor.webp) | ![Protect](docs/screenshots/02-protect.webp) |
 | **History — Daily calendar & Wi-Fi profiles** | **Firewall rules** |
-| ![History](docs/screenshots/03-history.png) | ![Firewall](docs/screenshots/04-firewall.png) |
+| ![History](docs/screenshots/03-history.webp) | ![Firewall](docs/screenshots/04-firewall.webp) |
 | **Connections** | **LAN devices** |
-| ![Connections](docs/screenshots/05-connections.png) | ![Network](docs/screenshots/06-network.png) |
+| ![Connections](docs/screenshots/05-connections.webp) | ![Network](docs/screenshots/06-network.webp) |
 | **Dark theme** | **Mini graph (always on top)** |
-| ![Dark theme](docs/screenshots/07-dark-theme.png) | ![Mini graph](docs/screenshots/08-mini-graph.png) |
+| ![Dark theme](docs/screenshots/07-dark-theme.webp) | ![Mini graph](docs/screenshots/08-mini-graph.webp) |
 
 ---
 

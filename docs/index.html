@@ -402,6 +402,7 @@
     }
     .tab:hover { color: var(--text); border-color: var(--border-strong); }
     .tab.active { color: #fff; background: var(--grad-btn); border-color: transparent; box-shadow: 0 8px 22px -10px rgba(99, 102, 241, .75); }
+    .tab.loading::after { content: "…"; margin-inline-start: 4px; }
     .stage { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: var(--code-bg); position: relative; }
     .stage-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--border); direction: ltr; background: rgba(255, 255, 255, .04); }
     .stage-bar i { width: 10px; height: 10px; border-radius: 50%; display: block; }
@@ -410,7 +411,8 @@
     .stage-bar i:nth-child(3) { background: #28c840; }
     .stage-bar .title { margin-left: 8px; font: 500 12px ui-monospace, Consolas, monospace; color: var(--muted); }
     .stage img { display: block; width: 100%; height: auto; transition: opacity .3s var(--ease); }
-    .stage img.switching { opacity: 0; }
+    .stage img.switching { opacity: .45; }
+    .stage.loading .stage-bar .title::after { content: " …"; }
     .stage-caption { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 4px 2px; flex-wrap: wrap; }
     .stage-caption p { color: var(--muted); font-size: .9rem; }
     .stage-caption .count { font: 600 12px ui-monospace, Consolas, monospace; color: var(--muted-2); direction: ltr; }
@@ -463,12 +465,14 @@
     .term-bar i:nth-child(3) { background: #28c840; }
     .term-bar .t { margin-left: 8px; font: 500 12px ui-monospace, Consolas, monospace; color: #7c8aa5; }
     .term-body { direction: ltr; text-align: left; padding: 20px 22px; font: 500 13.5px/1.9 ui-monospace, Consolas, monospace; color: #dbe4ff; overflow-x: auto; position: relative; }
-    .term-body .cm { color: #6b7890; }
+    .term-body .cm { color: #6b7890; direction: rtl; text-align: right; margin-top: 10px; }
+    .term-body .cm:first-child { margin-top: 0; }
+    .term-body .term-line { direction: ltr; text-align: left; }
     .term-body .pr { color: #34d399; }
     .term-body .cmd { color: #e9eef8; }
     .copy-btn {
-      position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 11px; border-radius: 9px; border: 1px solid rgba(255, 255, 255, .12);
+      margin-left: auto; display: inline-flex; align-items: center; gap: 6px; direction: rtl;
+      padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .12);
       background: rgba(255, 255, 255, .06); color: #c7d2fe; font-family: var(--font); font-size: .78rem; font-weight: 600; cursor: pointer;
       transition: background .2s, transform .2s;
     }
@@ -632,13 +636,13 @@
             <i></i><i></i><i></i>
             <span class="url">Data Tracker — Traffic Monitor</span>
           </div>
-          <img src="screenshots/01-traffic-monitor.png" alt="پنجره‌ی اصلی Data Tracker با نمودار لحظه‌ای ترافیک و فهرست مصرف برنامه‌ها" width="1280" height="800" fetchpriority="high" />
+          <img src="screenshots/01-traffic-monitor.webp" alt="پنجره‌ی اصلی Data Tracker با نمودار لحظه‌ای ترافیک و فهرست مصرف برنامه‌ها" width="1280" height="800" fetchpriority="high" />
         </div>
         <div class="float-card float-live">
           <span class="pulse-dot"></span> LIVE <span class="spark">4.2 MB/s</span>
         </div>
         <div class="float-card float-mini">
-          <img src="screenshots/08-mini-graph.png" alt="پنجره‌ی مینی‌گراف" width="300" height="160" loading="lazy" />
+          <img src="screenshots/08-mini-graph.webp" alt="پنجره‌ی مینی‌گراف" width="300" height="160" loading="lazy" />
         </div>
       </div>
     </div>
@@ -819,19 +823,19 @@
 
       <div class="gallery-shell reveal">
         <div class="tabs" role="tablist" aria-label="تصاویر برنامه">
-          <button class="tab active" role="tab" aria-selected="true" data-shot="screenshots/01-traffic-monitor.png" data-title="Traffic Monitor" data-cap="نمودار لحظه‌ای ترافیک و فهرست مصرف هر برنامه">ترافیک لحظه‌ای</button>
-          <button class="tab" role="tab" aria-selected="false" data-shot="screenshots/02-protect.png" data-title="Protect" data-cap="مسدودسازی اینترنت ورودی و خروجی هر برنامه با یک کلیک">Protect</button>
-          <button class="tab" role="tab" aria-selected="false" data-shot="screenshots/03-history.png" data-title="History" data-cap="تقویم روزانه، شبکه‌های Wi-Fi و مصرف هر برنامه">History</button>
-          <button class="tab" role="tab" aria-selected="false" data-shot="screenshots/04-firewall.png" data-title="Firewall rules" data-cap="همه‌ی قانون‌های ساخته‌شده در فایروال ویندوز، قابل حذف درجا">Firewall</button>
-          <button class="tab" role="tab" aria-selected="false" data-shot="screenshots/05-connections.png" data-title="Connections" data-cap="اتصال‌های زنده‌ی TCP و UDP با نام برنامه و آدرس مقصد">Connections</button>
-          <button class="tab" role="tab" aria-selected="false" data-shot="screenshots/06-network.png" data-title="Network" data-cap="دستگاه‌های شبکه‌ی محلی از روی جدول ARP">Network</button>
-          <button class="tab" role="tab" aria-selected="false" data-shot="screenshots/07-dark-theme.png" data-title="Dark theme" data-cap="پوسته‌ی تیره‌ی برنامه">پوسته‌ی تیره</button>
-          <button class="tab" role="tab" aria-selected="false" data-shot="screenshots/08-mini-graph.png" data-title="Mini graph" data-cap="پنجره‌ی کوچک مینی‌گراف، همیشه روی دیگر پنجره‌ها">مینی‌گراف</button>
+          <button class="tab active" role="tab" aria-selected="true" data-shot="screenshots/01-traffic-monitor.webp" data-title="Traffic Monitor" data-cap="نمودار لحظه‌ای ترافیک و فهرست مصرف هر برنامه">ترافیک لحظه‌ای</button>
+          <button class="tab" role="tab" aria-selected="false" data-shot="screenshots/02-protect.webp" data-title="Protect" data-cap="مسدودسازی اینترنت ورودی و خروجی هر برنامه با یک کلیک">Protect</button>
+          <button class="tab" role="tab" aria-selected="false" data-shot="screenshots/03-history.webp" data-title="History" data-cap="تقویم روزانه، شبکه‌های Wi-Fi و مصرف هر برنامه">History</button>
+          <button class="tab" role="tab" aria-selected="false" data-shot="screenshots/04-firewall.webp" data-title="Firewall rules" data-cap="همه‌ی قانون‌های ساخته‌شده در فایروال ویندوز، قابل حذف درجا">Firewall</button>
+          <button class="tab" role="tab" aria-selected="false" data-shot="screenshots/05-connections.webp" data-title="Connections" data-cap="اتصال‌های زنده‌ی TCP و UDP با نام برنامه و آدرس مقصد">Connections</button>
+          <button class="tab" role="tab" aria-selected="false" data-shot="screenshots/06-network.webp" data-title="Network" data-cap="دستگاه‌های شبکه‌ی محلی از روی جدول ARP">Network</button>
+          <button class="tab" role="tab" aria-selected="false" data-shot="screenshots/07-dark-theme.webp" data-title="Dark theme" data-cap="پوسته‌ی تیره‌ی برنامه">پوسته‌ی تیره</button>
+          <button class="tab" role="tab" aria-selected="false" data-shot="screenshots/08-mini-graph.webp" data-title="Mini graph" data-cap="پنجره‌ی کوچک مینی‌گراف، همیشه روی دیگر پنجره‌ها">مینی‌گراف</button>
         </div>
 
         <div class="stage">
           <div class="stage-bar"><i></i><i></i><i></i><span class="title" id="stageTitle">Traffic Monitor</span></div>
-          <img id="stageImg" src="screenshots/01-traffic-monitor.png" alt="نمودار لحظه‌ای ترافیک Data Tracker" width="1280" height="800" loading="lazy" />
+          <img id="stageImg" src="screenshots/01-traffic-monitor.webp" alt="نمودار لحظه‌ای ترافیک Data Tracker" width="1280" height="800" loading="lazy" />
         </div>
         <div class="stage-caption">
           <p id="stageCap" aria-live="polite">نمودار لحظه‌ای ترافیک و فهرست مصرف هر برنامه</p>
@@ -985,18 +989,19 @@ B82A52FC444C5F87F81CDFB50AEA7437AC0211F8EED0585B5A274EF73366F022</pre>
       </div>
 
       <div class="terminal reveal">
-        <div class="term-bar"><i></i><i></i><i></i><span class="t">Developer PowerShell — data-tracker</span></div>
-        <div class="term-body" id="termBody">
+        <div class="term-bar"><i></i><i></i><i></i><span class="t">Developer PowerShell — data-tracker</span>
           <button class="copy-btn" id="copyBtn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
             <span>کپی</span>
           </button>
-          <span class="cm"># گزینه ۱ — محیط ویژوال استودیو</span><br />
-          <span class="pr">PS&gt;</span> <span class="cmd">cargo build --release</span><br /><br />
-          <span class="cm"># گزینه ۲ — اسکریپت آماده (محیط MSVC را خودش تنظیم می‌کند)</span><br />
-          <span class="pr">PS&gt;</span> <span class="cmd">cmd /c build.cmd</span><br /><br />
-          <span class="cm"># خروجی</span><br />
-          <span class="pr">▶</span> <span class="cmd">target\release\DataTracker.exe</span>
+        </div>
+        <div class="term-body" id="termBody">
+          <div class="cm" dir="rtl"># گزینه ۱ — محیط ویژوال استودیو</div>
+          <div class="term-line"><span class="pr">PS&gt;</span> <span class="cmd">cargo build --release</span></div>
+          <div class="cm" dir="rtl"># گزینه ۲ — اسکریپت آماده (محیط MSVC را خودش تنظیم می‌کند)</div>
+          <div class="term-line"><span class="pr">PS&gt;</span> <span class="cmd">cmd /c build.cmd</span></div>
+          <div class="cm" dir="rtl"># خروجی</div>
+          <div class="term-line"><span class="pr">▶</span> <span class="cmd">target\release\DataTracker.exe</span></div>
         </div>
       </div>
     </div>
@@ -1142,13 +1147,24 @@ B82A52FC444C5F87F81CDFB50AEA7437AC0211F8EED0585B5A274EF73366F022</pre>
   /* screenshot gallery */
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
   var stageImg = document.getElementById("stageImg");
+  var stageBox = stageImg ? stageImg.parentElement : null;
   var stageTitle = document.getElementById("stageTitle");
   var stageCap = document.getElementById("stageCap");
   var stageCount = document.getElementById("stageCount");
+  var shotCache = {};
+  function loadShot(src) {
+    if (!shotCache[src]) {
+      var im = new Image();
+      im.src = src;
+      shotCache[src] = im;
+    }
+    return shotCache[src];
+  }
   var shots = tabs.map(function (t) {
-    return { src: t.getAttribute("data-shot"), title: t.getAttribute("data-title"), cap: t.getAttribute("data-cap"), alt: t.textContent.trim() };
+    return { src: t.getAttribute("data-shot"), title: t.getAttribute("data-title"), cap: t.getAttribute("data-cap") };
   });
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  var shotToken = 0;
   function selectShot(index, focus) {
     var item = shots[index];
     if (!item || !stageImg) return;
@@ -1156,26 +1172,52 @@ B82A52FC444C5F87F81CDFB50AEA7437AC0211F8EED0585B5A274EF73366F022</pre>
       var on = i === index;
       t.classList.toggle("active", on);
       t.setAttribute("aria-selected", on ? "true" : "false");
-      if (on && focus) t.focus();
+      if (on) { t.classList.remove("loading"); if (focus) t.focus(); }
     });
-    stageImg.classList.add("switching");
-    window.setTimeout(function () {
+    var token = ++shotToken;
+    var loader = loadShot(item.src);
+    function commit() {
+      if (token !== shotToken) return;
       stageImg.src = item.src;
       stageImg.alt = "تصویر بخش " + item.title + " — " + item.cap;
       if (stageTitle) stageTitle.textContent = item.title;
       if (stageCap) stageCap.textContent = item.cap;
       if (stageCount) stageCount.textContent = pad(index + 1) + " / " + pad(shots.length);
-      stageImg.onload = function () { stageImg.classList.remove("switching"); };
-      if (stageImg.complete) stageImg.classList.remove("switching");
-    }, 140);
+      stageImg.classList.remove("switching");
+      if (stageBox) stageBox.classList.remove("loading");
+      tabs[index].classList.remove("loading");
+    }
+    if (loader.complete && loader.naturalWidth > 0) { commit(); return; }
+    tabs[index].classList.add("loading");
+    stageImg.classList.add("switching");
+    if (stageBox) stageBox.classList.add("loading");
+    loader.onload = commit;
+    loader.onerror = function () {
+      if (token !== shotToken) return;
+      stageImg.classList.remove("switching");
+      if (stageBox) stageBox.classList.remove("loading");
+      tabs[index].classList.remove("loading");
+    };
   }
   tabs.forEach(function (tab, i) {
     tab.addEventListener("click", function () { selectShot(i, false); });
+    tab.addEventListener("pointerenter", function () { loadShot(shots[i].src); });
+    tab.addEventListener("focus", function () { loadShot(shots[i].src); });
     tab.addEventListener("keydown", function (e) {
       var dir = e.key === "ArrowLeft" ? 1 : e.key === "ArrowRight" ? -1 : 0;
       if (dir) { e.preventDefault(); var next = (i + dir + tabs.length) % tabs.length; selectShot(next, true); }
     });
   });
+  function preloadShots() {
+    var i = 0;
+    (function next() {
+      if (i >= shots.length) return;
+      loadShot(shots[i++].src);
+      window.setTimeout(next, 120);
+    })();
+  }
+  if (document.readyState === "complete") preloadShots();
+  else window.addEventListener("load", preloadShots);
 
   /* copy build command */
   var copyBtn = document.getElementById("copyBtn");
