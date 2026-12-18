@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Data Tracker — نمایشگر مصرف اینترنت و مدیریت فایروال ویندوز</title>
-  <meta name="description" content="Data Tracker یک برنامه‌ی رایگان و پرتابل برای ویندوز است که سرعت لحظه‌ای اینترنت، مصرف داده‌ی هر برنامه، تاریخچه‌ی روزانه و ماهانه، مصرف هر Wi-Fi و قطع اینترنت برنامه‌ها با فایروال ویندوز را نشان می‌دهد. ساخته‌شده با Rust و Tauri 2." />
-  <meta name="keywords" content="network monitor, traffic monitor, bandwidth monitor, data usage tracker, windows firewall, block app internet, wifi monitor, process monitor, system monitor, glasswire alternative, netlimiter alternative, rust, tauri, portable app, network traffic, packet capture, open source, Data Tracker, مانیتور شبکه, مصرف اینترنت, مانیتور ترافیک, مدیریت فایروال ویندوز, کنترل مصرف داده" />
+  <meta name="description" content="Data Tracker یک برنامه‌ی رایگان و پرتابل برای ویندوز است که سرعت لحظه‌ای اینترنت، مصرف داده‌ی هر برنامه، تاریخچه‌ی روزانه و ماهانه، مصرف هر Wi-Fi و مسدودسازی اینترنت برنامه‌ها با فایروال ویندوز را نمایش می‌دهد. ساخته‌شده با Rust و Tauri 2." />
+  <meta name="keywords" content="network monitor, traffic monitor, bandwidth monitor, data usage tracker, windows firewall, block app internet, wifi monitor, process monitor, system monitor, glasswire alternative, netlimiter alternative, rust, tauri, portable app, network traffic, packet capture, open source, Data Tracker, پایش شبکه, مصرف اینترنت, پایش ترافیک, مدیریت فایروال ویندوز, کنترل مصرف داده" />
   <meta name="author" content="MohammadSQ2" />
   <meta name="robots" content="index, follow" />
   <meta name="color-scheme" content="dark light" />
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Data Tracker" />
   <meta property="og:title" content="Data Tracker — نمایشگر مصرف اینترنت و مدیریت فایروال ویندوز" />
-  <meta property="og:description" content="ببین کدام برنامه چقدر اینترنت می‌خورد، تاریخچه‌ی مصرف را ببین و اینترنت هر برنامه را با یک کلیک قطع کن. رایگان، پرتابل و متن‌باز." />
+  <meta property="og:description" content="مشاهده کنید کدام برنامه چقدر اینترنت مصرف می‌کند، تاریخچه‌ی مصرف را ببینید و اینترنت هر برنامه را با یک کلیک مسدود کنید. رایگان، پرتابل و متن‌باز." />
   <meta property="og:url" content="https://mohammadsq2.github.io/data-tracker/" />
   <meta property="og:image" content="https://mohammadsq2.github.io/data-tracker/screenshots/01-traffic-monitor.png" />
   <meta property="og:locale" content="fa_IR" />
@@ -64,22 +64,22 @@
           {
             "@type": "Question",
             "name": "آیا Data Tracker به Npcap نیاز دارد؟",
-            "acceptedAnswer": { "@type": "Answer", "text": "نه. اگر Npcap نصب باشد از آن استفاده می‌کند، وگرنه با راو ساکت‌های خود ویندوز ترافیک IPv4 را بدون نصب هیچ درایوری ثبت می‌کند." }
+            "acceptedAnswer": { "@type": "Answer", "text": "خیر. اگر Npcap نصب باشد از آن استفاده می‌کند، در غیر این صورت با راو ساکت‌های خود ویندوز ترافیک IPv4 را بدون نصب هیچ درایوری ثبت می‌کند." }
           },
           {
             "@type": "Question",
             "name": "آیا برنامه به اینترنت نیاز دارد یا داده‌ای ارسال می‌کند؟",
-            "acceptedAnswer": { "@type": "Answer", "text": "نه. همه‌ی داده‌ها در فایل‌های محلی کنار فایل اجرایی (traffic.db و JSON) ذخیره می‌شوند و برنامه هیچ داده‌ای به بیرون نمی‌فرستد." }
+            "acceptedAnswer": { "@type": "Answer", "text": "خیر. همه‌ی داده‌ها در فایل‌های محلی کنار فایل اجرایی (traffic.db و JSON) ذخیره می‌شوند و برنامه هیچ داده‌ای به خارج ارسال نمی‌کند." }
           },
           {
             "@type": "Question",
             "name": "آیا باید برنامه را نصب کنم؟",
-            "acceptedAnswer": { "@type": "Answer", "text": "نه. برنامه یک فایل پرتابل glasswire-rs.exe است؛ کافی است اجرا شود و درخواست دسترسی Administrator را تأیید کند." }
+            "acceptedAnswer": { "@type": "Answer", "text": "خیر. برنامه یک فایل پرتابل glasswire-rs.exe است؛ کافی است اجرا شود و درخواست دسترسی Administrator را تأیید کند." }
           },
           {
             "@type": "Question",
             "name": "تفاوت Data Tracker با GlassWire یا NetLimiter چیست؟",
-            "acceptedAnswer": { "@type": "Answer", "text": "Data Tracker رایگان، متن‌باز و پرتابل است، نصب‌کننده و ثبت‌نام ندارد و همه‌چیز را محلی نگه می‌دارد؛ با این حال نمودار زنده، مصرف هر برنامه، تاریخچه‌ی روزانه و Wi-Fi و قطع اینترنت برنامه‌ها با Windows Firewall را دارد." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Data Tracker رایگان، متن‌باز و پرتابل است، نصب‌کننده و ثبت‌نام ندارد و همه‌چیز را محلی نگه می‌دارد؛ با این حال نمودار زنده، مصرف هر برنامه، تاریخچه‌ی روزانه و Wi-Fi و مسدودسازی اینترنت برنامه‌ها با فایروال ویندوز را ارائه می‌دهد." }
           }
         ]
       }
@@ -269,19 +269,37 @@
     .mock-bar i:nth-child(3) { background: #28c840; }
     .mock-bar .url { margin-left: 10px; flex: 1; height: 22px; border-radius: 7px; background: var(--surface-strong); border: 1px solid var(--border); font: 500 11px/22px ui-monospace, Consolas, monospace; color: var(--muted); padding: 0 10px; overflow: hidden; white-space: nowrap; }
     .mock img { display: block; width: 100%; height: auto; }
+
     .float-card {
       position: absolute; z-index: 2; border-radius: 14px; overflow: hidden;
       border: 1px solid var(--border-strong); background: var(--surface-strong);
       box-shadow: var(--shadow); direction: ltr;
       animation: floaty 6s ease-in-out infinite;
     }
-    .float-mini { left: -22px; bottom: -26px; width: 190px; animation-delay: -2s; }
     .float-live {
       right: -14px; top: -22px; padding: 10px 14px; display: flex; align-items: center; gap: 9px;
       font-size: .78rem; font-weight: 600; color: var(--muted); animation-delay: -4s; direction: ltr;
     }
     .float-live .spark { color: var(--green); display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--text); }
     .float-live .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 1.8s infinite; }
+
+    .float-mini {
+      left: -22px;
+      bottom: -26px;
+      width: 190px;
+      aspect-ratio: 300 / 160;
+      padding: 0;
+      background: var(--surface-strong);
+      animation-delay: -2s;
+    }
+    .float-mini img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      border-radius: inherit;
+    }
 
     /* ---------- ticker ---------- */
     .ticker { border-block: 1px solid var(--border); background: var(--surface); overflow: hidden; padding: 14px 0; direction: ltr; }
@@ -510,7 +528,17 @@
       .nav-links { display: none; }
       .hero { padding: 112px 0 50px; }
       .hero-stats { gap: 18px; }
-      .float-mini { width: 138px; left: -10px; bottom: -20px; }
+      .float-mini {
+        width: 132px;
+        left: -8px;
+        bottom: -16px;
+        aspect-ratio: 300 / 160;
+      }
+      .float-mini img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
       .float-live { right: -4px; top: -16px; font-size: .72rem; }
       .mock { transform: none; }
       .examples { grid-template-columns: 1fr; }
@@ -576,9 +604,9 @@
     <div class="wrap hero-grid">
       <div>
         <span class="pill"><span class="dot"></span> <b>نسخه‌ی 0.1.0</b> · رایگان و متن‌باز · پرتابل</span>
-        <h1>ببین اینترنتت <span class="grad">کجا خرج می‌شود</span>؛<br />و هر برنامه را خواستی، قطع کن.</h1>
+        <h1>دقیقاً ببینید اینترنت شما <span class="grad">کجا مصرف می‌شود</span>؛<br />و اینترنت هر برنامه را با یک کلیک مدیریت کنید.</h1>
         <p class="lead">
-          <strong>Data Tracker</strong> سرعت لحظه‌ای دانلود و آپلود را نشان می‌دهد، مصرف داده را جدا برای هر برنامه، هر روز و هر Wi-Fi ثبت می‌کند و با یک کلید اینترنت ورودی یا خروجی هر برنامه را می‌بندد. همه‌چیز در یک فایل پرتابل، بدون نصب، و کاملاً روی کامپیوتر خودت.
+          <strong>Data Tracker</strong> سرعت لحظه‌ای دانلود و آپلود را نمایش می‌دهد، مصرف داده را به‌تفکیک هر برنامه، هر روز و هر شبکه‌ی Wi-Fi ثبت می‌کند و با یک کلیک اینترنت ورودی یا خروجی هر برنامه را مسدود می‌کند. همه‌چیز در یک فایل پرتابل، بدون نیاز به نصب و کاملاً روی رایانه‌ی شخصی شما.
         </p>
         <div class="cta-row">
           <a class="btn primary" href="https://github.com/MohammadSQ2/data-tracker/releases/latest" target="_blank" rel="noopener">
@@ -629,8 +657,8 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">به زبان ساده</span>
-        <h2>سه کار اصلی، بدون دردسر</h2>
-        <p>برنامه قرار نیست شبکه را کند کند یا چیزی نصب کند. یک فایل را اجرا می‌کنی و از همان ثانیه‌ی اول می‌بینی چه خبر است.</p>
+        <h2>سه قابلیت اصلی، بدون پیچیدگی</h2>
+        <p>این برنامه بدون افت سرعت شبکه و بدون نیاز به نصب هرگونه افزونه‌ای کار می‌کند. کافی است فایل اجرایی را اجرا کنید تا از همان لحظه‌ی نخست، تصویر کاملی از وضعیت ترافیک شبکه در اختیار داشته باشید.</p>
       </div>
 
       <div class="bento">
@@ -638,8 +666,8 @@
           <div class="b-ico">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 5-8 4 5"/><path d="M3 21h18"/></svg>
           </div>
-          <h3>نشان می‌دهد — نمودار زنده، بدون تأخیر</h3>
-          <p>سرعت دانلود و آپلود را همین لحظه نشان می‌دهد و از همان ثانیه‌ی اول خطش کشیده می‌شود. با نگه‌داشتن ماوس مقدار دقیق هر نقطه را می‌بینی، با کشیدن روی نمودار زوم می‌کنی و با یک کلیک برمی‌گردی.</p>
+          <h3>نمایش می‌دهد — نمودار زنده و بی‌درنگ</h3>
+          <p>سرعت دانلود و آپلود را همین لحظه نمایش می‌دهد و از همان لحظه‌ی اول ترسیم می‌شود. با نگه‌داشتن نشانگر ماوس، مقدار دقیق هر نقطه را مشاهده می‌کنید؛ با کشیدن روی نمودار بزرگ‌نمایی می‌کنید و با یک کلیک به حالت اولیه بازمی‌گردید.</p>
           <div class="chart" aria-hidden="true">
             <span class="tag">▼ 4.2 MB/s</span>
             <svg viewBox="0 0 520 100" preserveAspectRatio="none">
@@ -664,8 +692,8 @@
           <div class="b-ico">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>
           </div>
-          <h3>ثبت می‌کند — سهم هر برنامه</h3>
-          <p>می‌بینی هر برنامه در این جلسه و در کل دوره چقدر مصرف کرده؛ با جست‌وجو، مرتب‌سازی و امکان بستن برنامه.</p>
+          <h3>ثبت می‌کند — سهم هر برنامه از ترافیک</h3>
+          <p>مشاهده می‌کنید هر برنامه در این نشست و در کل دوره چقدر داده مصرف کرده است؛ همراه با جست‌وجو، مرتب‌سازی و امکان بستن برنامه.</p>
           <div class="apps" aria-hidden="true">
             <div class="app-row">
               <span class="ico" style="background:linear-gradient(135deg,#4285f4,#34a853)">C</span>
@@ -689,8 +717,8 @@
           <div class="b-ico">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 4.4-2.9 7.4-7 9-4.1-1.6-7-4.6-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
           </div>
-          <h3>کنترل می‌کند — یک کلید</h3>
-          <p>اینترنت ورودی یا خروجی هر برنامه را با یک کلیک قطع کن؛ هر وقت خواستی برش گردان. همه‌چیز از طریق Windows Firewall.</p>
+          <h3>کنترل می‌کند — با یک کلیک</h3>
+          <p>اینترنت ورودی یا خروجی هر برنامه را با یک کلیک مسدود کنید و هر زمان لازم شد، دوباره فعال کنید. همه‌چیز از طریق فایروال ویندوز انجام می‌شود.</p>
           <div class="mock-toggle" aria-hidden="true">
             <span class="lbl">
               <span class="ico" style="width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:#229ed9;color:#fff;font-size:11px;font-weight:800">T</span>
@@ -704,16 +732,16 @@
           <div class="b-ico">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
           </div>
-          <h3>تاریخچه‌ی روزانه و Wi-Fi</h3>
-          <p>تقویم روزانه، سهم هر برنامه، نمودار ساعتی، خلاصه‌ی ماهانه و سالانه و مصرف جدا برای هر شبکه‌ی Wi-Fi. مثلاً خانه، محل کار یا هاتفون.</p>
+          <h3>تاریخچه‌ی روزانه و مصرف Wi-Fi</h3>
+          <p>تقویم روزانه، سهم هر برنامه، نمودار ساعتی، خلاصه‌ی ماهانه و سالانه و مصرف مجزا برای هر شبکه‌ی Wi-Fi؛ مثلاً شبکه‌ی خانه، محل کار یا هات‌اسپات.</p>
         </article>
 
         <article class="b-card span-4 reveal">
           <div class="b-ico">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg>
           </div>
-          <h3>همه‌چیز، فقط پیش خودت</h3>
-          <p>پایگاه‌داده و تنظیمات کنار فایل اجرایی می‌مانند. نه ثبت‌نامی هست، نه سروری، نه ارسال داده‌ای به بیرون؛ حتی برای اجرا هم اینترنت لازم نیست.</p>
+          <h3>همه‌چیز، فقط نزد شما</h3>
+          <p>پایگاه‌داده و تنظیمات در کنار فایل اجرایی نگهداری می‌شوند. نه ثبت‌نامی در کار است، نه سروری، نه ارسال داده به خارج؛ حتی برای اجرا نیز به اینترنت نیازی نیست.</p>
         </article>
       </div>
     </div>
@@ -724,56 +752,56 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">کاربرد روزمره</span>
-        <h2>شش موقعیت که این برنامه به کارت می‌آید</h2>
-        <p>لازم نیست سراغ تنظیمات پیچیده بروی؛ هر مثال با چند کلیک ساده انجام می‌شود.</p>
+        <h2>شش موقعیت که این برنامه به کار شما می‌آید</h2>
+        <p>نیازی به تنظیمات پیچیده نیست؛ هر مثال با چند کلیک ساده انجام می‌شود.</p>
       </div>
 
       <div class="examples">
         <article class="ex reveal">
           <span class="num">۱</span>
           <div>
-            <h3>اینترنت کم سرعت شده و تقصیر کیست؟</h3>
-            <p>در صفحه‌ی اصلی نمودار زنده را ببین و از فهرست پایین صفحه، برنامه‌ای که بیشترین مصرف را دارد پیدا کن. مثلاً می‌بینی <code class="inl">Steam.exe</code> دارد بازی آپدیت می‌کند یا <code class="inl">chrome.exe</code> یک ویدیو باز گذاشته.</p>
+            <h3>سرعت اینترنت کاهش یافته است؛ مقصر کدام برنامه است؟</h3>
+            <p>در صفحه‌ی اصلی، نمودار زنده را مشاهده کنید و از فهرست پایین صفحه، برنامه‌ای را که بیشترین مصرف را دارد بیابید. برای نمونه، متوجه می‌شوید <code class="inl">Steam.exe</code> در حال به‌روزرسانی یک بازی است یا <code class="inl">chrome.exe</code> ویدیویی را باز گذاشته است.</p>
           </div>
         </article>
 
         <article class="ex reveal">
           <span class="num">۲</span>
           <div>
-            <h3>یک برنامه‌ی ناشناس خودش را آپدیت می‌کند</h3>
-            <p>به تب <b>Protect</b> برو و جلوی خروج آن برنامه را ببند؛ از آن به بعد راهی اینترنت نمی‌شود تا دوباره خودت اجازه بدهی. همین کار برای ورودی هم هست.</p>
+            <h3>یک برنامه‌ی ناشناس به‌طور خودکار به‌روزرسانی می‌شود</h3>
+            <p>به تب <b>Protect</b> بروید و ترافیک خروجی آن برنامه را مسدود کنید؛ از آن پس تا زمانی که خودتان اجازه ندهید، به اینترنت دسترسی نخواهد داشت. همین کار برای ترافیک ورودی نیز امکان‌پذیر است.</p>
           </div>
         </article>
 
         <article class="ex reveal">
           <span class="num">۳</span>
           <div>
-            <h3>اینترنت حجمی داری و حجمت کجا رفته؟</h3>
-            <p>در تب <b>History</b> روز مورد نظر را از تقویم انتخاب کن؛ می‌بینی در آن روز کدام برنامه‌ها بیشترین داده را خورده‌اند و نمودار ساعتی هر کدام چطور بوده.</p>
+            <h3>اینترنت حجمی دارید و می‌خواهید بدانید حجمتان کجا مصرف شده است؟</h3>
+            <p>در تب <b>History</b>، روز مورد نظر را از تقویم انتخاب کنید؛ مشاهده می‌کنید در آن روز کدام برنامه‌ها بیشترین داده را مصرف کرده‌اند و نمودار ساعتی هر یک چگونه بوده است.</p>
           </div>
         </article>
 
         <article class="ex reveal">
           <span class="num">۴</span>
           <div>
-            <h3>روی Wi-Fi خانه چقدر مصرف کردی؟ روی هاتفون چقدر؟</h3>
-            <p>در <b>History → Network Profiles</b> مصرف هر شبکه‌ی Wi-Fi جداگانه ثبت شده است؛ می‌توانی بین شبکه‌ها جابه‌جا شوی و مصرف هرکدام را ببینی.</p>
+            <h3>روی Wi-Fi خانه چقدر مصرف کرده‌اید؟ روی هات‌اسپات چقدر؟</h3>
+            <p>در <b>History → Network Profiles</b>، مصرف هر شبکه‌ی Wi-Fi به‌صورت مجزا ثبت شده است؛ می‌توانید بین شبکه‌ها جابه‌جا شوید و مصرف هر یک را مشاهده کنید.</p>
           </div>
         </article>
 
         <article class="ex reveal">
           <span class="num">۵</span>
           <div>
-            <h3>می‌خواهی ببینی یک برنامه به کدام سرورها وصل می‌شود؟</h3>
-            <p>در تب <b>Connections</b> اتصال‌های باز TCP و UDP هر برنامه را با آدرس IP و پورت مقصد ببین؛ اگر آدرس مشکوکی بود، همان را در فهرست سیاه Protect بگذار.</p>
+            <h3>می‌خواهید بدانید یک برنامه به کدام سرورها متصل می‌شود؟</h3>
+            <p>در تب <b>Connections</b>، اتصال‌های باز TCP و UDP هر برنامه را همراه با آدرس IP و پورت مقصد مشاهده کنید؛ در صورت مشاهده‌ی آدرس مشکوک، همان را در فهرست سیاه Protect قرار دهید.</p>
           </div>
         </article>
 
         <article class="ex reveal">
           <span class="num">۶</span>
           <div>
-            <h3>دستگاه‌های وصل‌شده به مودم چه کسانی هستند؟</h3>
-            <p>تب <b>Network</b> دستگاه‌های شبکه‌ی محلی را از روی جدول ARP نشان می‌دهد: آدرس IP، آدرس MAC و نام سازنده. برای پیدا کردن دستگاه‌های ناشناس در Wi-Fi خانه خیلی سریع است.</p>
+            <h3>دستگاه‌های متصل به مودم کدام‌اند؟</h3>
+            <p>تب <b>Network</b> دستگاه‌های شبکه‌ی محلی را از روی جدول ARP نمایش می‌دهد: آدرس IP، آدرس MAC و نام سازنده. این قابلیت برای شناسایی دستگاه‌های ناشناس در Wi-Fi خانه بسیار سریع و کاربردی است.</p>
           </div>
         </article>
       </div>
@@ -785,16 +813,16 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">تصاویر برنامه</span>
-        <h2>یک نگاه به داخل برنامه</h2>
-        <p>هشت نمای اصلی؛ روی هر تب کلیک کن تا تصویر همان بخش را ببینی.</p>
+        <h2>نگاهی به داخل برنامه</h2>
+        <p>هشت نمای اصلی؛ روی هر تب کلیک کنید تا تصویر همان بخش را مشاهده کنید.</p>
       </div>
 
       <div class="gallery-shell reveal">
         <div class="tabs" role="tablist" aria-label="تصاویر برنامه">
-          <button class="tab active" role="tab" aria-selected="true" data-shot="screenshots/01-traffic-monitor.png" data-title="Traffic Monitor" data-cap="نمودار لحظه‌ای ترافیک و لیست مصرف هر برنامه">ترافیک لحظه‌ای</button>
-          <button class="tab" role="tab" aria-selected="false" data-shot="screenshots/02-protect.png" data-title="Protect" data-cap="قطع اینترنت ورودی و خروجی هر برنامه با یک کلید">Protect</button>
+          <button class="tab active" role="tab" aria-selected="true" data-shot="screenshots/01-traffic-monitor.png" data-title="Traffic Monitor" data-cap="نمودار لحظه‌ای ترافیک و فهرست مصرف هر برنامه">ترافیک لحظه‌ای</button>
+          <button class="tab" role="tab" aria-selected="false" data-shot="screenshots/02-protect.png" data-title="Protect" data-cap="مسدودسازی اینترنت ورودی و خروجی هر برنامه با یک کلیک">Protect</button>
           <button class="tab" role="tab" aria-selected="false" data-shot="screenshots/03-history.png" data-title="History" data-cap="تقویم روزانه، شبکه‌های Wi-Fi و مصرف هر برنامه">History</button>
-          <button class="tab" role="tab" aria-selected="false" data-shot="screenshots/04-firewall.png" data-title="Firewall rules" data-cap="همه‌ی قانون‌های ساخته‌شده در Windows Firewall، قابل حذف درجا">Firewall</button>
+          <button class="tab" role="tab" aria-selected="false" data-shot="screenshots/04-firewall.png" data-title="Firewall rules" data-cap="همه‌ی قانون‌های ساخته‌شده در فایروال ویندوز، قابل حذف درجا">Firewall</button>
           <button class="tab" role="tab" aria-selected="false" data-shot="screenshots/05-connections.png" data-title="Connections" data-cap="اتصال‌های زنده‌ی TCP و UDP با نام برنامه و آدرس مقصد">Connections</button>
           <button class="tab" role="tab" aria-selected="false" data-shot="screenshots/06-network.png" data-title="Network" data-cap="دستگاه‌های شبکه‌ی محلی از روی جدول ARP">Network</button>
           <button class="tab" role="tab" aria-selected="false" data-shot="screenshots/07-dark-theme.png" data-title="Dark theme" data-cap="پوسته‌ی تیره‌ی برنامه">پوسته‌ی تیره</button>
@@ -806,7 +834,7 @@
           <img id="stageImg" src="screenshots/01-traffic-monitor.png" alt="نمودار لحظه‌ای ترافیک Data Tracker" width="1280" height="800" loading="lazy" />
         </div>
         <div class="stage-caption">
-          <p id="stageCap" aria-live="polite">نمودار لحظه‌ای ترافیک و لیست مصرف هر برنامه</p>
+          <p id="stageCap" aria-live="polite">نمودار لحظه‌ای ترافیک و فهرست مصرف هر برنامه</p>
           <span class="count" id="stageCount">01 / 08</span>
         </div>
       </div>
@@ -818,70 +846,70 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">امکانات</span>
-        <h2>هر چیزی که برای کنترل مصرف اینترنت لازم داری</h2>
-        <p>از دیدن سرعت لحظه‌ای تا سهمیه‌ی ماهانه و محدودکردن آپلود؛ همه در یک برنامه‌ی سبک.</p>
+        <h2>هر آنچه برای کنترل مصرف اینترنت نیاز دارید</h2>
+        <p>از مشاهده‌ی سرعت لحظه‌ای تا سهمیه‌ی ماهانه و محدودسازی آپلود؛ همه در یک برنامه‌ی سبک.</p>
       </div>
 
       <div class="feat-grid">
         <article class="feat reveal">
           <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 5-8 4 5"/><path d="M3 21h18"/></svg></span>
           <h3>نمودار لحظه‌ای</h3>
-          <p>سرعت دانلود و آپلود با مقادیر دقیق، زوم با کشیدن ماوس و بازنشانی با یک کلیک.</p>
+          <p>سرعت دانلود و آپلود با مقادیر دقیق، بزرگ‌نمایی با کشیدن ماوس و بازنشانی با یک کلیک.</p>
         </article>
         <article class="feat reveal">
           <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
           <h3>مصرف هر برنامه</h3>
-          <p>مصرف این جلسه، این دوره و سرعت لحظه‌ای هر برنامه؛ جست‌وجو، مرتب‌سازی، باز کردن پوشه و بستن برنامه.</p>
+          <p>مصرف این نشست، این دوره و سرعت لحظه‌ای هر برنامه؛ همراه با جست‌وجو، مرتب‌سازی، باز کردن پوشه و بستن برنامه.</p>
         </article>
         <article class="feat reveal">
           <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 4.4-2.9 7.4-7 9-4.1-1.6-7-4.6-7-9V7l7-4z"/></svg></span>
-          <h3>Protect</h3>
-          <p>قطع ورودی/خروجی هر برنامه، قانون دستی، پروفایل‌ها (Default / Home / Office)، فهرست سیاه IP و حالت Block All.</p>
+          <h3>Protect (محافظت)</h3>
+          <p>مسدودسازی ترافیک ورودی/خروجی هر برنامه، قانون دستی، پروفایل‌ها (Default / Home / Office)، فهرست سیاه IP و حالت Block All.</p>
         </article>
         <article class="feat reveal">
           <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-          <h3>History</h3>
+          <h3>History (تاریخچه)</h3>
           <p>تقویم روزانه، مصرف هر Wi-Fi، سهم هر برنامه، نمودار ساعتی و خلاصه‌ی ماهانه و سالانه.</p>
         </article>
         <article class="feat reveal">
           <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s5 4 5 9a5 5 0 0 1-10 0c0-5 5-9 5-9z"/></svg></span>
-          <h3>Firewall</h3>
-          <p>همه‌ی قانون‌های ساخته‌شده در Windows Firewall را ببین، فیلتر کن و هر کدام را خواستی حذف کن.</p>
+          <h3>Firewall (فایروال)</h3>
+          <p>همه‌ی قانون‌های ساخته‌شده در فایروال ویندوز را مشاهده، فیلتر و در صورت نیاز حذف کنید.</p>
         </article>
         <article class="feat reveal">
           <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H6a3 3 0 0 0-3 3v4a3 3 0 0 0 3 3h3M15 7h3a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-3M8 12h8"/></svg></span>
-          <h3>Connections</h3>
-          <p>اتصال‌های زنده‌ی TCP و UDP با نام برنامه، آدرس و پورت محلی و مقصد و وضعیت اتصال.</p>
+          <h3>Connections (اتصال‌ها)</h3>
+          <p>اتصال‌های زنده‌ی TCP و UDP همراه با نام برنامه، آدرس و پورت محلی و مقصد و وضعیت اتصال.</p>
         </article>
         <article class="feat reveal">
           <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
-          <h3>Network</h3>
+          <h3>Network (شبکه)</h3>
           <p>دستگاه‌های شبکه‌ی محلی از روی جدول ARP: آدرس IP، MAC و نام سازنده.</p>
         </article>
         <article class="feat reveal">
           <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8 15.5a6 6 0 0 1 8 0M12 19h.01"/></svg></span>
           <h3>Wi-Fi و SSID</h3>
-          <p>ترافیک به اسم شبکه‌ای که به آن وصل بودی ثبت می‌شود؛ فرق خانه، محل کار و هاتفون را ببین.</p>
+          <p>ترافیک به نام شبکه‌ای که به آن متصل بوده‌اید ثبت می‌شود؛ تفاوت شبکه‌ی خانه، محل کار و هات‌اسپات را ببینید.</p>
         </article>
         <article class="feat reveal">
           <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 4-6"/></svg></span>
           <h3>سهمیه و هشدار</h3>
-          <p>سقف مصرف روزانه یا ماهانه با هشدار و ایمیل؛ به‌علاوه QoS ویندوز برای اولویت یا محدودیت سرعت آپلود هر برنامه.</p>
+          <p>سقف مصرف روزانه یا ماهانه همراه با هشدار و ایمیل؛ به‌علاوه QoS ویندوز برای اولویت‌دهی یا محدودسازی سرعت آپلود هر برنامه.</p>
         </article>
         <article class="feat reveal">
           <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
-          <h3>سینی و مینی‌گراف</h3>
-          <p>بستن پنجره برنامه را به سینی می‌فرستد و ثبت ادامه دارد. مینی‌گراف را همیشه روی دیگر پنجره‌ها نگه دار.</p>
+          <h3>سینی سیستم و مینی‌گراف</h3>
+          <p>بستن پنجره، برنامه را به سینی سیستم منتقل می‌کند و ثبت ترافیک ادامه می‌یابد. مینی‌گراف را می‌توانید همیشه روی سایر پنجره‌ها نگه دارید.</p>
         </article>
         <article class="feat reveal">
           <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
           <h3>اجرای خودکار</h3>
-          <p>با بالا آمدن ویندوز خودش در سینی اجرا می‌شود و اگر دسترسی ادمین نباشد، از UAC درخواست تأیید می‌کند.</p>
+          <p>با راه‌اندازی ویندوز، به‌طور خودکار در سینی سیستم اجرا می‌شود و در صورت نبود دسترسی مدیر، از UAC درخواست تأیید می‌کند.</p>
         </article>
         <article class="feat reveal">
           <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/></svg></span>
           <h3>پاک‌سازی</h3>
-          <p>برنامه‌های حذف‌شده یا خیلی وقت بی‌استفاده را از لیست‌ها کنار می‌زند و گزارشش را نگه می‌دارد.</p>
+          <p>برنامه‌های حذف‌شده یا مدت‌ها بی‌استفاده را از فهرست‌ها کنار می‌زند و گزارش آن‌ها را نگه می‌دارد.</p>
         </article>
       </div>
     </div>
@@ -892,15 +920,15 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">دانلود</span>
-        <h2>همین حالا شروع کن</h2>
-        <p>یک فایل، دوبار کلیک، تأیید UAC — تمام. بدون نصب‌کننده و بدون ثبت‌نام.</p>
+        <h2>همین حالا شروع کنید</h2>
+        <p>یک فایل، دو بار کلیک، تأیید UAC — تمام. بدون نصب‌کننده و بدون ثبت‌نام.</p>
       </div>
 
       <div class="dl-grid">
         <div class="dl-card main reveal">
           <span class="pill"><span class="dot"></span> <b>Data Tracker v0.1.0</b> · Windows x64</span>
-          <h3>Data Tracker را دانلود کن</h3>
-          <p>فایل اجرایی پرتابل حدود ۱۳ مگابایت است. اگر سورس را هم می‌خواهی، زیپ کامل شامل سورس و برنامه است.</p>
+          <h3>Data Tracker را دانلود کنید</h3>
+          <p>فایل اجرایی پرتابل حدود ۱۳ مگابایت است. اگر سورس را نیز می‌خواهید، زیپ کامل شامل سورس و برنامه است.</p>
           <div class="cta-row">
             <a class="btn primary" href="https://github.com/MohammadSQ2/data-tracker/releases/download/v0.1.0/glasswire-rs.exe">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
@@ -946,11 +974,11 @@ B82A52FC444C5F87F81CDFB50AEA7437AC0211F8EED0585B5A274EF73366F022</pre>
     <div class="wrap build-grid">
       <div class="reveal">
         <span class="eyebrow">از روی سورس</span>
-        <h3>خودت بیلد کن</h3>
-        <p>اگر Rust و Visual Studio Build Tools (با workload مربوط به C++) را داری، کافی است دستور زیر را اجرا کنی. به Node.js و <code class="inl">tauri-cli</code> نیازی نیست.</p>
+        <h3>خودتان بیلد کنید</h3>
+        <p>اگر Rust و Visual Studio Build Tools (با workload مربوط به C++) را دارید، کافی است دستور زیر را اجرا کنید. به Node.js و <code class="inl">tauri-cli</code> نیازی نیست.</p>
         <ol class="build-steps">
-          <li><span>سورس یا زیپ ریلیز را بگیر (یا مخزن را <b>clone</b> کن).</span></li>
-          <li><span>در یک <b>VS Developer PowerShell</b> دستور بیلد را بزن، یا در هر ترمینالی <b>build.cmd</b> را اجرا کن تا محیط MSVC را خودش ست کند.</span></li>
+          <li><span>سورس یا زیپ ریلیز را دریافت کنید (یا مخزن را <b>clone</b> کنید).</span></li>
+          <li><span>در یک <b>VS Developer PowerShell</b> دستور بیلد را اجرا کنید، یا در هر ترمینالی <b>build.cmd</b> را اجرا کنید تا محیط MSVC را خودش تنظیم کند.</span></li>
           <li><span>خروجی در <b>target\release\glasswire-rs.exe</b> ساخته می‌شود؛ یک فایل مستقل.</span></li>
           <li><span>بیلد اول چند دقیقه طول می‌کشد؛ بیلدهای بعدی چند ثانیه‌ای هستند.</span></li>
         </ol>
@@ -965,7 +993,7 @@ B82A52FC444C5F87F81CDFB50AEA7437AC0211F8EED0585B5A274EF73366F022</pre>
           </button>
           <span class="cm"># گزینه ۱ — محیط ویژوال استودیو</span><br />
           <span class="pr">PS&gt;</span> <span class="cmd">cargo build --release</span><br /><br />
-          <span class="cm"># گزینه ۲ — اسکریپت آماده (محیط MSVC را خودش ست می‌کند)</span><br />
+          <span class="cm"># گزینه ۲ — اسکریپت آماده (محیط MSVC را خودش تنظیم می‌کند)</span><br />
           <span class="pr">PS&gt;</span> <span class="cmd">cmd /c build.cmd</span><br /><br />
           <span class="cm"># خروجی</span><br />
           <span class="pr">▶</span> <span class="cmd">target\release\glasswire-rs.exe</span>
@@ -979,32 +1007,32 @@ B82A52FC444C5F87F81CDFB50AEA7437AC0211F8EED0585B5A274EF73366F022</pre>
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">پرسش‌های پرتکرار</span>
-        <h2>سؤال‌هایی که ممکن است داشته باشی</h2>
+        <h2>پرسش‌هایی که ممکن است داشته باشید</h2>
       </div>
       <div class="faq">
         <details class="reveal" open>
           <summary>آیا به Npcap نیاز دارم؟</summary>
-          <p>نه. اگر Npcap روی سیستم نصب باشد برنامه اول از آن استفاده می‌کند؛ اگر نباشد، با راو ساکت‌های خود ویندوز (<code class="inl">SOCK_RAW</code> + <code class="inl">SIO_RCVALL</code>) ترافیک IPv4 را بدون نصب هیچ درایوری ثبت می‌کند. فقط کافی است برنامه با دسترسی Administrator اجرا شود.</p>
+          <p>خیر. اگر Npcap روی سیستم نصب باشد، برنامه ابتدا از آن استفاده می‌کند؛ در غیر این صورت، با راو ساکت‌های خود ویندوز (<code class="inl">SOCK_RAW</code> + <code class="inl">SIO_RCVALL</code>) ترافیک IPv4 را بدون نصب هیچ درایوری ثبت می‌کند. کافی است برنامه با دسترسی Administrator اجرا شود.</p>
         </details>
         <details class="reveal">
-          <summary>آیا برنامه به اینترنت نیاز دارد یا چیزی می‌فرستد؟</summary>
-          <p>نه. همه‌ی داده‌ها در فایل‌های محلی کنار فایل اجرایی (<code class="inl">traffic.db</code> و چند فایل JSON) ذخیره می‌شوند و برنامه هیچ اطلاعاتی به هیچ سروری نمی‌فرستد. حتی می‌توانی اینترنت را قطع کنی و برنامه همچنان کار می‌کند.</p>
+          <summary>آیا برنامه به اینترنت نیاز دارد یا داده‌ای ارسال می‌کند؟</summary>
+          <p>خیر. همه‌ی داده‌ها در فایل‌های محلی کنار فایل اجرایی (<code class="inl">traffic.db</code> و چند فایل JSON) ذخیره می‌شوند و برنامه هیچ اطلاعاتی به هیچ سروری نمی‌فرستد. حتی می‌توانید اینترنت را قطع کنید و برنامه همچنان کار می‌کند.</p>
         </details>
         <details class="reveal">
-          <summary>آیا باید نصبش کنم؟</summary>
-          <p>نه. برنامه یک فایل پرتابل <code class="inl">glasswire-rs.exe</code> است. هر جا که باشد اجرا می‌شود و فایل‌هایش را همان کنار می‌سازد؛ اگر پاکش کنی، هیچ اثری روی سیستم نمی‌ماند (به‌جز قانون‌هایی که خودت در فایروال ساخته‌ای، که از تب Firewall قابل حذف‌اند).</p>
+          <summary>آیا باید آن را نصب کنم؟</summary>
+          <p>خیر. برنامه یک فایل پرتابل <code class="inl">glasswire-rs.exe</code> است. هر جا که باشد اجرا می‌شود و فایل‌هایش را همان‌جا می‌سازد؛ اگر آن را پاک کنید، هیچ اثری روی سیستم باقی نمی‌ماند (به‌جز قانون‌هایی که خودتان در فایروال ساخته‌اید، که از تب Firewall قابل حذف‌اند).</p>
         </details>
         <details class="reveal">
-          <summary>تفاوتش با GlassWire یا NetLimiter چیست؟</summary>
-          <p>Data Tracker رایگان، متن‌باز و پرتابل است؛ نصب‌کننده، ثبت‌نام و سرویس پس‌زمینه‌ی جدا ندارد و داده‌ها فقط روی سیستم خودت می‌مانند. با این حال همان کارهای اصلی را دارد: نمودار زنده، مصرف هر برنامه، تاریخچه‌ی روزانه و Wi-Fi، اتصال‌های زنده و قطع اینترنت برنامه‌ها از طریق Windows Firewall.</p>
+          <summary>تفاوت آن با GlassWire یا NetLimiter چیست؟</summary>
+          <p>Data Tracker رایگان، متن‌باز و پرتابل است؛ نصب‌کننده، ثبت‌نام و سرویس پس‌زمینه‌ی جداگانه ندارد و داده‌ها فقط روی سیستم خودتان باقی می‌مانند. با این حال همان قابلیت‌های اصلی را ارائه می‌دهد: نمودار زنده، مصرف هر برنامه، تاریخچه‌ی روزانه و Wi-Fi، اتصال‌های زنده و مسدودسازی اینترنت برنامه‌ها از طریق فایروال ویندوز.</p>
         </details>
         <details class="reveal">
-          <summary>نمودار چرا اولش کمی دیر می‌آید؟</summary>
-          <p>در نمای پیش‌فرض ۲۴ ساعته، هر نقطه‌ی تاریخچه ۱۲۰ ثانیه است. برای اینکه از همان اول چیزی ببینی، نمودار تا ساخته‌شدن دو باکت اول از بافر زنده‌ی یک‌ثانیه‌ای تغذیه می‌شود؛ یا می‌توانی بازه‌ی زمان را روی «۵ دقیقه» بگذاری.</p>
+          <summary>چرا نمودار در ابتدا کمی دیر نمایش داده می‌شود؟</summary>
+          <p>در نمای پیش‌فرض ۲۴ ساعته، هر نقطه‌ی تاریخچه ۱۲۰ ثانیه است. برای اینکه از همان ابتدا چیزی مشاهده کنید، نمودار تا ساخته‌شدن دو باکت اول از بافر زنده‌ی یک‌ثانیه‌ای تغذیه می‌شود؛ یا می‌توانید بازه‌ی زمانی را روی «۵ دقیقه» تنظیم کنید.</p>
         </details>
         <details class="reveal">
-          <summary>روی ویندوز ۱۱ کار می‌کند؟ با ابزار جدیدتر هم قابل بیلد است؟</summary>
-          <p>بله، برنامه برای ویندوز ۱۰ و ۱۱ (۶۴ بیتی) است. فایل اجرایی موجود با Rust 1.100.1 و VS 2026 Enterprise ساخته شده و با نسخه‌های جدیدتر Rust یا Visual Studio هم براحتی بیلد می‌شود.</p>
+          <summary>آیا روی ویندوز ۱۱ کار می‌کند؟ با ابزارهای جدیدتر نیز قابل بیلد است؟</summary>
+          <p>بله، برنامه برای ویندوز ۱۰ و ۱۱ (۶۴ بیتی) طراحی شده است. فایل اجرایی موجود با Rust 1.100.1 و VS 2026 Enterprise ساخته شده و با نسخه‌های جدیدتر Rust یا Visual Studio نیز به‌راحتی بیلد می‌شود.</p>
         </details>
       </div>
     </div>
@@ -1036,8 +1064,8 @@ B82A52FC444C5F87F81CDFB50AEA7437AC0211F8EED0585B5A274EF73366F022</pre>
         <a href="https://github.com/MohammadSQ2/data-tracker/issues">گزارش مشکل</a>
       </nav>
     </div>
-    <p class="foot-key">کلمات کلیدی: مانیتور شبکه · مانیتور ترافیک · مصرف اینترنت · مدیریت فایروال ویندوز · مانیتور Wi-Fi · جایگزین GlassWire · برنامه‌ی پرتابل ویندوز · network monitor · traffic monitor · bandwidth monitor · data usage tracker · Windows Firewall manager · Rust · Tauri</p>
-    <p class="foot-key">ساخته‌شده با Rust و Tauri · متن‌باز و رایگان · همه‌ی داده‌ها روی کامپیوتر خودت می‌مانند.</p>
+    <p class="foot-key">کلمات کلیدی: پایش شبکه · پایش ترافیک · مصرف اینترنت · مدیریت فایروال ویندوز · پایش Wi-Fi · جایگزین GlassWire · برنامه‌ی پرتابل ویندوز · network monitor · traffic monitor · bandwidth monitor · data usage tracker · Windows Firewall manager · Rust · Tauri</p>
+    <p class="foot-key">ساخته‌شده با Rust و Tauri · متن‌باز و رایگان · همه‌ی داده‌ها روی رایانه‌ی شخصی شما باقی می‌مانند.</p>
   </div>
 </footer>
 
