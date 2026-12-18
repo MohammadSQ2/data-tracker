@@ -11,7 +11,7 @@
 [![Platform](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D6?logo=windows&logoColor=white)](#requirements)
 [![Capture](https://img.shields.io/badge/Npcap-optional-22c55e)](#how-capture-works)
 [![UI](https://img.shields.io/badge/UI-HTML%20%C2%B7%20Canvas%20%C2%B7%20No%20framework-0ea5e9)](#project-structure)
-[![Size](https://img.shields.io/badge/exe-13.1%20MB-8b5cf6)](#download)
+[![Size](https://img.shields.io/badge/exe-18.6%20MB-8b5cf6)](#download)
 [![Release](https://img.shields.io/github/v/release/MohammadSQ2/data-tracker?label=release&color=22c55e)](https://github.com/MohammadSQ2/data-tracker/releases/latest)
 
 [**English**](#english) · [**فارسی**](#فارسی) · [**Website**](https://mohammadsq2.github.io/data-tracker/)
@@ -69,9 +69,9 @@ dist/DataTracker.exe
 
 **Or download the packaged release** (executable + full source in one archive):
 
-[![Download](https://img.shields.io/badge/Download-Data--Tracker--v0.1.0-22c55e?style=for-the-badge&logo=github)](https://github.com/MohammadSQ2/data-tracker/releases/latest)
+[![Download](https://img.shields.io/badge/Download-Data--Tracker--v2.2-22c55e?style=for-the-badge&logo=github)](https://github.com/MohammadSQ2/data-tracker/releases/latest)
 
-- `Data-Tracker-v0.1.0-windows-x64.zip` — source tree + `dist/DataTracker.exe`
+- `Data-Tracker-v2.2-windows-x64.zip` — source tree + `dist/DataTracker.exe`
 - `DataTracker.exe` — the standalone portable executable
 
 - Windows 10 / 11 **x64**, run **as Administrator** (the app will offer to elevate itself).
@@ -251,8 +251,8 @@ Data Tracker · Windows network monitor · network traffic monitor · per-app ba
 
 | فایل | توضیح |
 | --- | --- |
-| `DataTracker.exe` | فقط خود برنامه (حدود ۱۳ مگابایت)؛ پرتابل و بدون نصب |
-| `Data-Tracker-v0.1.0-windows-x64.zip` | سورس کامل + `dist/DataTracker.exe` داخل یک زیپ |
+| `DataTracker.exe` | فقط خود برنامه (حدود ۱۹ مگابایت)؛ پرتابل و بدون نصب |
+| `Data-Tracker-v2.2-windows-x64.zip` | سورس کامل + `dist/DataTracker.exe` داخل یک زیپ |
 
 
 البته فایل اجرایی داخل خود مخزن هم هست: `dist/DataTracker.exe`.

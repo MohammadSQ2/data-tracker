@@ -237,44 +237,94 @@ pub fn query_hourly_today(conn: &Connection, pid: u32) -> anyhow::Result<Vec<(u3
     Ok(rows.filter_map(|r| r.ok()).collect())
 }
 
-pub fn query_graph_history(conn: &Connection, hours: f64) -> anyhow::Result<Vec<[f64; 3]>> {
-    // Bucket size scales with the requested window so a 30-day view does not
-    // return 43 200 points. Values are normalised to bytes-per-second by
-    // dividing by the bucket length — the old code returned the raw bucket
-    // sum and the UI labelled it "/s", showing speeds 60x too high.
-    let bucket_secs: i64 = if hours <= 0.2 {
-        5
-    } else if hours <= 3.5 {
-        30
-    } else if hours <= 48.0 {
-        120
-    } else {
-        1800
-    };
+pub struct GraphSeries {
+    /// "5s" | "30s" | "hour" | "day" | "month"
+    pub granularity: &'static str,
+    /// [bucket start (unix seconds), total bytes_in, total bytes_out]
+    pub points: Vec<[f64; 3]>,
+}
 
-    let mut sql = String::from(
-        "SELECT (timestamp / ?1) * ?1 AS bucket_ts,
-                COALESCE(SUM(bytes_in), 0), COALESCE(SUM(bytes_out), 0)
-         FROM traffic ",
-    );
-    if hours > 0.0 {
-        let secs = (hours * 3600.0) as i64;
-        sql.push_str(&format!(
-            "WHERE timestamp >= strftime('%s','now') - {} ",
-            secs
-        ));
+fn graph_bucket_expr(granularity: &str) -> &'static str {
+    match granularity {
+        "hour" => "CAST(strftime('%s', strftime('%Y-%m-%d %H:00:00', timestamp, 'unixepoch', 'localtime'), 'utc') AS INTEGER)",
+        "day" => "CAST(strftime('%s', date(timestamp, 'unixepoch', 'localtime'), 'utc') AS INTEGER)",
+        "month" => "CAST(strftime('%s', strftime('%Y-%m-%d 00:00:00', timestamp, 'unixepoch', 'localtime', 'start of month'), 'utc') AS INTEGER)",
+        _ => "timestamp",
     }
-    sql.push_str("GROUP BY bucket_ts ORDER BY bucket_ts ASC");
+}
+
+fn sum_graph_buckets(conn: &Connection, expr: &str, where_sql: &str) -> anyhow::Result<Vec<[f64; 3]>> {
+    let sql = format!(
+        "SELECT {expr} AS bucket_ts,
+                COALESCE(SUM(bytes_in), 0), COALESCE(SUM(bytes_out), 0)
+         FROM traffic {where_sql}
+         GROUP BY bucket_ts ORDER BY bucket_ts ASC"
+    );
     let mut stmt = conn.prepare(&sql)?;
-    let denom = bucket_secs as f64;
-    let rows = stmt.query_map([bucket_secs], |row| {
+    let rows = stmt.query_map([], |row| {
         Ok([
             row.get::<_, i64>(0)? as f64,
-            (row.get::<_, i64>(1)? as f64) / denom,
-            (row.get::<_, i64>(2)? as f64) / denom,
+            row.get::<_, i64>(1)? as f64,
+            row.get::<_, i64>(2)? as f64,
         ])
     })?;
     Ok(rows.filter_map(|r| r.ok()).collect())
+}
+
+/// History series for the Live Traffic chart. Each range gets its own bucket
+/// granularity: 30 s for the 3-hour view, local hours for 24 hours (24 slots),
+/// local days for 1 week (7 slots) and 1 month (30 slots), and local days or
+/// months for the unlimited summary. Values are raw byte totals per bucket;
+/// the UI converts sub-minute buckets to rates and formats the rest as
+/// per-hour / per-day / per-month usage, zero-filling missing buckets.
+pub fn query_graph_history(conn: &Connection, hours: f64) -> anyhow::Result<GraphSeries> {
+    if hours <= 0.0 {
+        let bounds: Option<(Option<f64>, Option<f64>, Option<i64>)> = conn
+            .query_row(
+                "SELECT CAST(strftime('%s', date(MIN(timestamp), 'unixepoch', 'localtime'), 'utc') AS INTEGER),
+                        CAST(strftime('%s', date(MAX(timestamp), 'unixepoch', 'localtime'), 'utc') AS INTEGER),
+                        MIN(timestamp)
+                 FROM traffic",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+            )
+            .ok();
+        let Some((Some(first_day), Some(last_day), Some(_))) = bounds else {
+            return Ok(GraphSeries { granularity: "day", points: vec![] });
+        };
+        let granularity = if last_day - first_day <= 62.0 * 86400.0 { "day" } else { "month" };
+        let points = sum_graph_buckets(conn, graph_bucket_expr(granularity), "")?;
+        return Ok(GraphSeries { granularity, points });
+    }
+    if hours <= 3.5 {
+        let secs: i64 = if hours <= 0.2 { 5 } else { 30 };
+        let expr = format!("(timestamp / {secs}) * {secs}");
+        let since = (hours * 3600.0) as i64 + secs;
+        let points = sum_graph_buckets(
+            conn,
+            &expr,
+            &format!("WHERE timestamp >= strftime('%s','now') - {since}"),
+        )?;
+        return Ok(GraphSeries {
+            granularity: if secs == 5 { "5s" } else { "30s" },
+            points,
+        });
+    }
+    if hours <= 48.0 {
+        // 24 hours: one bucket per local hour, current (partial) hour included.
+        let where_sql = "WHERE timestamp >= (CAST(strftime('%s', 'now', 'localtime', 'start of day', 'utc') AS INTEGER) \
+                         + CAST(strftime('%H', 'now', 'localtime') AS INTEGER) * 3600) - 23 * 3600";
+        let points = sum_graph_buckets(conn, graph_bucket_expr("hour"), where_sql)?;
+        return Ok(GraphSeries { granularity: "hour", points });
+    }
+    // 1 week -> 7 daily buckets, 1 month -> 30 daily buckets (today included).
+    let days: i64 = if hours <= 168.0 { 7 } else { 30 };
+    let where_sql = format!(
+        "WHERE timestamp >= CAST(strftime('%s', date('now', 'localtime', '-{} days'), 'utc') AS INTEGER)",
+        days - 1
+    );
+    let points = sum_graph_buckets(conn, graph_bucket_expr("day"), &where_sql)?;
+    Ok(GraphSeries { granularity: "day", points })
 }
 
 /// Delete traffic rows older than `keep_days` (0 = wipe everything) and

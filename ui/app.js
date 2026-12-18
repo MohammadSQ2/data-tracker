@@ -24,6 +24,7 @@ let graphEvents = [];
 let eventsPrimed = false;
 let allGraphDown = [];
 let allGraphUp = [];
+let graphGranularity = "30s"; // "5s" | "30s" | "hour" | "day" | "month" from get_history_graph
 let graphSelStart = 0;
 let calendarGen = 0;
 let graphSelEnd = 1;
@@ -245,6 +246,100 @@ function formatTimeLabel(t) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
+/* ---------- history chart axis helpers ---------- */
+const GRAPH_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const GRAPH_MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const GRAPH_WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+/* 5 Minutes streams the 1 s live buffer; every other range (Unlimited too,
+   hours = 0) is a history series from get_history_graph. */
+function isLiveBufferRange(h) { return h > 0.01 && h <= 0.1; }
+function graphTotalsMode() {
+  return !isLiveBufferRange(currentTimeFilter) &&
+    (graphGranularity === "hour" || graphGranularity === "day" || graphGranularity === "month");
+}
+function formatHourTick(ts) { return pad2(new Date(ts * 1000).getHours()) + ":00"; }
+function formatDayTick(ts, withWeekday) {
+  const d = new Date(ts * 1000);
+  return withWeekday ? `${GRAPH_WEEKDAYS[d.getDay()]} ${d.getDate()}` : String(d.getDate());
+}
+function formatMonthTick(ts) {
+  const d = new Date(ts * 1000);
+  return `${GRAPH_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+}
+function formatBucketLabel(ts) {
+  if (!graphTotalsMode()) return formatTimeLabel(ts);
+  const d = new Date(ts * 1000);
+  if (graphGranularity === "hour") {
+    const h0 = d.getHours();
+    return `${GRAPH_WEEKDAYS[d.getDay()]}, ${d.getDate()} ${GRAPH_MONTHS[d.getMonth()]} · ${pad2(h0)}:00–${pad2((h0 + 1) % 24)}:00`;
+  }
+  if (graphGranularity === "day") {
+    return `${GRAPH_WEEKDAYS[d.getDay()]}, ${d.getDate()} ${GRAPH_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+  }
+  return `${GRAPH_MONTHS_LONG[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+/* Turn the sparse bucket rows from SQLite into a contiguous timeline for the
+   selected range, in chronological order, with empty buckets filled with 0:
+   24 h -> the last 24 local hours, 1 week -> the last 7 days, 1 month -> the
+   last 30 days, Unlimited -> every day/month from the first record to now. */
+function buildGraphSeries(granularity, sparse) {
+  const now = new Date();
+  const nowSec = Math.floor(now.getTime() / 1000);
+  const byTs = new Map();
+  for (const p of sparse || []) {
+    const ts = Math.round(Number(p[0]) || 0);
+    if (!ts) continue;
+    const prev = byTs.get(ts);
+    if (prev) { prev[0] += Number(p[1]) || 0; prev[1] += Number(p[2]) || 0; }
+    else byTs.set(ts, [Number(p[1]) || 0, Number(p[2]) || 0]);
+  }
+  const slots = [];
+  if (granularity === "5s" || granularity === "30s") {
+    const step = granularity === "30s" ? 30 : 5;
+    const hours = currentTimeFilter > 0 ? currentTimeFilter : 3;
+    const count = Math.max(2, Math.round((hours * 3600) / step));
+    const end = Math.floor(nowSec / step) * step;
+    for (let i = count - 1; i >= 0; i--) slots.push(end - i * step);
+  } else if (granularity === "hour") {
+    const hours = Math.max(1, Math.round(currentTimeFilter > 0 ? currentTimeFilter : 24));
+    const base = new Date(now); base.setMinutes(0, 0, 0);
+    for (let i = hours - 1; i >= 0; i--) {
+      const d = new Date(base); d.setHours(base.getHours() - i);
+      slots.push(Math.floor(d.getTime() / 1000));
+    }
+  } else if (granularity === "day") {
+    const base = new Date(now); base.setHours(0, 0, 0, 0);
+    if (currentTimeFilter <= 0.01) {
+      const keys = Array.from(byTs.keys()).sort((a, b) => a - b);
+      if (!keys.length) return [];
+      const first = new Date(keys[0] * 1000); first.setHours(0, 0, 0, 0);
+      for (let d = first; d.getTime() <= base.getTime(); d.setDate(d.getDate() + 1)) {
+        slots.push(Math.floor(d.getTime() / 1000));
+      }
+    } else {
+      const days = Math.max(1, Math.round(currentTimeFilter / 24));
+      for (let i = days - 1; i >= 0; i--) {
+        const d = new Date(base); d.setDate(base.getDate() - i);
+        slots.push(Math.floor(d.getTime() / 1000));
+      }
+    }
+  } else if (granularity === "month") {
+    const keys = Array.from(byTs.keys()).sort((a, b) => a - b);
+    if (!keys.length) return [];
+    const base = new Date(now); base.setDate(1); base.setHours(0, 0, 0, 0);
+    const first = new Date(keys[0] * 1000); first.setDate(1); first.setHours(0, 0, 0, 0);
+    for (let d = first; d.getTime() <= base.getTime(); d.setMonth(d.getMonth() + 1)) {
+      slots.push(Math.floor(d.getTime() / 1000));
+    }
+  }
+  return slots.map(ts => {
+    const v = byTs.get(ts);
+    return [ts, v ? v[0] : 0, v ? v[1] : 0];
+  });
+}
+
 /* ---------- tab switching ---------- */
 document.querySelectorAll(".view-tab").forEach(tab => {
   tab.addEventListener("click", () => {
@@ -402,43 +497,55 @@ let historyReqSeq = 0;
 let lastGraphAttempt = 0;
 
 async function reloadHistoryGraph(force = false) {
-  if (currentTimeFilter <= 0.1) return false;
+  if (isLiveBufferRange(currentTimeFilter)) return false;
   if (historyInFlight && !force) return false;
   const seq = ++historyReqSeq;
   const hours = currentTimeFilter;
   historyInFlight = true;
   lastGraphAttempt = Date.now();
   try {
-    const hist = await invoke("get_history_graph", { hours });
+    const res = await invoke("get_history_graph", { hours });
     // Drop responses that belong to a range the user already switched away from.
     if (seq !== historyReqSeq) return false;
-    if (hist && hist.length >= 2) {
-      // Remember where the user zoomed to, as fractions of the old window, so a
-      // periodic refresh does not yank the viewport back to "everything".
-      const oldLen = allGraphDown.length;
-      const wasZoomed = oldLen > 2 && (graphSelStart > 0 || graphSelEnd < oldLen - 1);
-      const fracStart = wasZoomed ? graphSelStart / (oldLen - 1) : 0;
-      const fracEnd = wasZoomed ? graphSelEnd / (oldLen - 1) : 1;
-
-      allGraphDown = hist.map(d => [d[0], d[1]]);
-      allGraphUp = hist.map(d => [d[0], d[2]]);
-      bandwidthDown = allGraphDown;
-      bandwidthUp = allGraphUp;
-
-      const n = bandwidthDown.length;
-      if (wasZoomed && !force) {
-        graphSelStart = Math.max(0, Math.min(n - 1, Math.round(fracStart * (n - 1))));
-        graphSelEnd = Math.max(0, Math.min(n - 1, Math.round(fracEnd * (n - 1))));
-        if (graphSelEnd - graphSelStart < 2) { graphSelStart = 0; graphSelEnd = Math.max(1, n - 1); }
-      } else {
-        graphSelStart = 0;
-        graphSelEnd = Math.max(1, n - 1);
-      }
-      lastGraphFetch = Date.now();
+    const granularity = (res && res.granularity) || "30s";
+    const series = buildGraphSeries(granularity, (res && res.points) || []);
+    graphGranularity = granularity;
+    if (!series.length) {
+      allGraphDown = []; allGraphUp = []; bandwidthDown = []; bandwidthUp = [];
+      graphSelStart = 0; graphSelEnd = 1;
       graphDirty = false;
-      chartSetData(allGraphDown, allGraphUp);
+      lastGraphFetch = Date.now();
+      chartSetData([], []);
       return true;
     }
+    // Remember where the user zoomed to, as fractions of the old window, so a
+    // periodic refresh does not yank the viewport back to "everything".
+    const oldLen = allGraphDown.length;
+    const wasZoomed = oldLen > 2 && (graphSelStart > 0 || graphSelEnd < oldLen - 1);
+    const fracStart = wasZoomed ? graphSelStart / (oldLen - 1) : 0;
+    const fracEnd = wasZoomed ? graphSelEnd / (oldLen - 1) : 1;
+
+    // Sub-minute buckets stay bytes/s; hourly / daily / monthly buckets are
+    // plotted as raw totals (how much was transferred in that hour/day/month).
+    const div = granularity === "30s" ? 30 : granularity === "5s" ? 5 : 1;
+    allGraphDown = series.map(p => [p[0], p[1] / div]);
+    allGraphUp = series.map(p => [p[0], p[2] / div]);
+    bandwidthDown = allGraphDown;
+    bandwidthUp = allGraphUp;
+
+    const n = allGraphDown.length;
+    if (wasZoomed && !force) {
+      graphSelStart = Math.max(0, Math.min(n - 1, Math.round(fracStart * (n - 1))));
+      graphSelEnd = Math.max(0, Math.min(n - 1, Math.round(fracEnd * (n - 1))));
+      if (graphSelEnd - graphSelStart < 2) { graphSelStart = 0; graphSelEnd = Math.max(1, n - 1); }
+    } else {
+      graphSelStart = 0;
+      graphSelEnd = Math.max(1, n - 1);
+    }
+    lastGraphFetch = Date.now();
+    graphDirty = false;
+    chartSetData(allGraphDown, allGraphUp);
+    return true;
   } catch (e) { console.error("reloadHistoryGraph", e); }
   finally { if (seq === historyReqSeq) historyInFlight = false; }
   return false;
@@ -451,7 +558,7 @@ document.getElementById("time-filter").addEventListener("change", async (e) => {
   try { await invoke("set_period", { period: periodForHours(currentTimeFilter) }); }
   catch (err) { console.error("set_period", err); }
 
-  if (currentTimeFilter > 0.1) {
+  if (!isLiveBufferRange(currentTimeFilter)) {
     const ok = await reloadHistoryGraph(true);
     if (ok) return;
   }
@@ -462,7 +569,7 @@ document.getElementById("time-filter").addEventListener("change", async (e) => {
 setInterval(() => {
   // Only re-fetch when the live view is visible AND the user is not dragging a
   // selection on the chart, to avoid fighting with the pointer.
-  if (currentView === "live" && currentTimeFilter > 0.1 && dragStartX === null) {
+  if (currentView === "live" && !isLiveBufferRange(currentTimeFilter) && dragStartX === null) {
     if (Date.now() - lastGraphFetch > 6000) graphDirty = true;
     reloadHistoryGraph();
   }
@@ -816,14 +923,12 @@ async function refreshFast() {
       graphEvents = s.events;
     }
 
-    if (currentTimeFilter <= 0.1) {
+    if (isLiveBufferRange(currentTimeFilter)) {
       let bd = s.bandwidth || [];
       let bu = s.bandwidth_up || [];
       // Live 1 s buffer: trim to the selected window (e.g. 5 Minutes = 300 s).
-      if (currentTimeFilter > 0.01 && bd.length > 2) {
-        const keep = Math.max(2, Math.round(currentTimeFilter * 3600));
-        if (bd.length > keep) { bd = bd.slice(-keep); bu = bu.slice(-keep); }
-      }
+      const keep = Math.max(2, Math.round(currentTimeFilter * 3600));
+      if (bd.length > 2 && bd.length > keep) { bd = bd.slice(-keep); bu = bu.slice(-keep); }
       allGraphDown = bd;
       allGraphUp = bu;
       bandwidthDown = allGraphDown;
@@ -832,23 +937,12 @@ async function refreshFast() {
       graphSelEnd = Math.max(1, bandwidthDown.length - 1);
       chartSetData(allGraphDown, allGraphUp);
     } else {
-      // History ranges never fall back to the 1 s live buffer (different time
-      // domain; it made the chart jump around right after startup). Historical
-      // buckets keep their stored average; the 3 s history refresh feeds new
-      // bucket totals into the animated chart.
+      // History ranges (24 h, 1 week, 1 month, Unlimited) come from
+      // get_history_graph as a complete, zero-filled timeline; the 3 s history
+      // refresh feeds new bucket totals into the animated chart.
       if (dragStartX === null) {
         if (graphDirty) reloadHistoryGraph();
         else if (allGraphDown.length < 2 && Date.now() - lastGraphAttempt > 2000) reloadHistoryGraph();
-      }
-      // A fresh traffic.db has fewer than two history buckets to draw: the
-      // 24 h view buckets at 120 s, so the first line only exists after ~2
-      // minutes of capture, and an empty/failed history query yields nothing.
-      // Until history produces a line, feed the chart the live 1 s buffer from
-      // get_state (which is polled every 250 ms) so it does not sit on
-      // "Waiting for network traffic..." while packets are clearly flowing.
-      if (allGraphDown.length < 2) {
-        const lb = s.bandwidth || [], lu = s.bandwidth_up || [];
-        if (lb.length >= 2) chartSetData(lb, lu);
       }
     }
 
@@ -912,11 +1006,12 @@ let chartSig = "";
 
 function chartAnimMs() {
   const h = currentTimeFilter;
-  if (h <= 0.1) return CHART_ANIM_LIVE_MS; // live 1 s buffer (5 minutes / unlimited)
-  if (h <= 3.5) return 650;                // 3 hours  (30 s buckets)
-  if (h <= 48) return 950;                 // 24 hours (2 min buckets)
-  if (h <= 168) return 1400;               // 1 week   (30 min buckets)
-  return 2000;                             // 1 month  (30 min buckets)
+  if (isLiveBufferRange(h)) return CHART_ANIM_LIVE_MS; // 5 Minutes (live 1 s buffer)
+  if (h <= 0.01) return 2000;               // Unlimited  (aggregate summary)
+  if (h <= 3.5) return 650;                 // 3 hours    (30 s buckets)
+  if (h <= 48) return 950;                  // 24 hours   (hourly buckets)
+  if (h <= 168) return 1400;                // 1 week     (daily buckets)
+  return 2000;                              // 1 month    (daily buckets)
 }
 
 function seriesSig(down, up) {
@@ -1127,13 +1222,17 @@ function drawChart(now = performance.now()) {
   const dataDown = downsample(downSlice, 320);
   const dataUp = downsample(upSlice, 320);
 
-  const fixedMax = scaleMaxFromMode();
+  // Hourly / daily / monthly buckets are plotted as usage totals (bytes);
+  // live and 3-hour buckets stay bytes/s. A fixed KB/s scale only makes sense
+  // for the rate-based views.
+  const totalsMode = graphTotalsMode();
+  const fmtVal = totalsMode ? fmtBytes : fmtRate;
+  const fixedMax = totalsMode ? 0 : scaleMaxFromMode();
   let max = fixedMax || 1;
   if (!fixedMax) {
     let peak = 0;
     for (const p of dataDown) if (p[1] > peak) peak = p[1];
     for (const p of dataUp) if (p[1] > peak) peak = p[1];
-    // Floor the auto axis at 1 KiB/s so the tick labels stay readable.
     max = Math.max(1024, niceMax(peak * 1.15));
   }
 
@@ -1153,7 +1252,7 @@ function drawChart(now = performance.now()) {
     ctx.moveTo(leftPad, y);
     ctx.lineTo(w - rightPad, y);
     ctx.stroke();
-    const label = fmtRate(value);
+    const label = fmtVal(value);
     if (label !== lastLabel) {
       ctx.fillStyle = COLORS.axis;
       ctx.fillText(label, leftPad - 8, y);
@@ -1165,13 +1264,37 @@ function drawChart(now = performance.now()) {
   ctx.textAlign = "center";
   ctx.textBaseline = "top";
   ctx.fillStyle = COLORS.axis;
-  const xTicks = Math.max(2, Math.min(7, Math.floor(chartW / 110)));
-  const srcForTime = downSlice.length ? downSlice : upSlice;
-  for (let i = 0; i <= xTicks; i++) {
-    const idx = Math.round((i / xTicks) * (srcForTime.length - 1));
-    if (!srcForTime[idx]) continue;
-    const x = leftPad + (i / xTicks) * chartW;
-    ctx.fillText(formatTimeLabel(srcForTime[idx][0]), Math.min(w - rightPad - 12, Math.max(leftPad + 12, x)), baseY + 7);
+  const srcForTime = dataDown.length ? dataDown : dataUp;
+  const plotN = srcForTime.length;
+  if (plotN > 0) {
+    const MONO = "10px 'JetBrains Mono', Consolas, monospace";
+    const tickX = (idx) => leftPad + (plotN > 1 ? (idx / (plotN - 1)) * chartW : chartW / 2);
+    const drawXTick = (idx, text, font) => {
+      if (!srcForTime[idx]) return;
+      ctx.font = font || MONO;
+      ctx.fillText(text, Math.min(w - rightPad - 16, Math.max(leftPad + 16, tickX(idx))), baseY + 7);
+    };
+    const fineBuckets = isLiveBufferRange(currentTimeFilter) || graphGranularity === "5s" || graphGranularity === "30s";
+    const slotPx = plotN > 1 ? chartW / (plotN - 1) : chartW;
+    if (fineBuckets) {
+      const xTicks = Math.max(2, Math.min(7, Math.floor(chartW / 110)));
+      for (let i = 0; i <= xTicks; i++) {
+        const idx = Math.round((i / xTicks) * (plotN - 1));
+        if (srcForTime[idx]) drawXTick(idx, formatTimeLabel(srcForTime[idx][0]));
+      }
+    } else if (graphGranularity === "hour") {
+      // All 24 hours of the window, oldest -> newest.
+      const font = slotPx < 42 ? "9.5px 'JetBrains Mono', Consolas, monospace" : "10.5px 'JetBrains Mono', Consolas, monospace";
+      for (let i = 0; i < plotN; i++) drawXTick(i, formatHourTick(srcForTime[i][0]), font);
+    } else if (graphGranularity === "day") {
+      // 1 week: "Mon 15" per day; 1 month / unlimited: every day of the month.
+      const withWeekday = plotN <= 8;
+      const font = !withWeekday && slotPx < 32 ? "9.5px 'JetBrains Mono', Consolas, monospace" : "10.5px 'JetBrains Mono', Consolas, monospace";
+      for (let i = 0; i < plotN; i++) drawXTick(i, formatDayTick(srcForTime[i][0], withWeekday), font);
+    } else if (graphGranularity === "month") {
+      const step = Math.max(1, Math.ceil(64 / Math.max(1, slotPx)));
+      for (let i = 0; i < plotN; i += step) drawXTick(i, formatMonthTick(srcForTime[i][0]));
+    }
   }
 
   const buildPts = (data) => {
@@ -1276,10 +1399,10 @@ function drawChart(now = performance.now()) {
 
     tooltip.classList.remove("hidden");
     tooltip.innerHTML = `
-      <div class="tip-time">${formatTimeLabel(t)}</div>
-      <div class="tip-row down-col"><span class="tip-ic">${svgIcon("download", "icon icon-sm")}</span>${fmtRate(vd)}</div>
-      <div class="tip-row up-col"><span class="tip-ic">${svgIcon("upload", "icon icon-sm")}</span>${fmtRate(vu)}</div>
-      <div class="tip-total">Total ${fmtRate(vd + vu)}</div>
+      <div class="tip-time">${escapeHtml(formatBucketLabel(t))}</div>
+      <div class="tip-row down-col"><span class="tip-ic">${svgIcon("download", "icon icon-sm")}</span>${fmtVal(vd)}</div>
+      <div class="tip-row up-col"><span class="tip-ic">${svgIcon("upload", "icon icon-sm")}</span>${fmtVal(vu)}</div>
+      <div class="tip-total">Total ${fmtVal(vd + vu)}</div>
     `;
     const tipW = tooltip.offsetWidth || 150;
     const tipX = Math.max(leftPad, Math.min(hoverX + 14, w - tipW - 8));
@@ -1300,32 +1423,6 @@ function drawChart(now = performance.now()) {
     ctx.moveTo(x0, topPad); ctx.lineTo(x0, baseY);
     ctx.moveTo(x1, topPad); ctx.lineTo(x1, baseY);
     ctx.stroke();
-  }
-
-  if (graphEvents && graphEvents.length > 0 && downSlice.length > 0) {
-    const t0 = downSlice[0][0];
-    const t1 = downSlice[downSlice.length - 1][0];
-    const range = t1 - t0 || 1;
-    graphEvents.forEach(ev => {
-      if (ev.time < t0 || ev.time > t1) return;
-      const x = leftPad + ((ev.time - t0) / range) * chartW;
-      const color = ev.kind === "block" ? COLORS.up : ev.kind === "unblock" ? COLORS.down : COLORS.axis;
-      ctx.strokeStyle = color;
-      ctx.globalAlpha = 0.35;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(x, topPad + 4);
-      ctx.lineTo(x, baseY);
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.moveTo(x, topPad);
-      ctx.lineTo(x - 4, topPad + 7);
-      ctx.lineTo(x + 4, topPad + 7);
-      ctx.closePath();
-      ctx.fill();
-    });
   }
 }
 
@@ -1685,10 +1782,11 @@ function drawDetailChart(hourly) {
     }
 
     ctx.fillStyle = COLORS.axis;
-    ctx.font = "10px 'JetBrains Mono', Consolas, monospace";
+    ctx.font = "9.5px 'JetBrains Mono', Consolas, monospace";
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
-    for (let i = 0; i < N; i += 3) {
+    // All 24 hours of the day, in order (00 .. 23).
+    for (let i = 0; i < N; i++) {
       ctx.fillText(String(i).padStart(2, "0"), leftPad + i * slot + slot / 2, baseY + 6);
     }
     if (p < 1) detailChartRaf = requestAnimationFrame(render);
@@ -2514,11 +2612,12 @@ window.showHistoryGraph = async (processName, date, iconB64, ssid = null) => {
         }
       }
       ctx.fillStyle = COLORS.axis;
-      ctx.font = "10px 'JetBrains Mono', Consolas, monospace";
+      ctx.font = "9.5px 'JetBrains Mono', Consolas, monospace";
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
-      for (let i = 0; i < N; i += 3) {
-        ctx.fillText(i.toString().padStart(2, "0") + ":00", leftPad + i * slot + slot / 2, baseY + 8);
+      // All 24 hours of the day, in order (00 .. 23).
+      for (let i = 0; i < N; i++) {
+        ctx.fillText(i.toString().padStart(2, "0"), leftPad + i * slot + slot / 2, baseY + 8);
       }
       window._hgRaf = p < 1 ? requestAnimationFrame(paint) : 0;
     };
@@ -3464,10 +3563,11 @@ async function loadAppVersion() {
   try {
     const v = await window.__TAURI__.app.getVersion();
     if (!v) return;
+    const pretty = String(v).replace(/\.0$/, "");
     const verEl = document.getElementById("about-version");
-    if (verEl) verEl.textContent = "v" + v;
+    if (verEl) verEl.textContent = "ver " + pretty;
     const inline = document.getElementById("about-ver-inline");
-    if (inline) inline.textContent = "v" + v;
+    if (inline) inline.textContent = "ver " + pretty;
   } catch (e) {}
 }
 
@@ -3577,7 +3677,7 @@ async function init() {
   refreshColors();
   // Kick the first history fetch off immediately so the chart is stable from
   // the first paint instead of flashing a live-buffer fallback.
-  if (currentTimeFilter > 0.1) reloadHistoryGraph();
+  if (!isLiveBufferRange(currentTimeFilter)) reloadHistoryGraph();
   await loadSettingsIntoUI();
   await checkBlockAllStatus();
   loadAppVersion();

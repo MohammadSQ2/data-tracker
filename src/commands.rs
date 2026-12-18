@@ -1599,12 +1599,26 @@ pub fn get_scanned_devices() -> Vec<DeviceInfo> {
     crate::network::scan_network()
 }
 
+#[derive(Serialize)]
+pub struct GraphHistoryDto {
+    pub granularity: String,
+    pub points: Vec<[f64; 3]>,
+}
+
 #[tauri::command]
-pub fn get_history_graph(hours: f64) -> Vec<[f64; 3]> {
+pub fn get_history_graph(hours: f64) -> GraphHistoryDto {
     if let Ok(conn) = Connection::open("traffic.db") {
-        storage::query_graph_history(&conn, hours).unwrap_or_default()
-    } else {
-        vec![]
+        let _ = conn.busy_timeout(Duration::from_secs(3));
+        if let Ok(series) = storage::query_graph_history(&conn, hours) {
+            return GraphHistoryDto {
+                granularity: series.granularity.to_string(),
+                points: series.points,
+            };
+        }
+    }
+    GraphHistoryDto {
+        granularity: "day".to_string(),
+        points: vec![],
     }
 }
 
