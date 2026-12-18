@@ -12,6 +12,7 @@
 [![Capture](https://img.shields.io/badge/Npcap-optional-22c55e)](#how-capture-works)
 [![UI](https://img.shields.io/badge/UI-HTML%20%C2%B7%20Canvas%20%C2%B7%20No%20framework-0ea5e9)](#project-structure)
 [![Size](https://img.shields.io/badge/exe-13.1%20MB-8b5cf6)](#download)
+[![Release](https://img.shields.io/github/v/release/MohammadSQ2/data-tracker?label=release&color=22c55e)](https://github.com/MohammadSQ2/data-tracker/releases/latest)
 
 [**English**](#english) · [**فارسی**](#فارسی)
 
@@ -65,6 +66,13 @@ Grab the ready-to-run portable binary from the repository:
 ```
 dist/glasswire-rs.exe
 ```
+
+**Or download the packaged release** (executable + full source in one archive):
+
+[![Download](https://img.shields.io/badge/Download-Data--Tracker--v0.1.0-22c55e?style=for-the-badge&logo=github)](https://github.com/MohammadSQ2/data-tracker/releases/latest)
+
+- `Data-Tracker-v0.1.0-windows-x64.zip` — source tree + `dist/glasswire-rs.exe`
+- `glasswire-rs.exe` — the standalone portable executable
 
 - Windows 10 / 11 **x64**, run **as Administrator** (the app will offer to elevate itself).
 - **WebView2 Runtime** is required (pre-installed on Windows 11 and current Windows 10).
@@ -219,6 +227,13 @@ In both cases packets are parsed (`etherparse`), matched to the owning process (
 ```
 dist/glasswire-rs.exe
 ```
+
+**یا بسته‌ی ریلیز را دانلود کنید** (فایل اجرایی + سورس کامل در یک آرشیو):
+
+[![Download](https://img.shields.io/badge/%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF-Data--Tracker--v0.1.0-22c55e?style=for-the-badge&logo=github)](https://github.com/MohammadSQ2/data-tracker/releases/latest)
+
+- `Data-Tracker-v0.1.0-windows-x64.zip` — سورس کامل + `dist/glasswire-rs.exe`
+- `glasswire-rs.exe` — فایل اجرایی پرتابل مستقل
 
 - ویندوز ۱۰ یا ۱۱ **۶۴ بیتی**، اجرا **به‌عنوان Administrator** (برنامه خودش درخواست UAC می‌دهد).
 - **WebView2 Runtime** لازم است (روی ویندوز ۱۱ و ۱۰ به‌روز از قبل نصب است).
