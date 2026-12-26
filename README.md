@@ -69,7 +69,7 @@ Every release ships two editions:
 | --- | --- |
 | `DataTracker.exe` | **Portable** — one standalone executable (about 13.1 MB); double-click to run, nothing is installed (v2.3.0) |
 | `Data-Tracker-v2.3.0-windows-x64-setup.exe` | **Installer** — per-user setup (about 3.3 MB); installs to `%LOCALAPPDATA%\Data Tracker`, creates Desktop and Start Menu shortcuts and adds a Data Tracker entry to *Settings → Apps* for uninstalling (no admin rights needed to install) |
-| `Data-Tracker-v2.3.0-windows-x64.zip` | **Source archive** — full source tree + `dist/DataTracker.exe` + the setup installer |
+| `Data-Tracker-v2.3.0-windows-x64.zip` | **Source archive** — full source tree + `dist/DataTracker.exe` + the setup installer (about 8.9 MB) |
 
 [![Download](https://img.shields.io/badge/Download-Data--Tracker--v2.3.0-22c55e?style=for-the-badge&logo=github)](https://github.com/MohammadSQ2/data-tracker/releases/latest)
 
@@ -293,7 +293,7 @@ Data Tracker · Windows network monitor · network traffic monitor · per-app ba
 | --- | --- |
 | `DataTracker.exe` | **پرتابل** — فقط خود برنامه (حدود ۱۳٫۱ مگابایت)؛ با دوبار کلیک اجرا می‌شود و چیزی نصب نمی‌کند (نسخه‌ی ۲٫۳٫۰) |
 | `Data-Tracker-v2.3.0-windows-x64-setup.exe` | **نصب‌کننده** — نصب کاربر جاری (حدود ۳٫۳ مگابایت)؛ در `%LOCALAPPDATA%\Data Tracker` نصب می‌شود، میانبر دسکتاپ و منوی شروع می‌سازد و برای حذف در *تنظیمات → برنامه‌ها* ثبت می‌شود (نصب آن به دسترسی Administrator نیاز ندارد) |
-| `Data-Tracker-v2.3.0-windows-x64.zip` | **بسته‌ی سورس** — سورس کامل + `dist/DataTracker.exe` + نصب‌کننده |
+| `Data-Tracker-v2.3.0-windows-x64.zip` | **بسته‌ی سورس** — سورس کامل + `dist/DataTracker.exe` + نصب‌کننده (حدود ۸٫۹ مگابایت) |
 
 هر دو نسخه در مخزن هم زیر پوشه‌ی `dist/` نگهداری می‌شوند:
 
