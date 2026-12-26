@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Data Tracker — نمایشگر مصرف اینترنت و مدیریت فایروال ویندوز</title>
-  <meta name="description" content="Data Tracker یک برنامه‌ی رایگان و پرتابل برای ویندوز است که سرعت لحظه‌ای اینترنت، مصرف داده‌ی هر برنامه، تاریخچه‌ی روزانه و ماهانه، مصرف هر Wi-Fi و مسدودسازی اینترنت برنامه‌ها با فایروال ویندوز را نمایش می‌دهد. ساخته‌شده با Rust و Tauri 2." />
-  <meta name="keywords" content="network monitor, traffic monitor, bandwidth monitor, data usage tracker, windows firewall, block app internet, wifi monitor, process monitor, system monitor, netlimiter alternative, rust, tauri, portable app, network traffic, packet capture, open source, Data Tracker, پایش شبکه, مصرف اینترنت, پایش ترافیک, مدیریت فایروال ویندوز, کنترل مصرف داده" />
+  <meta name="description" content="Data Tracker یک برنامه‌ی رایگان برای ویندوز است (پرتابل یا نصب‌کننده) که سرعت لحظه‌ای اینترنت، مصرف داده‌ی هر برنامه، تاریخچه‌ی روزانه و ماهانه، مصرف هر Wi-Fi و مسدودسازی اینترنت برنامه‌ها با فایروال ویندوز را نمایش می‌دهد؛ با دکمه‌ی میانبر دسکتاپ و ساخته‌شده با Rust و Tauri 2." />
+  <meta name="keywords" content="network monitor, traffic monitor, bandwidth monitor, data usage tracker, windows firewall, block app internet, wifi monitor, process monitor, system monitor, netlimiter alternative, rust, tauri, portable app, network traffic, packet capture, open source, desktop shortcut, per-user installer, nsis installer, Data Tracker, پایش شبکه, مصرف اینترنت, پایش ترافیک, مدیریت فایروال ویندوز, کنترل مصرف داده, میانبر دسکتاپ" />
   <meta name="author" content="MohammadSQ2" />
   <meta name="robots" content="index, follow" />
   <meta name="color-scheme" content="dark light" />
@@ -15,14 +15,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Data Tracker" />
   <meta property="og:title" content="Data Tracker — نمایشگر مصرف اینترنت و مدیریت فایروال ویندوز" />
-  <meta property="og:description" content="مشاهده کنید کدام برنامه چقدر اینترنت مصرف می‌کند، تاریخچه‌ی مصرف را ببینید و اینترنت هر برنامه را با یک کلیک مسدود کنید. رایگان، پرتابل و متن‌باز." />
+  <meta property="og:description" content="مشاهده کنید کدام برنامه چقدر اینترنت مصرف می‌کند، تاریخچه‌ی مصرف را ببینید و اینترنت هر برنامه را با یک کلیک مسدود کنید. رایگان و متن‌باز — پرتابل یا نصب‌کننده، با دکمه‌ی میانبر دسکتاپ." />
   <meta property="og:url" content="https://mohammadsq2.github.io/data-tracker/" />
   <meta property="og:image" content="https://mohammadsq2.github.io/data-tracker/screenshots/01-traffic-monitor.png" />
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Data Tracker — Windows network monitor & firewall manager" />
-  <meta name="twitter:description" content="Real-time traffic graph, per-app data usage, history and one-click blocking of any app's internet access. Free, portable, open source." />
+  <meta name="twitter:description" content="Real-time traffic graph, per-app data usage, history, one-click blocking of any app's internet access and a one-click Desktop Shortcut button. Free, portable or per-user installer, open source." />
   <meta name="twitter:image" content="https://mohammadsq2.github.io/data-tracker/screenshots/01-traffic-monitor.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,11 +48,18 @@
         "name": "Data Tracker",
         "operatingSystem": "Windows 10, Windows 11",
         "applicationCategory": "UtilitiesApplication",
-        "softwareVersion": "2.2",
+        "softwareVersion": "2.3",
         "url": "https://mohammadsq2.github.io/data-tracker/",
         "downloadUrl": "https://github.com/MohammadSQ2/data-tracker/releases/latest",
         "codeRepository": "https://github.com/MohammadSQ2/data-tracker",
-        "description": "Portable Windows network traffic monitor, per-app bandwidth usage tracker, history and Windows Firewall manager. Built with Rust and Tauri 2.",
+        "description": "Windows network traffic monitor, per-app bandwidth usage tracker, history and Windows Firewall manager — portable exe or per-user installer, with a one-click Desktop Shortcut button. Built with Rust and Tauri 2.",
+        "featureList": [
+          "Live download/upload traffic graph and per-app bandwidth accounting",
+          "Daily and monthly history per app and per Wi-Fi network",
+          "One-click blocking of any app's inbound or outbound traffic through Windows Firewall",
+          "Desktop Shortcut button in the top bar — creates Data Tracker.lnk on the desktop from any view of the app",
+          "Portable Windows executable (~13.1 MB) or per-user NSIS installer (~3.3 MB) with Desktop and Start Menu shortcuts and a standard uninstall entry"
+        ],
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "screenshot": "https://mohammadsq2.github.io/data-tracker/screenshots/01-traffic-monitor.png",
         "author": { "@type": "Person", "name": "MohammadSQ2", "url": "https://github.com/MohammadSQ2" },
@@ -74,12 +81,17 @@
           {
             "@type": "Question",
             "name": "آیا باید برنامه را نصب کنم؟",
-            "acceptedAnswer": { "@type": "Answer", "text": "خیر. برنامه یک فایل پرتابل DataTracker.exe است؛ کافی است اجرا شود و درخواست دسترسی Administrator را تأیید کند." }
+            "acceptedAnswer": { "@type": "Answer", "text": "خیر؛ برنامه در دو نسخه منتشر می‌شود: یک فایل پرتابل DataTracker.exe که مستقیم اجرا می‌شود، یا نصب‌کننده‌ی کاربر جاری که در %LOCALAPPDATA%\\Data Tracker نصب می‌شود، میانبر دسکتاپ و منوی شروع می‌سازد و در فهرست حذف برنامه‌های ویندوز ثبت می‌شود. در هر دو حالت، اجرای برنامه دسترسی Administrator را از طریق UAC درخواست می‌کند." }
+          },
+          {
+            "@type": "Question",
+            "name": "چطور میانبر روی دسکتاپ بسازم؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "در نوار بالای برنامه، از هر صفحه‌ای، دکمه‌ی Desktop Shortcut را انتخاب کنید تا فایل Data Tracker.lnk روی دسکتاپ ساخته شود و به همان فایل اجرایی در حال اجرا اشاره کند. از خط فرمان هم دستور DataTracker.exe --create-shortcut همین کار را انجام می‌دهد." }
           },
           {
             "@type": "Question",
             "name": "تفاوت Data Tracker با NetLimiter چیست؟",
-            "acceptedAnswer": { "@type": "Answer", "text": "Data Tracker رایگان، متن‌باز و پرتابل است، نصب‌کننده و ثبت‌نام ندارد و همه‌چیز را محلی نگه می‌دارد؛ با این حال نمودار زنده، مصرف هر برنامه، تاریخچه‌ی روزانه و Wi-Fi و مسدودسازی اینترنت برنامه‌ها با فایروال ویندوز را ارائه می‌دهد." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Data Tracker رایگان، متن‌باز و سبک است و در دو نسخه‌ی پرتابل و نصب‌کننده‌ی کاربر جاری عرضه می‌شود؛ ثبت‌نام و سرویس پس‌زمینه‌ی جداگانه ندارد و همه‌چیز را محلی نگه می‌دارد؛ با این حال نمودار زنده، مصرف هر برنامه، تاریخچه‌ی روزانه و Wi-Fi، دکمه‌ی میانبر دسکتاپ و مسدودسازی اینترنت برنامه‌ها با فایروال ویندوز را ارائه می‌دهد." }
           }
         ]
       }
@@ -607,10 +619,10 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="pill"><span class="dot"></span> <b>نسخه‌ی 2.2</b> · رایگان و متن‌باز · پرتابل</span>
+        <span class="pill"><span class="dot"></span> <b>نسخه‌ی 2.3</b> · رایگان و متن‌باز · پرتابل یا نصب‌کننده</span>
         <h1>دقیقاً ببینید اینترنت شما <span class="grad">کجا مصرف می‌شود</span>؛<br />و اینترنت هر برنامه را با یک کلیک مدیریت کنید.</h1>
         <p class="lead">
-          <strong>Data Tracker</strong> سرعت لحظه‌ای دانلود و آپلود را نمایش می‌دهد، مصرف داده را به‌تفکیک هر برنامه، هر روز و هر شبکه‌ی Wi-Fi ثبت می‌کند و با یک کلیک اینترنت ورودی یا خروجی هر برنامه را مسدود می‌کند. همه‌چیز در یک فایل پرتابل، بدون نیاز به نصب و کاملاً روی رایانه‌ی شخصی شما.
+          <strong>Data Tracker</strong> سرعت لحظه‌ای دانلود و آپلود را نمایش می‌دهد، مصرف داده را به‌تفکیک هر برنامه، هر روز و هر شبکه‌ی Wi-Fi ثبت می‌کند و با یک کلیک اینترنت ورودی یا خروجی هر برنامه را مسدود می‌کند. همه‌چیز در یک فایل پرتابل یا نصب‌کننده‌ای سبک، کاملاً روی رایانه‌ی شخصی شما؛ و با دکمه‌ی میانبر دسکتاپ، از هر صفحه‌ای یک میانبر روی دسکتاپ بسازید.
         </p>
         <div class="cta-row">
           <a class="btn primary" href="https://github.com/MohammadSQ2/data-tracker/releases/latest" target="_blank" rel="noopener">
@@ -623,8 +635,8 @@
           </a>
         </div>
         <div class="hero-stats">
-          <div class="stat"><b>۱۹ مگابایت</b><span>یک فایل exe</span></div>
-          <div class="stat"><b>بدون نصب</b><span>پرتابل و قابل حمل</span></div>
+          <div class="stat"><b>۱۳٫۱ مگابایت</b><span>پرتابل — یا نصب‌کننده ۳٫۳ مگابایتی</span></div>
+          <div class="stat"><b>میانبر دسکتاپ</b><span>با یک کلیک، از هر صفحه</span></div>
           <div class="stat"><b>۱۰ و ۱۱</b><span>ویندوز ۶۴ بیتی</span></div>
           <div class="stat"><b>۱۰۰٪ محلی</b><span>بدون ارسال داده</span></div>
         </div>
@@ -651,8 +663,8 @@
   <!-- ================= TICKER ================= -->
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track">
-      <span>Rust 2021</span><span>Tauri 2</span><span>SQLite WAL</span><span>WebView2</span><span>Npcap optional</span><span>Raw sockets · SIO_RCVALL</span><span>Windows Firewall</span><span>IPv4 packet parsing</span><span>No Node.js required</span><span>Portable exe</span>
-      <span>Rust 2021</span><span>Tauri 2</span><span>SQLite WAL</span><span>WebView2</span><span>Npcap optional</span><span>Raw sockets · SIO_RCVALL</span><span>Windows Firewall</span><span>IPv4 packet parsing</span><span>No Node.js required</span><span>Portable exe</span>
+      <span>Rust 2021</span><span>Tauri 2</span><span>SQLite WAL</span><span>WebView2</span><span>Npcap optional</span><span>Raw sockets · SIO_RCVALL</span><span>Windows Firewall</span><span>IPv4 packet parsing</span><span>No Node.js required</span><span>Portable exe</span><span>Desktop shortcut</span><span>Per-user installer</span>
+      <span>Rust 2021</span><span>Tauri 2</span><span>SQLite WAL</span><span>WebView2</span><span>Npcap optional</span><span>Raw sockets · SIO_RCVALL</span><span>Windows Firewall</span><span>IPv4 packet parsing</span><span>No Node.js required</span><span>Portable exe</span><span>Desktop shortcut</span><span>Per-user installer</span>
     </div>
   </div>
 
@@ -915,6 +927,16 @@
           <h3>پاک‌سازی</h3>
           <p>برنامه‌های حذف‌شده یا مدت‌ها بی‌استفاده را از فهرست‌ها کنار می‌زند و گزارش آن‌ها را نگه می‌دارد.</p>
         </article>
+        <article class="feat reveal">
+          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M12 7v6M9 10h6"/></svg></span>
+          <h3>میانبر دسکتاپ</h3>
+          <p>دکمه‌ی <b>Desktop Shortcut</b> در نوار بالای برنامه از هر صفحه‌ای در دسترس است: با یک کلیک فایل <code class="inl">Data Tracker.lnk</code> روی دسکتاپ ساخته می‌شود و به همان فایل اجرایی در حال اجرا اشاره می‌کند؛ نتیجه با پیام داخل برنامه تأیید می‌شود.</p>
+        </article>
+        <article class="feat reveal">
+          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>
+          <h3>دو نسخه: پرتابل یا نصب‌کننده</h3>
+          <p>فایل پرتابل <code class="inl">DataTracker.exe</code> (حدود ۱۳٫۱ مگابایت) بدون نصب اجرا می‌شود؛ نصب‌کننده‌ی کاربر جاری (حدود ۳٫۳ مگابایت) برنامه را در <code class="inl">%LOCALAPPDATA%\Data Tracker</code> نصب می‌کند، میانبر دسکتاپ و منوی شروع می‌سازد و در فهرست حذف برنامه‌های ویندوز ثبت می‌شود.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -925,37 +947,41 @@
       <div class="sec-head reveal">
         <span class="eyebrow">دانلود</span>
         <h2>همین حالا شروع کنید</h2>
-        <p>یک فایل، دو بار کلیک، تأیید UAC — تمام. بدون نصب‌کننده و بدون ثبت‌نام.</p>
+        <p>دو نسخه: یک فایل پرتابل بدون نصب، یا نصب‌کننده‌ی کاربر جاری با میانبر دسکتاپ و منوی شروع — هر دو بدون ثبت‌نام و با دکمه‌ی میانبر دسکتاپ.</p>
       </div>
 
       <div class="dl-grid">
         <div class="dl-card main reveal">
-          <span class="pill"><span class="dot"></span> <b>Data Tracker v2.2</b> · Windows x64</span>
+          <span class="pill"><span class="dot"></span> <b>Data Tracker v2.3.0</b> · Windows x64</span>
           <h3>Data Tracker را دانلود کنید</h3>
-          <p>فایل اجرایی پرتابل حدود ۱۹ مگابایت است. اگر سورس را نیز می‌خواهید، زیپ کامل شامل سورس و برنامه است.</p>
+          <p>فایل پرتابل حدود ۱۳٫۱ مگابایت است — یک فایل، دو بار کلیک، تأیید UAC. نصب‌کننده‌ی کاربر جاری حدود ۳٫۳ مگابایت است و برنامه را در <code class="inl">%LOCALAPPDATA%\Data Tracker</code> نصب می‌کند. اگر سورس را نیز می‌خواهید، زیپ کامل شامل سورس، برنامه و نصب‌کننده است.</p>
           <div class="cta-row">
-            <a class="btn primary" href="https://github.com/MohammadSQ2/data-tracker/releases/download/v2.2/DataTracker.exe">
+            <a class="btn primary" href="https://github.com/MohammadSQ2/data-tracker/releases/download/v2.3.0/DataTracker.exe">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
               دانلود DataTracker.exe
             </a>
-            <a class="btn" href="https://github.com/MohammadSQ2/data-tracker/releases/download/v2.2/Data-Tracker-v2.2-windows-x64.zip">
+            <a class="btn primary" href="https://github.com/MohammadSQ2/data-tracker/releases/download/v2.3.0/Data-Tracker-v2.3.0-windows-x64-setup.exe">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+              دانلود نصب‌کننده (setup.exe)
+            </a>
+            <a class="btn" href="https://github.com/MohammadSQ2/data-tracker/releases/download/v2.3.0/Data-Tracker-v2.3.0-windows-x64.zip">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M12 4v4M12 10v2M12 14v2M12 18v2"/></svg>
               زیپ سورس + برنامه
             </a>
           </div>
           <div class="dl-meta">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 12h8"/></svg> ۱۸٫۶ مگابایت</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 4v5c0 4.4-2.9 7.4-7 9-4.1-1.6-7-4.6-7-9V7l7-4z"/></svg> بدون نصب</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 12h8"/></svg> پرتابل ۱۳٫۱ مگابایت · نصب‌کننده ۳٫۳ مگابایت</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 4v5c0 4.4-2.9 7.4-7 9-4.1-1.6-7-4.6-7-9V7l7-4z"/></svg> پرتابل یا نصب‌کننده‌ی کاربر جاری</span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg> متن‌باز</span>
             <a href="https://github.com/MohammadSQ2/data-tracker/releases/latest" target="_blank" rel="noopener">همه‌ی ریلیزها ←</a>
           </div>
           <details class="hash">
             <summary>SHA-256 فایل‌ها</summary>
             <pre>DataTracker.exe
-AD6439937F9FB7F8A461F4281948A755541B4F56384A44C171FD8115AD820733
+039D96646AA6AA1DE5B72CA63C6FA3FA4823E81509716A8EF823D8903D65D1C5
 
-Data-Tracker-v2.2-windows-x64.zip
-D88B49B30F02DEAAE9DF01F2B8B984C8696CE90C0F4D38636E204789E6EA08FF</pre>
+Data-Tracker-v2.3.0-windows-x64-setup.exe
+F314C17EA6CD30F224922354E420388345F3EBBA9C848DC5EF55D0F88A77161E</pre>
           </details>
         </div>
 
@@ -966,7 +992,8 @@ D88B49B30F02DEAAE9DF01F2B8B984C8696CE90C0F4D38636E204789E6EA08FF</pre>
             <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><span><b>دسترسی Administrator</b> — برای ثبت ترافیک و ساخت قانون فایروال؛ خود برنامه از طریق UAC درخواست می‌دهد.</span></li>
             <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><span><b>WebView2 Runtime</b> — روی ویندوز ۱۱ و ویندوز ۱۰ به‌روز از قبل نصب است.</span></li>
             <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><span><b>Npcap اختیاری است</b> — نصب نباشد هم برنامه با راو ساکت‌های خود ویندوز کار می‌کند.</span></li>
-            <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><span><b>اینترنت لازم نیست</b> — همه‌ی داده‌ها کنار فایل اجرایی ذخیره می‌شوند.</span></li>
+            <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><span><b>اینترنت لازم نیست</b> — همه‌ی داده‌ها کنار فایل اجرایی ذخیره می‌شوند (در نسخه‌ی نصب‌شده: <code class="inl">%LOCALAPPDATA%\Data Tracker</code>).</span></li>
+            <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><span><b>نصب‌کننده‌ی setup نیازی به دسترسی Administrator ندارد</b> — نصب برای کاربر جاری است، میانبر دسکتاپ و منوی شروع می‌سازد و در فهرست حذف برنامه‌های ویندوز ثبت می‌شود.</span></li>
           </ul>
         </div>
       </div>
@@ -979,11 +1006,12 @@ D88B49B30F02DEAAE9DF01F2B8B984C8696CE90C0F4D38636E204789E6EA08FF</pre>
       <div class="reveal">
         <span class="eyebrow">از روی سورس</span>
         <h3>خودتان بیلد کنید</h3>
-        <p>اگر Rust و Visual Studio Build Tools (با workload مربوط به C++) را دارید، کافی است دستور زیر را اجرا کنید. به Node.js و <code class="inl">tauri-cli</code> نیازی نیست.</p>
+        <p>اگر Rust و Visual Studio Build Tools (با workload مربوط به C++) را دارید، کافی است دستور زیر را اجرا کنید. به Node.js نیازی نیست؛ برای ساخت نصب‌کننده به Tauri CLI نسخه‌ی ۲ نیاز است.</p>
         <ol class="build-steps">
           <li><span>سورس یا زیپ ریلیز را دریافت کنید (یا مخزن را <b>clone</b> کنید).</span></li>
           <li><span>در یک <b>VS Developer PowerShell</b> دستور بیلد را اجرا کنید، یا در هر ترمینالی <b>build.cmd</b> را اجرا کنید تا محیط MSVC را خودش تنظیم کند.</span></li>
           <li><span>خروجی در <b>target\release\DataTracker.exe</b> ساخته می‌شود؛ یک فایل مستقل.</span></li>
+          <li><span>برای ساخت نصب‌کننده، یک بار <b>cargo install tauri-cli --version "^2"</b> را اجرا کنید و سپس <b>build-setup.cmd</b> را بزنید (یا <b>cargo tauri build --bundles nsis</b>)؛ خروجی در <b>target\release\bundle\nsis\</b> ساخته می‌شود و <b>build-setup.cmd</b> آن را در <b>dist\Data-Tracker-v2.3.0-windows-x64-setup.exe</b> کپی می‌کند.</span></li>
           <li><span>بیلد اول چند دقیقه طول می‌کشد؛ بیلدهای بعدی چند ثانیه‌ای هستند.</span></li>
         </ol>
       </div>
@@ -1002,6 +1030,11 @@ D88B49B30F02DEAAE9DF01F2B8B984C8696CE90C0F4D38636E204789E6EA08FF</pre>
           <div class="term-line"><span class="pr">PS&gt;</span> <span class="cmd">cmd /c build.cmd</span></div>
           <div class="cm" dir="rtl"># خروجی</div>
           <div class="term-line"><span class="pr">▶</span> <span class="cmd">target\release\DataTracker.exe</span></div>
+          <div class="cm" dir="rtl"># نصب‌کننده (نیازمند Tauri CLI 2.x)</div>
+          <div class="term-line"><span class="pr">PS&gt;</span> <span class="cmd">cargo install tauri-cli --version "^2"</span></div>
+          <div class="term-line"><span class="pr">PS&gt;</span> <span class="cmd">cmd /c build-setup.cmd</span></div>
+          <div class="cm" dir="rtl"># خروجی</div>
+          <div class="term-line"><span class="pr">▶</span> <span class="cmd">dist\Data-Tracker-v2.3.0-windows-x64-setup.exe</span></div>
         </div>
       </div>
     </div>
@@ -1025,11 +1058,15 @@ D88B49B30F02DEAAE9DF01F2B8B984C8696CE90C0F4D38636E204789E6EA08FF</pre>
         </details>
         <details class="reveal">
           <summary>آیا باید آن را نصب کنم؟</summary>
-          <p>خیر. برنامه یک فایل پرتابل <code class="inl">DataTracker.exe</code> است. هر جا که باشد اجرا می‌شود و فایل‌هایش را همان‌جا می‌سازد؛ اگر آن را پاک کنید، هیچ اثری روی سیستم باقی نمی‌ماند (به‌جز قانون‌هایی که خودتان در فایروال ساخته‌اید، که از تب Firewall قابل حذف‌اند).</p>
+          <p>نه الزامی است: برنامه در دو نسخه منتشر می‌شود. نسخه‌ی پرتابل (<code class="inl">DataTracker.exe</code>) هر جا که باشد اجرا می‌شود و فایل‌هایش را همان‌جا می‌سازد؛ اگر آن را پاک کنید، هیچ اثری روی سیستم باقی نمی‌ماند (به‌جز قانون‌هایی که خودتان در فایروال ساخته‌اید، که از تب Firewall قابل حذف‌اند). نسخه‌ی دوم نصب‌کننده‌ی کاربر جاری است: بدون نیاز به دسترسی Administrator در <code class="inl">%LOCALAPPDATA%\Data Tracker</code> نصب می‌شود، میانبر دسکتاپ و منوی شروع می‌سازد و در <b>تنظیمات → برنامه‌ها</b> برای حذف ثبت می‌شود. حذف برنامه از همان‌جا فایل‌ها، هر دو میانبر و ردیف رجیستری را پاک می‌کند.</p>
+        </details>
+        <details class="reveal">
+          <summary>چطور روی دسکتاپ میانبر بسازم؟</summary>
+          <p>در نوار بالای برنامه، دکمه‌ی <b>Desktop Shortcut</b> از هر صفحه‌ای در دسترس است. با یک کلیک فایل <code class="inl">Data Tracker.lnk</code> روی دسکتاپ ساخته می‌شود و به همان فایل اجرایی در حال اجرا (نسخه‌ی پرتابل یا نسخه‌ی نصب‌شده) اشاره می‌کند و نتیجه با یک پیام داخل برنامه تأیید می‌شود. از خط فرمان هم <code class="inl">DataTracker.exe --create-shortcut</code> همین کار را انجام می‌دهد و <code class="inl">DataTracker.exe --version</code> نسخه را چاپ می‌کند.</p>
         </details>
         <details class="reveal">
           <summary>تفاوت آن با NetLimiter چیست؟</summary>
-          <p>Data Tracker رایگان، متن‌باز و پرتابل است؛ نصب‌کننده، ثبت‌نام و سرویس پس‌زمینه‌ی جداگانه ندارد و داده‌ها فقط روی سیستم خودتان باقی می‌مانند. با این حال همان قابلیت‌های اصلی را ارائه می‌دهد: نمودار زنده، مصرف هر برنامه، تاریخچه‌ی روزانه و Wi-Fi، اتصال‌های زنده و مسدودسازی اینترنت برنامه‌ها از طریق فایروال ویندوز.</p>
+          <p>Data Tracker رایگان، متن‌باز و سبک است و در دو نسخه‌ی پرتابل و نصب‌کننده‌ی کاربر جاری عرضه می‌شود؛ ثبت‌نام و سرویس پس‌زمینه‌ی جداگانه ندارد و داده‌ها فقط روی سیستم خودتان باقی می‌مانند. با این حال همان قابلیت‌های اصلی را ارائه می‌دهد: نمودار زنده، مصرف هر برنامه، تاریخچه‌ی روزانه و Wi-Fi، اتصال‌های زنده، دکمه‌ی میانبر دسکتاپ و مسدودسازی اینترنت برنامه‌ها از طریق فایروال ویندوز.</p>
         </details>
         <details class="reveal">
           <summary>چرا نمودار در ابتدا کمی دیر نمایش داده می‌شود؟</summary>
@@ -1048,7 +1085,7 @@ D88B49B30F02DEAAE9DF01F2B8B984C8696CE90C0F4D38636E204789E6EA08FF</pre>
     <div class="wrap">
       <div class="en-card reveal">
         <h2>English summary</h2>
-        <p><strong>Data Tracker</strong> is a free, portable Windows desktop app that shows where your internet traffic goes: a live download/upload graph, per-app bandwidth usage, daily and monthly history per app and per Wi-Fi network, live TCP/UDP connections, LAN devices, quotas and alerts, and one-click blocking of any app's inbound or outbound traffic through Windows Firewall. Built with Rust and Tauri 2, it keeps all data in local SQLite files next to the executable, needs no installer, and works with or without Npcap. Download the portable <code class="inl">DataTracker.exe</code> or the full source + binary zip from the <a href="https://github.com/MohammadSQ2/data-tracker/releases/latest">releases page</a>, or read the <a href="https://github.com/MohammadSQ2/data-tracker#english">full README on GitHub</a>.</p>
+        <p><strong>Data Tracker</strong> is a free Windows desktop app that shows where your internet traffic goes: a live download/upload graph, per-app bandwidth usage, daily and monthly history per app and per Wi-Fi network, live TCP/UDP connections, LAN devices, quotas and alerts, and one-click blocking of any app's inbound or outbound traffic through Windows Firewall. Built with Rust and Tauri 2, it keeps all data in local SQLite files next to the executable, ships as a single portable <code class="inl">DataTracker.exe</code> (about 13.1 MB) or a per-user setup installer (about 3.3 MB) that installs under <code class="inl">%LOCALAPPDATA%\Data Tracker</code> with Desktop and Start Menu shortcuts and a standard uninstall entry, and works with or without Npcap. A <b>Desktop Shortcut</b> button in the top bar creates <code class="inl">Data Tracker.lnk</code> on the Desktop from any view of the app, pointing at whichever executable is running; <code class="inl">DataTracker.exe --create-shortcut</code> does the same from a terminal. Download the portable exe, the setup installer or the full source + binary zip from the <a href="https://github.com/MohammadSQ2/data-tracker/releases/latest">releases page</a>, or read the <a href="https://github.com/MohammadSQ2/data-tracker#english">full README on GitHub</a>.</p>
       </div>
     </div>
   </section>
@@ -1069,7 +1106,7 @@ D88B49B30F02DEAAE9DF01F2B8B984C8696CE90C0F4D38636E204789E6EA08FF</pre>
         <a href="https://github.com/MohammadSQ2/data-tracker/issues">گزارش مشکل</a>
       </nav>
     </div>
-    <p class="foot-key">کلمات کلیدی: پایش شبکه · پایش ترافیک · مصرف اینترنت · مدیریت فایروال ویندوز · پایش Wi-Fi · برنامه‌ی پرتابل ویندوز · network monitor · traffic monitor · bandwidth monitor · data usage tracker · Windows Firewall manager · Rust · Tauri</p>
+    <p class="foot-key">کلمات کلیدی: پایش شبکه · پایش ترافیک · مصرف اینترنت · مدیریت فایروال ویندوز · پایش Wi-Fi · برنامه‌ی پرتابل ویندوز · نصب‌کننده‌ی کاربر جاری · میانبر دسکتاپ · network monitor · traffic monitor · bandwidth monitor · data usage tracker · Windows Firewall manager · desktop shortcut · per-user installer · Rust · Tauri</p>
     <p class="foot-key">ساخته‌شده با Rust و Tauri · متن‌باز و رایگان · همه‌ی داده‌ها روی رایانه‌ی شخصی شما باقی می‌مانند.</p>
   </div>
 </footer>
@@ -1223,7 +1260,7 @@ D88B49B30F02DEAAE9DF01F2B8B984C8696CE90C0F4D38636E204789E6EA08FF</pre>
   var copyBtn = document.getElementById("copyBtn");
   if (copyBtn) {
     copyBtn.addEventListener("click", function () {
-      var text = "cargo build --release\n# or: cmd /c build.cmd";
+      var text = "cargo build --release\n# or: cmd /c build.cmd\n\n# per-user NSIS installer (needs Tauri CLI 2.x)\ncargo install tauri-cli --version \"^2\"\ncmd /c build-setup.cmd";
       var label = copyBtn.querySelector("span");
       function done() {
         if (label) label.textContent = "کپی شد ✓";

@@ -35,6 +35,8 @@ use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 use tauri::{Manager, WindowEvent};
 
+const VERSION: &str = "2.3.0";
+
 pub struct RawPacket {
     pub data: Vec<u8>,
     pub timestamp: i64,
@@ -175,6 +177,76 @@ fn show_error_box(title: &str, msg: &str) {
             MB_OK | MB_ICONERROR | MB_SETFOREGROUND,
         );
     }
+}
+
+// Creates "Data Tracker.lnk" on the current user's Desktop pointing at this executable.
+// Uses WScript.Shell through a hidden PowerShell process so Windows resolves the real
+// Desktop folder itself (OneDrive-redirected desktops included).
+#[cfg(windows)]
+fn create_desktop_shortcut_impl() -> Result<String, String> {
+    use std::os::windows::process::CommandExt;
+    use std::process::Command;
+    const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+
+    let exe = std::env::current_exe()
+        .map_err(|e| format!("cannot resolve executable path: {e}"))?;
+    let exe_str = exe.to_string_lossy().replace('\'', "''");
+    let workdir = exe
+        .parent()
+        .map(|p| p.to_string_lossy().replace('\'', "''"))
+        .unwrap_or_default();
+    let script = format!(
+        "$ErrorActionPreference='Stop'; \
+         [Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false); \
+         $ws=New-Object -ComObject WScript.Shell; \
+         $desk=[Environment]::GetFolderPath('Desktop'); \
+         if (-not (Test-Path -LiteralPath $desk)) {{ throw 'Desktop folder not found' }}; \
+         $lnk=Join-Path $desk 'Data Tracker.lnk'; \
+         $sc=$ws.CreateShortcut($lnk); \
+         $sc.TargetPath='{exe}'; \
+         $sc.WorkingDirectory='{wd}'; \
+         $sc.IconLocation='{exe},0'; \
+         $sc.Description='Data Tracker - Windows network traffic monitor'; \
+         $sc.Save(); \
+         Write-Output $lnk",
+        exe = exe_str,
+        wd = workdir
+    );
+    let out = Command::new("powershell.exe")
+        .args([
+            "-NoProfile",
+            "-NonInteractive",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-Command",
+            &script,
+        ])
+        .creation_flags(CREATE_NO_WINDOW)
+        .output()
+        .map_err(|e| format!("cannot start PowerShell: {e}"))?;
+    if !out.status.success() {
+        let err = String::from_utf8_lossy(&out.stderr).trim().to_string();
+        return Err(if err.is_empty() {
+            "PowerShell failed to create the shortcut".to_string()
+        } else {
+            err
+        });
+    }
+    let path = String::from_utf8_lossy(&out.stdout).trim().to_string();
+    if path.is_empty() {
+        return Err("shortcut path was not returned".to_string());
+    }
+    Ok(path)
+}
+
+#[cfg(not(windows))]
+fn create_desktop_shortcut_impl() -> Result<String, String> {
+    Err("desktop shortcuts are supported on Windows only".to_string())
+}
+
+#[tauri::command]
+fn create_desktop_shortcut() -> Result<String, String> {
+    create_desktop_shortcut_impl()
 }
 
 fn spawn_sampler(shared: SharedState) {
@@ -520,6 +592,26 @@ fn setup_tray(app: &tauri::App) -> tauri::Result<()> {
 }
 
 fn main() {
+    // Headless flags run before single-instance and the Administrator check so
+    // they work without touching the running app, the state files or UAC:
+    //   DataTracker.exe --version           -> "Data Tracker 2.3.0"
+    //   DataTracker.exe --create-shortcut   -> creates "Data Tracker.lnk" on the Desktop
+    let args: Vec<String> = std::env::args().collect();
+    if args.iter().skip(1).any(|a| a == "--version") {
+        println!("Data Tracker {}", VERSION);
+        return;
+    }
+    if args.iter().skip(1).any(|a| a == "--create-shortcut") {
+        match create_desktop_shortcut_impl() {
+            Ok(path) => println!("{}", path),
+            Err(e) => {
+                eprintln!("{}", e);
+                std::process::exit(1);
+            }
+        }
+        return;
+    }
+
     // All state files (traffic.db, rules.json, logs…) live next to the exe.
     // Without this, launching from Task Scheduler or a shortcut with a
     // different working directory silently creates a second empty database.
@@ -811,7 +903,8 @@ fn main() {
             commands::diagnose_ssid,
             commands::get_autostart_status,
             commands::set_autostart,
-            commands::clear_traffic_history
+            commands::clear_traffic_history,
+            create_desktop_shortcut
         ])
         .run(tauri::generate_context!())
         .expect("tauri error");

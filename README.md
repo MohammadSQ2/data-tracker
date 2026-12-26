@@ -4,14 +4,14 @@
 
 # Data Tracker
 
-**Real-time network traffic monitor, per-app bandwidth accounting and Windows Firewall manager — in one portable desktop app.**
+**Real-time network traffic monitor, per-app bandwidth accounting and Windows Firewall manager — as one portable exe or a per-user installer.**
 
 [![Rust](https://img.shields.io/badge/Rust-1.100%2B-000000?logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![Tauri](https://img.shields.io/badge/Tauri-2.12-24C8DB?logo=tauri&logoColor=white)](https://tauri.app/)
 [![Platform](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D6?logo=windows&logoColor=white)](#requirements)
 [![Capture](https://img.shields.io/badge/Npcap-optional-22c55e)](#how-capture-works)
 [![UI](https://img.shields.io/badge/UI-HTML%20%C2%B7%20Canvas%20%C2%B7%20No%20framework-0ea5e9)](#project-structure)
-[![Size](https://img.shields.io/badge/exe-18.6%20MB-8b5cf6)](#download)
+[![Size](https://img.shields.io/badge/portable-13.1%20MB%20%C2%B7%20setup%203.3%20MB-8b5cf6)](#download)
 [![Release](https://img.shields.io/github/v/release/MohammadSQ2/data-tracker?label=release&color=22c55e)](https://github.com/MohammadSQ2/data-tracker/releases/latest)
 
 [**English**](#english) · [**فارسی**](#فارسی) · [**Website**](https://mohammadsq2.github.io/data-tracker/)
@@ -40,7 +40,7 @@
 
 **Data Tracker** is a native Windows desktop application that shows you where every byte goes. It captures network traffic in real time, attributes it to the exact process that sent or received it, keeps a permanent per-app / per-day / per-Wi-Fi accounting in a local SQLite database, and lets you block any application's inbound or outbound traffic with one switch.
 
-Built in **Rust** with **Tauri 2** (WebView2 front-end, no Node.js toolchain required), it ships as a single portable `.exe` — no installer, no service, no background daemon beyond itself.
+Built in **Rust** with **Tauri 2** (WebView2 front-end, no Node.js toolchain required), it ships in two editions: a single portable `.exe` (no installer, no service, no background daemon beyond itself) or a per-user setup installer that installs under `%LOCALAPPDATA%\Data Tracker` with Desktop and Start Menu shortcuts and a standard uninstall entry. Both editions include a one-click **Desktop Shortcut** button in the top bar, reachable from every view.
 
 ### ✨ Features
 
@@ -54,6 +54,8 @@ Built in **Rust** with **Tauri 2** (WebView2 front-end, no Node.js toolchain req
 - **📶 Wi-Fi / SSID tracking** — traffic is recorded per network name, so you can see which traffic happened on which network.
 - **📊 Quotas & alerts** — daily/monthly data quotas with threshold alerts and optional e-mail notifications (SMTP) ; per-app **QoS** priority / upload limits via Windows QoS policies.
 - **🪟 Tray + mini graph** — closing a window only hides it; the tray keeps capture and firewall rules alive. A small always-on-top **Mini Graph** window shows live speed and today's total.
+- **🖥 Desktop shortcut** — the **Desktop Shortcut** button in the top bar is reachable from every view: one click writes `Data Tracker.lnk` to the current user's Desktop pointing at the running executable (portable copy or installed copy) and confirms with a toast.
+- **📦 Two editions** — a portable `DataTracker.exe` (about 13.1 MB: run it from anywhere, state stays next to the exe) **or** a per-user setup installer (about 3.3 MB) that installs under `%LOCALAPPDATA%\Data Tracker`, creates Desktop and Start Menu shortcuts and registers a Data Tracker entry in Windows *Settings → Apps* for uninstalling — no admin rights needed to install.
 - **🧹 Cleanup** — removes uninstalled or long-inactive apps from your lists (configurable), with a persistent cleanup log.
 - **🚀 Autostart** — optional scheduled task (`--autostart` starts hidden to tray) managed from Settings.
 - **🔐 Self-elevation** — asks for Administrator via UAC when launched without it.
@@ -61,29 +63,37 @@ Built in **Rust** with **Tauri 2** (WebView2 front-end, no Node.js toolchain req
 
 ### ⬇️ Download
 
-Grab the ready-to-run portable binary from the repository:
+Every release ships two editions:
+
+| File | What it is |
+| --- | --- |
+| `DataTracker.exe` | **Portable** — one standalone executable (about 13.1 MB); double-click to run, nothing is installed (v2.3.0) |
+| `Data-Tracker-v2.3.0-windows-x64-setup.exe` | **Installer** — per-user setup (about 3.3 MB); installs to `%LOCALAPPDATA%\Data Tracker`, creates Desktop and Start Menu shortcuts and adds a Data Tracker entry to *Settings → Apps* for uninstalling (no admin rights needed to install) |
+| `Data-Tracker-v2.3.0-windows-x64.zip` | **Source archive** — full source tree + `dist/DataTracker.exe` + the setup installer |
+
+[![Download](https://img.shields.io/badge/Download-Data--Tracker--v2.3.0-22c55e?style=for-the-badge&logo=github)](https://github.com/MohammadSQ2/data-tracker/releases/latest)
+
+Both editions are also kept in the repository under `dist/`:
 
 ```
 dist/DataTracker.exe
+dist/Data-Tracker-v2.3.0-windows-x64-setup.exe
 ```
 
-**Or download the packaged release** (executable + full source in one archive):
+**Requirements**
 
-[![Download](https://img.shields.io/badge/Download-Data--Tracker--v2.2-22c55e?style=for-the-badge&logo=github)](https://github.com/MohammadSQ2/data-tracker/releases/latest)
-
-- `Data-Tracker-v2.2-windows-x64.zip` — source tree + `dist/DataTracker.exe`
-- `DataTracker.exe` — the standalone portable executable
-
-- Windows 10 / 11 **x64**, run **as Administrator** (the app will offer to elevate itself).
-- **WebView2 Runtime** is required (pre-installed on Windows 11 and current Windows 10).
+- Windows 10 / 11 **x64**.
+- **Administrator rights to run the app** — required for packet capture and Windows Firewall rules; the app offers to elevate itself via UAC.
+- **WebView2 Runtime** — pre-installed on Windows 11 and current Windows 10.
 - **Npcap is optional** — see [How capture works](#how-capture-works).
 
 ### 🚀 Quick start
 
-1. Download `DataTracker.exe` (or build it below).
-2. Double-click it, accept the UAC prompt.
+1. Download `DataTracker.exe` (portable) or `Data-Tracker-v2.3.0-windows-x64-setup.exe` (installer) — or build them below.
+2. Portable: double-click `DataTracker.exe`. Installer: run the setup and follow the wizard — it installs under `%LOCALAPPDATA%\Data Tracker` and adds a Desktop and Start Menu shortcut. Either way, accept the UAC prompt so capture and firewall rules work.
 3. Watch **Traffic Monitor** fill up, then switch to **Protect** to block an app's inbound or outbound traffic with one switch.
-4. Close the window to send it to the tray; use the tray menu → **Quit** to really exit.
+4. **Desktop shortcut:** click the **Desktop Shortcut** button in the top bar from any view — `Data Tracker.lnk` is written to your Desktop, pointing at the executable that is currently running, and a toast confirms it. From a terminal, `DataTracker.exe --create-shortcut` does the same and `DataTracker.exe --version` prints the version.
+5. Close the window to send it to the tray; use the tray menu → **Quit** to really exit.
 
 ### 🛠 Build from source
 
@@ -95,9 +105,9 @@ dist/DataTracker.exe
 | Visual Studio Build Tools with the **C++** workload (MSVC + Windows SDK) | VS 2022 / 2026 Community or Enterprise works |
 | WebView2 Runtime | already present on Windows 10/11 |
 
-No Node.js and no `tauri-cli` are needed — the front-end is plain HTML/CSS/JS embedded into the binary.
+No Node.js is needed — the front-end is plain HTML/CSS/JS embedded into the binary. The portable build needs only Cargo; building the installer additionally needs the Tauri CLI 2.x.
 
-**Build**
+**Build the portable exe**
 
 ```powershell
 # In a VS Developer PowerShell (or use build.cmd — it sets the environment itself)
@@ -111,6 +121,28 @@ cmd /c build.cmd
 ```
 
 The output is `target\release\DataTracker.exe` — a single self-contained executable. The first build downloads crates and takes a few minutes; incremental builds take seconds.
+
+**Build the installer (NSIS, per-user)**
+
+Install the Tauri CLI once (or point `TAURI_CLI_BIN` at a downloaded `cargo-tauri.exe`):
+
+```powershell
+cargo install tauri-cli --version "^2"
+```
+
+Then run:
+
+```powershell
+cmd /c build-setup.cmd
+```
+
+or directly:
+
+```powershell
+cargo tauri build --bundles nsis
+```
+
+The setup is written to `target\release\bundle\nsis\Data Tracker_2.3.0_x64-setup.exe`, and `build-setup.cmd` copies it to `dist\Data-Tracker-v2.3.0-windows-x64-setup.exe`. The first bundle run downloads NSIS into the Tauri cache.
 
 **Remove the 24 h warm-up wait (optional behaviour note)**
 
@@ -136,11 +168,13 @@ In both cases packets are parsed (`etherparse`), matched to the owning process (
 | `quota_alerts.json` | quota alert de-duplication state |
 | `glasswire-rs.log` | diagnostic log |
 
+With the installer, these files live next to the installed executable in `%LOCALAPPDATA%\Data Tracker`.
+
 ### 🧱 Project structure
 
 ```text
 ├─ src/
-│  ├─ main.rs          app bootstrap, tray, elevation, background threads, window fitting
+│  ├─ main.rs          app bootstrap, tray, elevation, desktop shortcut command, --version / --create-shortcut flags
 │  ├─ capture.rs       Npcap capture loop + fallback selection
 │  ├─ pcap_dyn.rs      runtime binding to wpcap.dll (no hard import)
 │  ├─ rawcap.rs        Npcap-free capture (SOCK_RAW + SIO_RCVALL)
@@ -167,10 +201,11 @@ In both cases packets are parsed (`etherparse`), matched to the owning process (
 ├─ capabilities/       Tauri v2 capability file
 ├─ icons/              app icon
 ├─ build.rs            tauri-build
-├─ build.cmd           one-shot release build script
+├─ build.cmd           one-shot portable release build script
+├─ build-setup.cmd     per-user NSIS installer build script (needs Tauri CLI 2.x)
 ├─ Cargo.toml / Cargo.lock
-├─ tauri.conf.json     window layout, tray, product metadata
-└─ dist/DataTracker.exe   prebuilt portable binary
+├─ tauri.conf.json     window layout, tray, product metadata, NSIS installer config
+└─ dist/               prebuilt portable DataTracker.exe + Data-Tracker-v2.3.0-windows-x64-setup.exe
 ```
 
 ### 📦 Tech stack
@@ -183,9 +218,12 @@ In both cases packets are parsed (`etherparse`), matched to the owning process (
 - **Mail alerts:** `lettre` (SMTP, native TLS)
 - **Concurrency:** `crossbeam-channel`, bounded queues
 - **Front-end:** vanilla HTML/CSS/JS, Canvas 2D, no framework, no build step
+- **Packaging:** portable `cargo build --release`; per-user NSIS installer built with Tauri CLI 2.x (`cargo tauri build --bundles nsis`, `currentUser` mode, English + Farsi installer UI)
 
 ### ⚠️ Notes & limitations
 
+- **Two editions** — the portable exe installs nothing; the setup installer installs per-user under `%LOCALAPPDATA%\Data Tracker`, creates a Desktop and a Start Menu shortcut and writes the standard per-user uninstall entry. Uninstalling removes the files, both shortcuts and the registry entry.
+- **Desktop shortcut** — the in-app **Desktop Shortcut** button always points at the executable that is currently running (portable copy or installed copy) and overwrites an existing `Data Tracker.lnk` on the Desktop. `DataTracker.exe --create-shortcut` runs the same routine from a terminal.
 - Capture is **IPv4** on the raw-socket path (Npcap path sees Ethernet frames).
 - Blocking works by creating **Windows Firewall rules** — the app must run as Administrator to add/remove them.
 - SSID tracking relies on the Wi-Fi adapter being present and the WLAN service running.
@@ -195,9 +233,9 @@ In both cases packets are parsed (`etherparse`), matched to the owning process (
 
 <div dir="ltr" style="text-align:left">
 
-Data Tracker · Windows network monitor · network traffic monitor · per-app bandwidth usage · data usage tracker · real-time download/upload speed graph · Windows Firewall manager · block app internet access · Wi-Fi SSID traffic tracker · LAN device scanner · ARP scan · connections monitor · process network monitor · quota and alerts · QoS upload limit · portable exe · Rust · Tauri 2 · NetLimiter alternative · open source
+Data Tracker · Windows network monitor · network traffic monitor · per-app bandwidth usage · data usage tracker · real-time download/upload speed graph · Windows Firewall manager · block app internet access · Wi-Fi SSID traffic tracker · LAN device scanner · ARP scan · connections monitor · process network monitor · quota and alerts · QoS upload limit · portable exe · per-user installer · desktop shortcut · Rust · Tauri 2 · NetLimiter alternative · open source
 
-#network_monitor #traffic_monitor #bandwidth_monitor #data_usage #windows_firewall #network_traffic #wifi_monitor #process_monitor #system_monitor #rust #tauri #windows #desktop_app #portable_app #open_source
+#network_monitor #traffic_monitor #bandwidth_monitor #data_usage #windows_firewall #network_traffic #wifi_monitor #process_monitor #system_monitor #rust #tauri #windows #desktop_app #portable_app #desktop_shortcut #installer #open_source
 
 </div>
 
@@ -217,7 +255,7 @@ Data Tracker · Windows network monitor · network traffic monitor · per-app ba
 - **ثبت می‌کند** هر روز و هر ماه چقدر مصرف کرده‌ای؛ هم به تفکیک برنامه و هم به تفکیک شبکه‌ی Wi-Fi.
 - **کنترل می‌کند** کدام برنامه حق دارد به اینترنت وصل شود؛ می‌توانی اینترنت ورودی یا خروجی هر برنامه را با یک کلیک قطع کنی.
 
-همه‌چیز در یک فایل `.exe` است؛ نصب‌کننده ندارد و کاری با رجیستری و سرویس‌های ویندوز ندارد. همه‌ی داده‌ها هم فقط روی کامپیوتر خودت ذخیره می‌شود و جایی ارسال نمی‌شود.
+برنامه دو نسخه دارد: یک فایل پرتابل `.exe` که نصب‌کننده ندارد و کاری با رجیستری و سرویس‌های ویندوز نمی‌کند، یا یک نصب‌کننده‌ی کاربر جاری که برنامه را در `%LOCALAPPDATA%\Data Tracker` نصب می‌کند و میانبر دسکتاپ و منوی شروع می‌سازد. همه‌ی داده‌ها فقط روی کامپیوتر خودت ذخیره می‌شود و جایی ارسال نمی‌شود.
 
 ### 💡 چند مثال از کاربرد واقعی
 
@@ -240,6 +278,8 @@ Data Tracker · Windows network monitor · network traffic monitor · per-app ba
 - **📶 Wi-Fi** — ترافیک به اسم شبکه‌ای که به آن وصل بودی ثبت می‌شود تا فرق بین مصرف روی Wi-Fi خانه، محل کار و هاتفون را ببینی.
 - **📊 سهمیه و هشدار** — برای مصرف روزانه یا ماهانه سقف بگذار؛ وقتی نزدیک به سقف رسیدی هشدار می‌دهد و می‌تواند ایمیل هم بفرستد. برای هر برنامه هم می‌شود از طریق QoS ویندوز اولویت یا محدودیت سرعت آپلود تعیین کرد.
 - **🪟 سینی سیستم و مینی‌گراف** — بستن پنجره یعنی برنامه می‌رود به سینی و ثبت ترافیک ادامه دارد. پنجره‌ی کوچک **Mini Graph** را هم می‌توانی همیشه روی دیگر پنجره‌ها نگه داری تا سرعت و مصرف امروز دم دست باشد.
+- **🖥 میانبر دسکتاپ** — دکمه‌ی **Desktop Shortcut** در نوار بالای برنامه از هر صفحه‌ای در دسترس است: با یک کلیک فایل `Data Tracker.lnk` روی دسکتاپ کاربر جاری ساخته می‌شود و به فایل اجرایی در حال اجرا (نسخه‌ی پرتابل یا نسخه‌ی نصب‌شده) اشاره می‌کند؛ نتیجه با یک پیام داخل برنامه تأیید می‌شود.
+- **📦 دو نسخه** — یک فایل پرتابل `DataTracker.exe` (حدود ۱۳٫۱ مگابایت: از هر جایی اجرا می‌شود و داده‌ها کنار همان فایل می‌مانند) **یا** یک نصب‌کننده‌ی کاربر جاری (حدود ۳٫۳ مگابایت) که در `%LOCALAPPDATA%\Data Tracker` نصب می‌شود، میانبر دسکتاپ و منوی شروع می‌سازد و در بخش «برنامه‌ها»ی تنظیمات ویندوز برای حذف ثبت می‌شود — نصب آن به دسترسی Administrator نیاز ندارد.
 - **🧹 پاک‌سازی** — برنامه‌های حذف‌شده یا خیلی وقته بی‌استفاده را از لیست حذف می‌کند (قابل تنظیم) و گزارشش را نگه می‌دارد.
 - **🚀 اجرای خودکار** — اگر بخواهی با بالا آمدن ویندوز خودش اجرا شود (با `--autostart` مستقیم در سینی بالا می‌آید).
 - **🔐 دسترسی Administrator** — اگر بدون دسترسی ادمین اجرا کنی، خودش از ویندوز درخواست تأیید می‌کند.
@@ -247,15 +287,24 @@ Data Tracker · Windows network monitor · network traffic monitor · per-app ba
 
 ### ⬇️ دانلود و نصب
 
-ساده‌ترین راه: از [صفحه‌ی ریلیزها](https://github.com/MohammadSQ2/data-tracker/releases/latest) یکی از این دو فایل را بردار:
+برای هر انتشار دو نسخه منتشر می‌شود. از [صفحه‌ی ریلیزها](https://github.com/MohammadSQ2/data-tracker/releases/latest) یکی از این فایل‌ها را بردار:
 
 | فایل | توضیح |
 | --- | --- |
-| `DataTracker.exe` | فقط خود برنامه (حدود ۱۹ مگابایت)؛ پرتابل و بدون نصب |
-| `Data-Tracker-v2.2-windows-x64.zip` | سورس کامل + `dist/DataTracker.exe` داخل یک زیپ |
+| `DataTracker.exe` | **پرتابل** — فقط خود برنامه (حدود ۱۳٫۱ مگابایت)؛ با دوبار کلیک اجرا می‌شود و چیزی نصب نمی‌کند (نسخه‌ی ۲٫۳٫۰) |
+| `Data-Tracker-v2.3.0-windows-x64-setup.exe` | **نصب‌کننده** — نصب کاربر جاری (حدود ۳٫۳ مگابایت)؛ در `%LOCALAPPDATA%\Data Tracker` نصب می‌شود، میانبر دسکتاپ و منوی شروع می‌سازد و برای حذف در *تنظیمات → برنامه‌ها* ثبت می‌شود (نصب آن به دسترسی Administrator نیاز ندارد) |
+| `Data-Tracker-v2.3.0-windows-x64.zip` | **بسته‌ی سورس** — سورس کامل + `dist/DataTracker.exe` + نصب‌کننده |
 
+هر دو نسخه در مخزن هم زیر پوشه‌ی `dist/` نگهداری می‌شوند:
 
-البته فایل اجرایی داخل خود مخزن هم هست: `dist/DataTracker.exe`.
+<div dir="ltr" style="text-align:left">
+
+```
+dist/DataTracker.exe
+dist/Data-Tracker-v2.3.0-windows-x64-setup.exe
+```
+
+</div>
 
 **پیش‌نیازها**
 
@@ -266,11 +315,12 @@ Data Tracker · Windows network monitor · network traffic monitor · per-app ba
 
 ### 🚀 شروع سریع
 
-۱. فایل `DataTracker.exe` را دانلود کن (یا اگر سورس را گرفتی، خودت بیلدش کن؛ پایین توضیح داده شده).  
-۲. دوبار کلیک کن و تأیید UAC را بزن.  
+۱. فایل `DataTracker.exe` (پرتابل) یا نصب‌کننده‌ی `Data-Tracker-v2.3.0-windows-x64-setup.exe` را دانلود کن (یا اگر سورس را گرفتی، خودت بیلدشان کن؛ پایین توضیح داده شده).  
+۲. پرتابل: روی `DataTracker.exe` دوبار کلیک کن. نصب‌کننده: فایل setup را اجرا کن و مراحل نصب را ادامه بده — برنامه در `%LOCALAPPDATA%\Data Tracker` نصب می‌شود و میانبر دسکتاپ و منوی شروع ساخته می‌شود. در هر دو حالت تأیید UAC را بزن.  
 ۳. در تب **Traffic Monitor** نمودار و لیست برنامه‌ها را ببین.  
 ۴. برای قطع اینترنت یک برنامه، برو به **Protect** و جلوی ورودی یا خروجی آن برنامه را ببند.  
-۵. بستن پنجره برنامه را به سینی می‌فرستد؛ برای بستن کامل، از منوی سینی گزینه‌ی **Quit** را بزن.
+۵. **میانبر دسکتاپ:** از هر تب و در هر لحظه، دکمه‌ی **Desktop Shortcut** در نوار بالا را بزن — فایل `Data Tracker.lnk` روی دسکتاپ ساخته می‌شود و به همان فایلی که اجرا کرده‌ای اشاره می‌کند؛ نتیجه با یک پیام داخل برنامه تأیید می‌شود. از خط فرمان هم `DataTracker.exe --create-shortcut` همین کار را می‌کند و `DataTracker.exe --version` نسخه را چاپ می‌کند.  
+۶. بستن پنجره برنامه را به سینی می‌فرستد؛ برای بستن کامل، از منوی سینی گزینه‌ی **Quit** را بزن.
 
 ### 🛠 بیلد از روی سورس
 
@@ -282,9 +332,9 @@ Data Tracker · Windows network monitor · network traffic monitor · per-app ba
 | Visual Studio Build Tools با workload **C++** (MSVC و Windows SDK) | Community یا Enterprise 2022/2026 هر دو کار می‌کنند |
 | WebView2 Runtime | روی ویندوز ۱۰/۱۱ از قبل هست |
 
-به Node.js و `tauri-cli` نیازی نیست؛ رابط کاربری HTML/CSS/JS ساده است و داخل خود exe قرار می‌گیرد.
+به Node.js نیازی نیست؛ رابط کاربری HTML/CSS/JS ساده است و داخل خود exe قرار می‌گیرد. برای ساخت نسخه‌ی پرتابل فقط Cargo لازم است و برای ساخت نصب‌کننده به Tauri CLI نسخه‌ی ۲ نیاز است.
 
-**دستور بیلد**
+**ساخت نسخه‌ی پرتابل**
 
 <div dir="ltr" style="text-align:left">
 
@@ -307,6 +357,40 @@ cmd /c build.cmd
 
 خروجی `target\release\DataTracker.exe` است؛ یک فایل مستقل. بیلد اول چند دقیقه طول می‌کشد چون crateها دانلود می‌شوند، ولی بیلدهای بعدی چند ثانیه‌ای هستند.
 
+**ساخت نصب‌کننده (NSIS، کاربر جاری)**
+
+نصب‌کننده با Tauri CLI نسخه‌ی ۲ ساخته می‌شود. یک بار آن را نصب کن (یا مسیر `cargo-tauri.exe` دانلودشده را در `TAURI_CLI_BIN` قرار بده):
+
+<div dir="ltr" style="text-align:left">
+
+```powershell
+cargo install tauri-cli --version "^2"
+```
+
+</div>
+
+سپس اجرا کن:
+
+<div dir="ltr" style="text-align:left">
+
+```powershell
+cmd /c build-setup.cmd
+```
+
+</div>
+
+یا مستقیم:
+
+<div dir="ltr" style="text-align:left">
+
+```powershell
+cargo tauri build --bundles nsis
+```
+
+</div>
+
+فایل نصب در `target\release\bundle\nsis\Data Tracker_2.3.0_x64-setup.exe` ساخته می‌شود و `build-setup.cmd` آن را در `dist\Data-Tracker-v2.3.0-windows-x64-setup.exe` کپی می‌کند. اولین ساخت نصب‌کننده، ابزار NSIS را در حافظه‌ی نهان Tauri دانلود می‌کند.
+
 **درباره‌ی نمودار ۲۴ ساعته**
 
 در حالت پیش‌فرض (*24 Hours*) هر باکت تاریخچه ۱۲۰ ثانیه است، پس در یک `traffic.db` تازه حدود دو دقیقه طول می‌کشد تا دو باکت پر شود. تا آن موقع نمودار از بافر زنده‌ی یک‌ثانیه‌ای داده می‌گیرد تا از همان اول خط رسم شود و دیگر پیام «Waiting for network traffic…» نماند.
@@ -322,7 +406,7 @@ cmd /c build.cmd
 
 ### 🗂 فایل‌هایی که برنامه می‌سازد
 
-همه‌ی این فایل‌ها کنار فایل اجرایی (`DataTracker.exe`) ساخته می‌شوند:
+همه‌ی این فایل‌ها کنار فایل اجرایی (`DataTracker.exe`) ساخته می‌شوند. در نسخه‌ی نصب‌شده، این فایل‌ها کنار فایل اجرایی در `%LOCALAPPDATA%\Data Tracker` ساخته می‌شوند:
 
 | فایل | کاربرد |
 | --- | --- |
@@ -346,9 +430,12 @@ cmd /c build.cmd
 - **هشدار ایمیلی:** `lettre` (SMTP با TLS)
 - **همروندی:** `crossbeam-channel` و صف‌های محدود
 - **رابط کاربری:** HTML/CSS/JS ساده، Canvas 2D، بدون فریم‌ورک و بدون مرحله‌ی بیلد
+- **بسته‌بندی:** ساخت پرتابل با `cargo build --release`؛ نصب‌کننده‌ی NSIS برای کاربر جاری با Tauri CLI 2.x (`cargo tauri build --bundles nsis`، حالت `currentUser`، رابط نصب انگلیسی و فارسی)
 
 ### ⚠️ نکته‌ها و محدودیت‌ها
 
+- **دو نسخه** — فایل پرتابل چیزی نصب نمی‌کند؛ نصب‌کننده برنامه را برای کاربر جاری در `%LOCALAPPDATA%\Data Tracker` نصب می‌کند، میانبر دسکتاپ و منوی شروع می‌سازد و ردیف استاندارد حذف برنامه را در رجیستری می‌نویسد. حذف برنامه، فایل‌ها، هر دو میانبر و ردیف رجیستری را پاک می‌کند.
+- **میانبر دسکتاپ** — دکمه‌ی **Desktop Shortcut** داخل برنامه همیشه به فایل اجرایی در حال اجرا (نسخه‌ی پرتابل یا نسخه‌ی نصب‌شده) اشاره می‌کند و فایل `Data Tracker.lnk` موجود روی دسکتاپ را بازنویسی می‌کند. `DataTracker.exe --create-shortcut` همین عملیات را از خط فرمان انجام می‌دهد.
 - در حالت راو ساکت فقط بسته‌های **IPv4** دیده می‌شوند؛ با Npcap فریم‌های کامل Ethernet هم قابل مشاهده‌اند.
 - قطع‌کردن اینترنت با ساختن قانون در **Windows Firewall** انجام می‌شود، پس برنامه به دسترسی Administrator نیاز دارد.
 - ثبت نام Wi-Fi به کارت Wi-Fi و روشن‌بودن سرویس WLAN ویندوز بستگی دارد.
@@ -358,9 +445,9 @@ cmd /c build.cmd
 
 <div dir="ltr" style="text-align:left">
 
-Data Tracker · Windows network monitor · network traffic monitor · per-app bandwidth usage · data usage tracker · real-time download/upload speed graph · Windows Firewall manager · block app internet access · Wi-Fi SSID traffic tracker · LAN device scanner · ARP scan · connections monitor · process network monitor · quota and alerts · QoS upload limit · portable exe · Rust · Tauri 2 · NetLimiter alternative · open source
+Data Tracker · Windows network monitor · network traffic monitor · per-app bandwidth usage · data usage tracker · real-time download/upload speed graph · Windows Firewall manager · block app internet access · Wi-Fi SSID traffic tracker · LAN device scanner · ARP scan · connections monitor · process network monitor · quota and alerts · QoS upload limit · portable exe · per-user installer · desktop shortcut · Rust · Tauri 2 · NetLimiter alternative · open source
 
-#network_monitor #traffic_monitor #bandwidth_monitor #data_usage #windows_firewall #network_traffic #wifi_monitor #process_monitor #system_monitor #rust #tauri #windows #desktop_app #portable_app #open_source
+#network_monitor #traffic_monitor #bandwidth_monitor #data_usage #windows_firewall #network_traffic #wifi_monitor #process_monitor #system_monitor #rust #tauri #windows #desktop_app #portable_app #desktop_shortcut #installer #open_source
 
 </div>
 

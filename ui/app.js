@@ -161,6 +161,29 @@ window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () 
   if (currentTheme === "system") applyTheme("system");
 });
 
+/* ---------- desktop shortcut ---------- */
+{
+  const btn = document.getElementById("btn-shortcut");
+  if (btn) {
+    btn.addEventListener("click", async () => {
+      if (btn.disabled) return;
+      const label = btn.querySelector("span");
+      const original = label ? label.textContent : "";
+      btn.disabled = true;
+      if (label) label.textContent = "Creating…";
+      try {
+        const path = await invoke("create_desktop_shortcut");
+        showToast("Desktop shortcut created: " + path, "success", 5000);
+      } catch (e) {
+        showToast("Could not create desktop shortcut: " + e, "error", 6000);
+      } finally {
+        if (label) label.textContent = original;
+        btn.disabled = false;
+      }
+    });
+  }
+}
+
 /* ---------- formatters ---------- */
 function fmtBytes(n) {
   n = Number(n) || 0;
